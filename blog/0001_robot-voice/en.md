@@ -185,6 +185,31 @@ The next step is noise resonators for "ф", "с", "ш" and English "h". That's w
 
 The robot is deterministic, too. The random pitch drift is seeded with a SHA-256 hash of the text, so the same markup gives a byte-identical ogg. I checked: two renders of "Ты ключи не видел?" matched down to the byte. The timbre will stay synthetic, and that's not a bug: this voice doesn't pretend to be human.
 
+## Coda. A funk loop from text
+
+On 7 December the experiment moved from speech to music. In the Grok's Hood group I gave Grok the role of a text-controlled Fruity Loops and asked for a funk bass patch and a loop: hi-hat next, then a sixteenth-note organ solo, then the kick drum entering at the end. The second instruction was to glue everything into one track of four rows of four bars, with one more instrument added in each row.
+
+```audio
+src: funk-loop-first.ogg
+caption: The first loop. Funk bass in E minor, hi-hat after two bars, sixteenth-note organ solo, kick drum at the end.
+```
+
+```audio
+src: funk-4x4-track.ogg
+caption: The glued arrangement: four rows of four bars, 110 BPM, E minor, one instrument added per row.
+```
+
+The third prompt was a production spec: eight bars at 112 BPM in E minor, sounding like a live sampler session rather than dry MIDI. Each instrument was to get an ADSR envelope with a fast attack and a short release; each two-bar phrase was to use pickups, syncopation and a 58% swing. The bass was dropped an octave, with a filter shaping its slap articulation and a flanger confined to its upper band above 180 Hz, so the low end stayed tight in mono. A quacking clavinet sat on the off-beats, horn stabs closed each four-bar square, and ghost notes filled the snare part. On the mix bus, every channel except kick and bass was high-passed below 110 Hz, the bass was sidechain-ducked by the kick, a soft clipper added light saturation, and the master was normalized without clipping.
+
+```audio
+src: funk-112.ogg
+caption: Eight-bar funk, 112 BPM, E minor, 58% shuffle: slap bass, clavinet, snare ghost notes, horn stabs, kick sidechain.
+```
+
+Grok delivered all of this and flagged the limits itself: the flanger and the soft clipper were not yet implemented. The output peaked at −2.5 dB. I replied with 🔥 and wrote: «Вот что промпт животворящий делает!» ("Look what a well-written prompt can do!").
+
+As with the voice, every sound is synthesized in plain Python from numpy oscillators, noise and filters, shaped by ADSR envelopes. There are no samples and no DAW in the chain. The next step is to package the experiment into a text-controlled Fruity Loops for the group: instrument modules with their own controls (kick-drop, snare-ghost, hat-tick, bass-slap, bass-flange, clav-quack, horn-stab), a step sequencer, a mixer with per-channel effects, and instruments made by users.
+
 [^klatt]: D. H. Klatt, ["Software for a cascade/parallel formant synthesizer"](https://www.fon.hum.uva.nl/david/ma_ssp/2009/klatt-1980-JAS000971.pdf), *JASA* 67(3), 1980.
 [^jasa]: ["Speech synthesizer produced voices for disabled, including Stephen Hawking"](https://pubs.aip.org/asa/jasa/article/148/1/R1/966268/Speech-synthesizer-produced-voices-for-disabled), *JASA*, 2020.
 [^chm]: Computer History Museum, ["Bringing A New Voice to Genius — MITalk, the CallText 5010, and Stephen Hawking's Wheelchair"](https://computerhistory.org/blog/how-dectalk-gave-voice-to-a-genius-engineering-stephen-hawkings-wheelchair/).
