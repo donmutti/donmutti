@@ -662,6 +662,7 @@ def page(lang: str, title: str, description: str, canonical_path: str, en_path: 
         canonical=esc(SITE + canonical_path), hreflang=hreflang_block(en_path, ru_path),
         social=social, jsonld=jsonld, lang_label=esc(s["lang_label"]),
         lang_links=lang_links(en_path, ru_path, lang),
+        events_href=s["prefix"] + "/events/", events_label=esc(s["events"]),
         blog_href=s["prefix"] + "/blog/", blog_label=esc(s["blog"]),
         blog_current=' aria-current="page"', content=content, lang_css=lang_css,
         rss_title=esc(f"{s['blog']} – {s['author']}"), rss_href=f"{s['prefix']}/feed.xml")
