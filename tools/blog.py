@@ -3,7 +3,7 @@
 
 Sources live in blog/<nnnn>_<slug>/ (underscore). Built pages are generated
 into blog/<nnnn>-<slug>/ and ru/blog/<nnnn>-<slug>/ (hyphen), together with
-the lists, the tag pages and the blog entries of sitemap.xml.
+the lists, the tag pages, the RSS feeds (feed.xml, ru/feed.xml) and the blog entries of sitemap.xml.
 
     python3 tools/blog.py start <slug> --target 2026-12-xx --title "..." --title-ru "..."
     python3 tools/blog.py build [--number N] [--out DIR]
@@ -20,6 +20,8 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import email.utils
+import xml.etree.ElementTree as ET
 import html
 import json
 import os
@@ -661,7 +663,8 @@ def page(lang: str, title: str, description: str, canonical_path: str, en_path: 
         social=social, jsonld=jsonld, lang_label=esc(s["lang_label"]),
         lang_links=lang_links(en_path, ru_path, lang),
         blog_href=s["prefix"] + "/blog/", blog_label=esc(s["blog"]),
-        blog_current=' aria-current="page"', content=content, lang_css=lang_css)
+        blog_current=' aria-current="page"', content=content, lang_css=lang_css,
+        rss_title=esc(f"{s['blog']} – {s['author']}"), rss_href=f"{s['prefix']}/feed.xml")
 
 
 def social_block(lang: str, kind: str, url: str, title: str, description: str, image: str,
@@ -935,6 +938,55 @@ def update_sitemap(out: pathlib.Path, published: list[Article]) -> None:
     write(out / "sitemap.xml", text)
 
 
+
+ATOM_NS = "http://www.w3.org/2005/Atom"
+ET.register_namespace("atom", ATOM_NS)
+
+
+def _rfc2822_date(iso_date: str) -> str:
+    dt = datetime.datetime.strptime(iso_date, "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc)
+    return email.utils.format_datetime(dt, usegmt=True)
+
+
+def write_feeds(out: pathlib.Path, published: list[Article]) -> None:
+    """Write static RSS 2.0 feeds at feed.xml (en) and ru/feed.xml (ru)."""
+    for lang in LANGS:
+        s = S[lang]
+        feed_path = f"{s['prefix']}/feed.xml"
+        feed_url = SITE + feed_path
+        blog_url = f"{SITE}{s['prefix']}/blog/"
+
+        rss = ET.Element("rss", {"version": "2.0"})
+        channel = ET.SubElement(rss, "channel")
+        ET.SubElement(channel, "title").text = f"{s['blog']} – {s['author']}"
+        ET.SubElement(channel, "link").text = blog_url
+        ET.SubElement(channel, "description").text = s["list_description"]
+        ET.SubElement(channel, "language").text = lang
+        ET.SubElement(channel, f"{{{ATOM_NS}}}link", {
+            "href": feed_url,
+            "rel": "self",
+            "type": "application/rss+xml",
+        })
+
+        lang_items = [a for a in published if lang in a.text]
+        if lang_items:
+            ET.SubElement(channel, "lastBuildDate").text = _rfc2822_date(str(lang_items[0].published))
+
+        for a in lang_items:
+            t = a.text[lang]
+            item_url = SITE + a.url(lang)
+            item = ET.SubElement(channel, "item")
+            ET.SubElement(item, "title").text = t["title"]
+            ET.SubElement(item, "link").text = item_url
+            ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = item_url
+            ET.SubElement(item, "pubDate").text = _rfc2822_date(str(a.published))
+            ET.SubElement(item, "description").text = t["description"]
+
+        ET.indent(rss, space="  ")
+        xml_text = ET.tostring(rss, encoding="unicode", xml_declaration=True) + "\n"
+        write(out / feed_path.lstrip("/"), xml_text)
+
+
 def build(out: pathlib.Path | None = None, number: int | None = None) -> list[str]:
     articles = load_articles()
     report: list[str] = []
@@ -971,6 +1023,8 @@ def build(out: pathlib.Path | None = None, number: int | None = None) -> list[st
 
     update_sitemap(site_out, published)
     report.append(f"sitemap.xml: {len(published)} published article(s) listed")
+    write_feeds(site_out, published)
+    report.append(f"feeds: feed.xml and ru/feed.xml with {len(published)} published article(s)")
 
     if number is not None:
         a = next((x for x in articles if x.number == number), None)

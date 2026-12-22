@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 FIXTURE = pathlib.Path(__file__).resolve().parent / "blog_fixture"
@@ -157,6 +158,42 @@ class BlogTest(unittest.TestCase):
         (self.demo / "figure.png").unlink()
         p = run(self.tmp, "build", ok=False)
         self.assertIn("figure.png", p.stderr)
+
+
+    def test_rss_feeds_and_autodiscovery(self):
+        run(self.tmp, "start", "second-article", "--target", "2027-01-15", "--title", "Second")
+        run(self.tmp, "publish", "--number", "1", "--date", "2026-12-05")
+        for lang, feed_rel, blog_rel in (
+            ("en", "feed.xml", "blog/index.html"),
+            ("ru", "ru/feed.xml", "ru/blog/index.html"),
+        ):
+            xml_text = self.read(feed_rel)
+            root = ET.fromstring(xml_text)
+            self.assertEqual(root.tag, "rss")
+            self.assertEqual(root.attrib.get("version"), "2.0")
+            ch = root.find("channel")
+            self.assertIsNotNone(ch)
+            self.assertEqual(ch.findtext("language"), lang)
+            self.assertIsNotNone(ch.find("{http://www.w3.org/2005/Atom}link"))
+            self.assertEqual(ch.findtext("lastBuildDate"), "Sat, 05 Dec 2026 00:00:00 GMT")
+            items = ch.findall("item")
+            self.assertEqual(len(items), 1)
+            item = items[0]
+            self.assertIn("0001-blog-features-demo", item.findtext("link"))
+            self.assertEqual(item.findtext("guid"), item.findtext("link"))
+            self.assertEqual(item.find("guid").attrib.get("isPermaLink"), "true")
+            self.assertEqual(item.findtext("pubDate"), "Sat, 05 Dec 2026 00:00:00 GMT")
+            self.assertTrue(item.findtext("title"))
+            self.assertTrue(item.findtext("description"))
+            self.assertNotIn("0002", xml_text)
+            html_text = self.read(blog_rel)
+            self.assertIn(f'type="application/rss+xml"', html_text)
+            self.assertIn(f'href="/{feed_rel}"', html_text)
+        en_before = self.read("feed.xml")
+        ru_before = self.read("ru/feed.xml")
+        run(self.tmp, "build")
+        self.assertEqual(self.read("feed.xml"), en_before, "feed.xml build is idempotent")
+        self.assertEqual(self.read("ru/feed.xml"), ru_before, "ru/feed.xml build is idempotent")
 
 
 if __name__ == "__main__":
