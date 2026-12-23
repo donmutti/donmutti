@@ -10,10 +10,20 @@ I'm building personal AI companions that go beyond text: they see, draw, run too
 It started as a throwaway dare in Grok's Hood, our Telegram group: I told the bot to answer in Donald Duck's voice using pure Python, no cloud TTS and no neural nets. What came back wasn't a duck at all: it was an 80s arcade laser going "pew-pew".
 
 <figure class="audio-figure">
-<div class="audio audio-single">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-0-tab-en" data-lang="en" aria-controls="audio-0-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-0-tab-ru" data-lang="ru" aria-controls="audio-0-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-0-panel-en" data-lang="en" aria-labelledby="audio-0-tab-en">
+<div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">First attempt at Donald Duck: an 80s arcade laser going "pew-pew".</p>
 </div>
-<figcaption>EN: First attempt at Donald Duck: an 80s arcade laser going "pew-pew".<br>RU: Первая попытка сделать Дональда Дака: аркадный лазер из восьмидесятых, «пиу-пиу».</figcaption>
+<div class="audio-panel" role="tabpanel" id="audio-0-panel-ru" data-lang="ru" aria-labelledby="audio-0-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">Первая попытка сделать Дональда Дака: аркадный лазер из восьмидесятых, «пиу-пиу».</p>
+</div>
+</div>
+<figcaption>Non-speech: the first "duck" was pure sine-glide beeps.</figcaption>
 </figure>
 
 Okay, looks like this won't be trivial.
@@ -161,22 +171,23 @@ Naturally, the next idea was a four-part choir, and my first instinct was to hac
 
 I arranged *The Star-Spangled Banner* into four voice parts, rendered four dry stems, and mixed them in the studio like a real concert hall: soprano and alto slightly left and right, tenor and bass anchored toward the center, chest warmth boosted on the bass, upper-mid squeal carved out of soprano, glue compression on the choir bus, and a 2.2-second hall reverb.
 
+Then I ran the exact same pipeline and the exact same studio mix on *Широка страна моя родная* in Russian, and the same physical model held both languages together. Here are both anthems side by side: switch the tab to hear the other language.
+
 <figure class="audio-figure">
-<div class="audio audio-single">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-7-tab-en" data-lang="en" aria-controls="audio-7-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-7-tab-ru" data-lang="ru" aria-controls="audio-7-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-7-panel-en" data-lang="en" aria-labelledby="audio-7-tab-en">
+<div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="08_star_spangled_choir.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "And the rockets' red glare, the bombs bursting in air, gave proof through the night that our flag was still there. O say does that star-spangled banner yet wave o'er the land of the free and the home of the brave."<br><strong>RU:</strong> «И багряный свет ракет, и разрывы бомб в небе доказывали сквозь ночь, что наш флаг всё ещё там. Скажи, развевается ли ещё то звёздно-полосатое знамя над землёй свободных и домом храбрых.»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "And the rockets' red glare, the bombs bursting in air, gave proof through the night that our flag was still there. O say does that star-spangled banner yet wave o'er the land of the free and the home of the brave."</p>
 </div>
-<figcaption>Four-part SATB English choir mixed in the studio.</figcaption>
-</figure>
-
-Then I ran the exact same pipeline and the exact same studio mix on *Широка страна моя родная* in Russian, and the same physical model held both languages together.
-
-<figure class="audio-figure">
-<div class="audio audio-single">
+<div class="audio-panel" role="tabpanel" id="audio-7-panel-ru" data-lang="ru" aria-labelledby="audio-7-tab-ru">
+<div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="09_shiroka_strana_choir.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек! Я другой такой страны не знаю, где так вольно дышит человек.»<br><strong>EN:</strong> "Wide is my native land, many forests, fields, and rivers are in it! I know no other country like it, where a person breathes so freely."</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек! Я другой такой страны не знаю, где так вольно дышит человек.»</p>
 </div>
-<figcaption>Four-part SATB Russian choir through the exact same pipeline and studio mix.</figcaption>
+</div>
+<figcaption>Four-part SATB choir, same pipeline and studio mix: EN The Star-Spangled Banner, RU Широка страна моя родная.</figcaption>
 </figure>
 
 Three days earlier I asked a bot for Donald Duck and got "pew-pew". Turns out the best way to understand a black box is to refuse to rent one and build every hertz yourself.

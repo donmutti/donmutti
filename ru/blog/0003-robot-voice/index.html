@@ -172,10 +172,20 @@
 <h2 id="на-слабо">На слабо<a class="headerlink" href="#на-слабо" title="Ссылка на этот раздел">#</a></h2>
 <p>Всё началось с шутки в нашем Telegram-чате «Грок со Двора»: я подначил бота ответить голосом Дональда Дака на чистом Python, без облачных TTS и без нейросетей. В ответ прилетела никакая не утка, а аркадный лазер из восьмидесятых, делающий «пиу-пиу».</p>
 <figure class="audio-figure">
-<div class="audio audio-single">
-<audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-0-tab-ru" data-lang="ru" aria-controls="audio-0-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-0-tab-en" data-lang="en" aria-controls="audio-0-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-0-panel-ru" data-lang="ru" aria-labelledby="audio-0-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="01_pew_pew.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">Первая попытка сделать Дональда Дака: аркадный лазер из восьмидесятых, «пиу-пиу».</p>
 </div>
-<figcaption>RU: Первая попытка сделать Дональда Дака: аркадный лазер из восьмидесятых, «пиу-пиу».<br>EN: First attempt at Donald Duck: an 80s arcade laser going "pew-pew".</figcaption>
+<div class="audio-panel" role="tabpanel" id="audio-0-panel-en" data-lang="en" aria-labelledby="audio-0-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="01_pew_pew.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">First attempt at Donald Duck: an 80s arcade laser going "pew-pew".</p>
+</div>
+</div>
+<figcaption>Без речи: первая «утка» оказалась чистыми синусоидальными писками.</figcaption>
 </figure>
 
 <p>Ладно, похоже, лёгкой прогулки не будет.</p>
@@ -305,21 +315,22 @@
 
 <h2 id="четырёхголосый-хор-на-двух-языках">Четырёхголосый хор на двух языках<a class="headerlink" href="#четырёхголосый-хор-на-двух-языках" title="Ссылка на этот раздел">#</a></h2>
 <p>Я разложил <em>The Star-Spangled Banner</em> на четыре голосовые партии, отрендерил четыре сухих стема и свёл их в студии как в настоящем концертном зале: сопрано и альт чуть левее и правее, тенор и бас ближе к центру, басу добавил грудного тепла, у сопрано вырезал резкий верх середины, на хоровую шину повесил склеивающую компрессию, а сверху положил 2.2-секундную реверберацию зала.</p>
+<p>Потом я прогнал точно такой же пайплайн и точно такой же студийный микс на <em>«Широка страна моя родная»</em> на русском, и одна и та же физическая модель удержала оба языка. Вот оба гимна рядом: переключай вкладку, чтобы услышать другой язык.</p>
 <figure class="audio-figure">
-<div class="audio audio-single">
-<audio controls preload="metadata" src="08_star_spangled_choir.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "And the rockets' red glare, the bombs bursting in air, gave proof through the night that our flag was still there. O say does that star-spangled banner yet wave o'er the land of the free and the home of the brave."<br><strong>RU:</strong> «И багряный свет ракет, и разрывы бомб в небе доказывали сквозь ночь, что наш флаг всё ещё там. Скажи, развевается ли ещё то звёздно-полосатое знамя над землёй свободных и домом храбрых.»</p>
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-7-tab-ru" data-lang="ru" aria-controls="audio-7-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-7-tab-en" data-lang="en" aria-controls="audio-7-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-7-panel-ru" data-lang="ru" aria-labelledby="audio-7-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="09_shiroka_strana_choir.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек! Я другой такой страны не знаю, где так вольно дышит человек.»</p>
 </div>
-<figcaption>Четырёхголосый английский хор SATB, сведённый в студии.</figcaption>
-</figure>
-
-<p>Потом я прогнал точно такой же пайплайн и точно такой же студийный микс на <em>«Широка страна моя родная»</em> на русском, и одна и та же физическая модель удержала оба языка.</p>
-<figure class="audio-figure">
-<div class="audio audio-single">
-<audio controls preload="metadata" src="09_shiroka_strana_choir.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек! Я другой такой страны не знаю, где так вольно дышит человек.»<br><strong>EN:</strong> "Wide is my native land, many forests, fields, and rivers are in it! I know no other country like it, where a person breathes so freely."</p>
+<div class="audio-panel" role="tabpanel" id="audio-7-panel-en" data-lang="en" aria-labelledby="audio-7-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="08_star_spangled_choir.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "And the rockets' red glare, the bombs bursting in air, gave proof through the night that our flag was still there. O say does that star-spangled banner yet wave o'er the land of the free and the home of the brave."</p>
 </div>
-<figcaption>Четырёхголосый русский хор SATB через тот же самый пайплайн и студийный микс.</figcaption>
+</div>
+<figcaption>Четырёхголосый хор SATB, один пайплайн и один студийный микс: EN The Star-Spangled Banner, RU «Широка страна моя родная».</figcaption>
 </figure>
 
 <p>За три дня до этого я попросил у бота Дональда Дака и получил «пиу-пиу». Оказалось, лучший способ разобраться в чёрном ящике это отказаться его арендовать и собрать каждый герц самому.</p>
