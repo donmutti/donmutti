@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Как я научил робота говорить — Dmitrii Petukhov</title>
+  <meta name="description" content="Три дня от аркадного «пиу-пиу» из восьмидесятых до четырёхголосого хора на чистом Python, без облачных TTS и нейросетей.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://donmutti.com/ru/blog/0003-robot-voice/">
+  <link rel="alternate" hreflang="en" href="https://donmutti.com/blog/0003-robot-voice/">
+  <link rel="alternate" hreflang="ru" href="https://donmutti.com/ru/blog/0003-robot-voice/">
+  <link rel="alternate" hreflang="x-default" href="https://donmutti.com/blog/0003-robot-voice/">
+  <link rel="alternate" type="application/rss+xml" title="Блог – Дмитрий Петухов" href="/ru/feed.xml">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://donmutti.com/ru/blog/0003-robot-voice/">
+  <meta property="og:title" content="Как я научил робота говорить">
+  <meta property="og:description" content="Три дня от аркадного «пиу-пиу» из восьмидесятых до четырёхголосого хора на чистом Python, без облачных TTS и нейросетей.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://donmutti.com/card.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Как я научил робота говорить">
+  <meta name="twitter:description" content="Три дня от аркадного «пиу-пиу» из восьмидесятых до четырёхголосого хора на чистом Python, без облачных TTS и нейросетей.">
+  <meta name="twitter:image" content="https://donmutti.com/card.png">
+
+  <link rel="preload" href="/assets/fonts/Raleway-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/OpenSans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Raleway-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/OpenSans-700.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+/* Language switch and the Blog link. The pages reserve a top band so this never covers content. */
+
+.topnav {
+  position: fixed;
+  z-index: 2;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topnav-blog {
+  display: inline-block;
+  padding: 6px 11px 7px;
+  border: 1px solid #2b3647;
+  border-radius: 999px;
+  background: #111827;
+  color: #8d97a8;
+  font-family: 'Open Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topnav-blog:hover {
+  color: #cbd2dd;
+  text-decoration: none;
+}
+
+.topnav-blog[aria-current="page"] {
+  color: #fff;
+  background: #1c2536;
+}
+
+.topnav-blog:focus-visible {
+  outline: 2px solid #0186ff;
+  outline-offset: 2px;
+}
+
+.lang {
+  display: flex;
+  padding: 2px;
+  border: 1px solid #2b3647;
+  border-radius: 999px;
+  background: #111827;
+  font-family: 'Open Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.lang a {
+  color: #8d97a8;
+  text-decoration: none;
+  padding: 4px 9px 5px;
+  border-radius: 999px;
+}
+
+.lang a[aria-current="page"] {
+  color: #fff;
+  background: #1c2536;
+}
+
+.lang a:hover {
+  color: #cbd2dd;
+  text-decoration: none;
+}
+
+.lang a:focus-visible {
+  outline: 2px solid #0186ff;
+  outline-offset: 2px;
+}
+
+  </style>
+  <link rel="stylesheet" href="/assets/blog.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script defer src="/assets/blog.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://donmutti.com/ru/blog/0003-robot-voice/#article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://donmutti.com/ru/blog/0003-robot-voice/"
+  },
+  "headline": "Как я научил робота говорить",
+  "description": "Три дня от аркадного «пиу-пиу» из восьмидесятых до четырёхголосого хора на чистом Python, без облачных TTS и нейросетей.",
+  "inLanguage": "ru",
+  "url": "https://donmutti.com/ru/blog/0003-robot-voice/",
+  "image": "https://donmutti.com/card.png",
+  "author": {
+    "@type": "Person",
+    "@id": "https://donmutti.com/#person",
+    "name": "Дмитрий Петухов",
+    "url": "https://donmutti.com"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://donmutti.com/#person",
+    "name": "Дмитрий Петухов"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="topnav">
+    <a class="topnav-blog" href="/ru/events/">События</a>
+    <a class="topnav-blog" href="/ru/blog/" aria-current="page">Блог</a>
+    <nav class="lang" aria-label="Язык">
+    <a href="/blog/0003-robot-voice/" hreflang="en" lang="en">EN</a>
+    <a href="/ru/blog/0003-robot-voice/" hreflang="ru" lang="ru" aria-current="page">RU</a>
+    </nav>
+  </div>
+  <main>
+    <nav class="toolbar">
+      <a href="/ru/blog/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Блог</a>
+    </nav>
+
+    <article class="post">
+      <header class="post-head">
+        <h1>Как я научил робота говорить</h1>
+        <div class="post-meta"><span class="draft-badge">Черновик</span><span>Цель 2026-12-xx</span></div>
+      </header>
+
+      <div class="post-body">
+<p>Я строю персональных ИИ-компаньонов, которые умеют больше, чем просто переписываться: они видят, рисуют, запускают инструменты и отвечают вслух. Компаньон перестаёт ощущаться игрушкой в тот момент, когда у него появляется собственный голос, которым ты владеешь до последней звуковой волны, а не арендуешь по API у облачного TTS. Вот как мой бот начал этот путь и за три дня прошёл от Дональда Дака до четырёхголосого хора.</p>
+<h2 id="на-слабо">На слабо<a class="headerlink" href="#на-слабо" title="Ссылка на этот раздел">#</a></h2>
+<p>Всё началось с шутки в нашем Telegram-чате «Грок со Двора»: я подначил бота ответить голосом Дональда Дака на чистом Python, без облачных TTS и без нейросетей. В ответ прилетела никакая не утка, а аркадный лазер из восьмидесятых, делающий «пиу-пиу».</p>
+<figure>
+<audio controls preload="metadata" src="01_pew_pew.ogg"></audio>
+<figcaption>Первая попытка сделать Дональда Дака: аркадный лазер из восьмидесятых и сплошное «пиу-пиу».</figcaption>
+</figure>
+
+<p>Ладно, похоже, лёгкой прогулки не будет.</p>
+<h2 id="источник-и-фильтр">Источник и фильтр<a class="headerlink" href="#источник-и-фильтр" title="Ссылка на этот раздел">#</a></h2>
+<p>Честно говоря, я тогда даже не понимал, что там вообще забыла синусоида. Я просто сказал боту: «нет, заставь его говорить по-настоящему». Так я узнал, что человеческая речь устроена по модели «источник + фильтр»: голосовой импульс связок (Розенберга) прогоняется через каскад резонансных фильтров, которые называются формантами (F1-F4). Бот собрал это прямо у меня на глазах, и наружу вдруг полезли настоящие русские гласные: плоские и мёртвые, как терминал 1984 года, но, чёрт возьми, он заговорил.</p>
+<figure>
+<audio controls preload="metadata" src="02_formant_flat.ogg"></audio>
+<figcaption>Первая настоящая речь формантного синтезатора: плоская, как терминал 1984 года, но это уже голос.</figcaption>
+</figure>
+
+<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="c1"># Источник: последовательность импульсов Розенберга на основной частоте F0</span>
+<span class="n">src</span> <span class="o">=</span> <span class="n">rosenberg_pulse_train</span><span class="p">(</span><span class="n">f0_hz</span><span class="p">,</span> <span class="n">duration_s</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">44100</span><span class="p">)</span>
+<span class="c1"># Фильтр: каскад резонансных биквадратных формант (F1, F2, F3, F4)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">src</span>
+<span class="k">for</span> <span class="n">freq</span><span class="p">,</span> <span class="n">bw</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">730</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="p">(</span><span class="mi">1090</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">2440</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">160</span><span class="p">)]:</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">biquad_resonator</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">bw</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">44100</span><span class="p">)</span></code></pre></div>
+<p><em>Весь момент озарения в шести строчках: жужжание голосовых связок, пропущенное через четыре резонансные полости.</em></p>
+<h2 id="согласные-как-чистый-физический-хаос">Согласные как чистый физический хаос<a class="headerlink" href="#согласные-как-чистый-физический-хаос" title="Ссылка на этот раздел">#</a></h2>
+<p>Мы с самого начала гоняли и английский, и русский, и мне уже показалось, что задача почти решена, пока я не скормил ему обычную фразу и не получил сплошную кашу. Так до меня дошло, что гласные были разминкой: настоящая физическая дичь начинается на согласных. Взрывным вроде <code>p/t/k</code> нужны микропауза и резкий шумовой щелчок, щелевым вроде <code>sh/s</code> нужно полосовое шипение, и всё это обязано плавно перетекать в следующую гласную (коартикуляция), иначе мозг мгновенно чует фальшь.</p>
+<figure>
+<audio controls preload="metadata" src="03_consonants_before_after.ogg"></audio>
+<figcaption>Одна и та же фраза до и после: размазанная ранняя попытка против собранных взрывных, шипящих и коартикуляции.</figcaption>
+</figure>
+
+<h2 id="характер-вместо-лифта">Характер вместо лифта<a class="headerlink" href="#характер-вместо-лифта" title="Ссылка на этот раздел">#</a></h2>
+<p>Окей, слова он выговаривать научился, но звучал всё ещё как лифт, объявляющий третий этаж. Тут я познакомился с просодией: кривой основного тона (<code>F0</code>), спадом интонации к концу фразы, ударными горбами, микропаузами и лёгким вибрато. Мы прикрутили простую разметку для ударений и интонационных акцентов, и робот перестал просто зачитывать текст: у него появился характер.</p>
+<figure>
+<audio controls preload="metadata" src="04_prosody_ru.ogg"></audio>
+<figcaption>Живая русская интонация, ударные акценты, фразировка и микропаузы.</figcaption>
+</figure>
+
+<h2 id="английские-фонемы-и-конвейер-по-спектрограммам">Английские фонемы и конвейер по спектрограммам<a class="headerlink" href="#английские-фонемы-и-конвейер-по-спектрограммам" title="Ссылка на этот раздел">#</a></h2>
+<p>Мы с самого старта играли и с русским, и с английским, и тут реальность дала сдачи: русские фонемы не равны английским, так что все сорок с лишним английских пришлось проектировать с нуля. Погоди, их десятки, намного больше, чем букв в алфавите: как мне вообще настраивать всё это руками? Именно это заставило нас бросить угадывания на слух и собрать нормальный инженерный конвейер: рендерим клип, кладём его спектрограмму рядом с XTTS-v2 и крутим физику (вроде привязки взрыва на английских <code>K/P</code> и полосы придыхания на 3.5 кГц), пока картинки реально не совпадут.</p>
+<figure>
+<audio controls preload="metadata" src="05_en_before_after.ogg"></audio>
+<figcaption>Английская тестовая фраза: сломанный ранний проход против откалиброванного движка v3.</figcaption>
+</figure>
+
+<figure><img draggable="false" loading="lazy" decoding="async" width="2240" height="1092" alt="Сравнение спектрограмм XTTS-v2 и нашего формантного синтезатора v3 на английских взрывных K/P" src="/ru/blog/0003-robot-voice/kp8_ref_vs_v3.png" />
+<figcaption>Конец гаданию на слух: эталон XTTS-v2 (сверху) против нашего формантного синтезатора v3 на чистом Python (снизу) на английских K/P.</figcaption>
+</figure>
+<h2 id="пение-по-нотам">Пение по нотам<a class="headerlink" href="#пение-по-нотам" title="Ссылка на этот раздел">#</a></h2>
+<p>А потом в голову пришла до смешного очевидная мысль: если речевой тон <code>F0</code> это просто кривая во времени, что будет, если скормить туда музыкальные ноты вместо речевой интонации? Мы привязали слоги к длительностям нот, добавили немного портаменто и певческого вибрато, и робот вдруг перестал говорить: он запел в ноты, с нулём сэмплов и без всякого автотюна.</p>
+<figure>
+<audio controls preload="metadata" src="06_solo_sing_ru.ogg"></audio>
+<figcaption>Короткий сольный русский куплет, спетый одним голосом прямо по нотной партитуре.</figcaption>
+</figure>
+
+<h2 id="отделяем-певца-от-пульта">Отделяем певца от пульта<a class="headerlink" href="#отделяем-певца-от-пульта" title="Ссылка на этот раздел">#</a></h2>
+<p>Разумеется, следующей идеей стал четырёхголосый хор, и первым порывом было слепить монолитный <code>choir.py</code>, который и поёт, и сводит всё в одном скрипте. На полпути я его прибил: певец должен только петь, а не притворяться микшерным пультом. Я перенёс партии <code>soprano</code>, <code>alto</code>, <code>tenor</code> и <code>bass</code> в <code>sing.py</code>, чтобы на выходе были сухие необработанные WAV-дорожки, а сведение отдал в отдельный проект, который строю прямо сейчас: свою собственную профессиональную аудиостудию (она заслуживает отдельной статьи).</p>
+<figure>
+<audio controls preload="metadata" src="07_dry_bass_stem.ogg"></audio>
+<figcaption>Сырой необработанный моно-стем одной партии (bass) прямо из sing.py.</figcaption>
+</figure>
+
+<h2 id="четырёхголосый-хор-на-двух-языках">Четырёхголосый хор на двух языках<a class="headerlink" href="#четырёхголосый-хор-на-двух-языках" title="Ссылка на этот раздел">#</a></h2>
+<p>Я разложил <em>The Star-Spangled Banner</em> на четыре голосовые партии, отрендерил четыре сухих стема и свёл их в студии как в настоящем концертном зале: сопрано и альт чуть левее и правее, тенор и бас ближе к центру, басу добавил грудного тепла, у сопрано вырезал резкий верх середины, на хоровую шину повесил склеивающую компрессию, а сверху положил 2.2-секундную реверберацию зала.</p>
+<figure>
+<audio controls preload="metadata" src="08_star_spangled_choir.ogg"></audio>
+<figcaption>Четырёхголосый английский хор SATB, сведённый в студии.</figcaption>
+</figure>
+
+<p>Потом я прогнал точно такой же пайплайн и точно такой же студийный микс на <em>«Широка страна моя родная»</em> на русском, и одна и та же физическая модель удержала оба языка.</p>
+<figure>
+<audio controls preload="metadata" src="09_shiroka_strana_choir.ogg"></audio>
+<figcaption>Четырёхголосый русский хор SATB через тот же самый пайплайн и студийный микс.</figcaption>
+</figure>
+
+<p>За три дня до этого я попросил у бота Дональда Дака и получил «пиу-пиу». Оказалось, лучший способ разобраться в чёрном ящике это отказаться его арендовать и собрать каждый герц самому.</p>
+<hr />
+<p>P.S. Помнишь ту аудиостудию, про которую я упоминал? Следующий пост будет о том, как мы её построили. Вот короткий тизер того, как она звучит, когда не сводит хор.</p>
+<figure>
+<audio controls preload="metadata" src="10_funk_112_teaser.ogg"></audio>
+<figcaption>Тизер следующей статьи: фанк на 112 BPM прямо из аудиостудии.</figcaption>
+</figure>
+      </div>
+
+    </article>
+
+  </main>
+</body>
+</html>
