@@ -8,6 +8,7 @@
   <meta name="description" content="{{description}}">
 {{robots}}  <link rel="canonical" href="{{canonical}}">
 {{hreflang}}
+  <link rel="alternate" type="application/rss+xml" title="{{rss_title}}" href="{{rss_href}}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
 {{social}}
@@ -17,7 +18,9 @@
   <link rel="preload" href="/assets/fonts/Raleway-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/OpenSans-700.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/assets/lang.css">
+  <style>
+{{lang_css}}
+  </style>
   <link rel="stylesheet" href="/assets/blog.css">
   <script>document.documentElement.classList.add('js');</script>
   <script defer src="/assets/blog.js"></script>
@@ -25,11 +28,11 @@
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
-  <script defer src="/_vercel/web-analytics/script.js"></script>
 {{jsonld}}
 </head>
 <body>
   <div class="topnav">
+    <a class="topnav-blog" href="{{events_href}}">{{events_label}}</a>
     <a class="topnav-blog" href="{{blog_href}}"{{blog_current}}>{{blog_label}}</a>
     <nav class="lang" aria-label="{{lang_label}}">
 {{lang_links}}

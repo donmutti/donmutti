@@ -10,6 +10,7 @@
   <link rel="alternate" hreflang="en" href="https://donmutti.com/blog/">
   <link rel="alternate" hreflang="ru" href="https://donmutti.com/ru/blog/">
   <link rel="alternate" hreflang="x-default" href="https://donmutti.com/blog/">
+  <link rel="alternate" type="application/rss+xml" title="Blog – Dmitrii Petukhov" href="/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
   <meta property="og:type" content="website">
@@ -30,7 +31,86 @@
   <link rel="preload" href="/assets/fonts/Raleway-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/OpenSans-700.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/assets/lang.css">
+  <style>
+/* Language switch and the Blog link. The pages reserve a top band so this never covers content. */
+
+.topnav {
+  position: fixed;
+  z-index: 2;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topnav-blog {
+  display: inline-block;
+  padding: 6px 11px 7px;
+  border: 1px solid #2b3647;
+  border-radius: 999px;
+  background: #111827;
+  color: #8d97a8;
+  font-family: 'Open Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topnav-blog:hover {
+  color: #cbd2dd;
+  text-decoration: none;
+}
+
+.topnav-blog[aria-current="page"] {
+  color: #fff;
+  background: #1c2536;
+}
+
+.topnav-blog:focus-visible {
+  outline: 2px solid #0186ff;
+  outline-offset: 2px;
+}
+
+.lang {
+  display: flex;
+  padding: 2px;
+  border: 1px solid #2b3647;
+  border-radius: 999px;
+  background: #111827;
+  font-family: 'Open Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.lang a {
+  color: #8d97a8;
+  text-decoration: none;
+  padding: 4px 9px 5px;
+  border-radius: 999px;
+}
+
+.lang a[aria-current="page"] {
+  color: #fff;
+  background: #1c2536;
+}
+
+.lang a:hover {
+  color: #cbd2dd;
+  text-decoration: none;
+}
+
+.lang a:focus-visible {
+  outline: 2px solid #0186ff;
+  outline-offset: 2px;
+}
+
+  </style>
   <link rel="stylesheet" href="/assets/blog.css">
   <script>document.documentElement.classList.add('js');</script>
   <script defer src="/assets/blog.js"></script>
@@ -38,11 +118,11 @@
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
-  <script defer src="/_vercel/web-analytics/script.js"></script>
 
 </head>
 <body>
   <div class="topnav">
+    <a class="topnav-blog" href="/events/">Events</a>
     <a class="topnav-blog" href="/blog/" aria-current="page">Blog</a>
     <nav class="lang" aria-label="Language">
     <a href="/blog/" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -55,15 +135,8 @@
     </nav>
 
     <h1 class="list-title">Blog</h1>
-    <ul class="post-list">
-      <li class="post-card">
-        <div class="post-date"><time datetime="2026-11-25">25 November 2026</time></div>
-        <a class="post-card-title" href="/blog/0001-robot-voice/">Pew-pew: how we built a robot a voice out of formulas</a>
-        <div class="post-meta"><span class="tags"><a class="tag" href="/blog/tags/ai/">AI</a><a class="tag" href="/blog/tags/voice/">Voice</a><a class="tag" href="/blog/tags/bots/">Bots</a></span></div>
-        <p class="post-card-desc">How a Donald Duck joke turned, over one evening and one long day, into a formant speech synthesizer with its own intonation markup language.</p>
-      </li>
-
-    </ul>
+    <p class="list-empty">The first article is on its way.</p>
+    <p class="list-home"><a href="/">Home</a> · <a href="/events/">Events</a> · <a href="/blog/">Blog</a></p>
 
 
   </main>

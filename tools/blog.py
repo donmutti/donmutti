@@ -3,10 +3,10 @@
 
 Sources live in blog/<nnnn>_<slug>/ (underscore). Built pages are generated
 into blog/<nnnn>-<slug>/ and ru/blog/<nnnn>-<slug>/ (hyphen), together with
-the lists, the tag pages and the blog entries of sitemap.xml.
+the lists, the tag pages, the RSS feeds (feed.xml, ru/feed.xml) and the blog entries of sitemap.xml.
 
     python3 tools/blog.py start <slug> --target 2026-12-xx --title "..." --title-ru "..."
-    python3 tools/blog.py build [--number N] [--out DIR] [--media DIR]
+    python3 tools/blog.py build [--number N] [--out DIR]
     python3 tools/blog.py publish --number N [--date YYYY-MM-DD]
     python3 tools/blog.py new-draft --number N --platform x|linkedin [--lang en|ru] [--target DATE]
     python3 tools/blog.py post-published --number N --file NAME --url URL [--date YYYY-MM-DD]
@@ -20,6 +20,8 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import email.utils
+import xml.etree.ElementTree as ET
 import html
 import json
 import os
@@ -37,7 +39,6 @@ LANGS = ("en", "ru")
 PLATFORMS = ("x", "linkedin")
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".avif")
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-TAG_RE = re.compile(r"^[A-Za-z0-9]+(-[A-Za-z0-9]+)*$")
 SRC_DIR_RE = re.compile(r"^(\d{4})_([a-z0-9]+(?:-[a-z0-9]+)*)$")
 MASK_RE = re.compile(r"^\d{4}-(\d{2}|xx)-(\d{2}|xx)$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -51,20 +52,20 @@ S = {
     "en": {
         "lang_label": "Language", "back_home": "Back", "back_list": "Blog", "blog": "Blog",
         "list_description": "Articles by Dmitrii Petukhov.", "empty": "The first article is on its way.", "empty_home": "Home",
+        "events": "Events",
         "tag": "Tag", "updated": "Updated", "see_also": "See also", "discussion": "Discussion",
-        "thread": "Thread", "copy": "Copy", "copied": "Copied",
-        "anchor": "Link to this section", "table": "Table",
-        "audio": "Audio language", "audio_fallback": "The browser cannot play this audio.",
+        "thread": "Thread", "copy": "Copy", "copied": "Copied", "draft": "Draft",
+        "target": "Target", "anchor": "Link to this section", "table": "Table",
         "footnote_back": "Jump back to footnote %d in the text", "author": "Dmitrii Petukhov",
         "locale": "en_US", "home": "/", "prefix": "",
     },
     "ru": {
         "lang_label": "Язык", "back_home": "Назад", "back_list": "Блог", "blog": "Блог",
         "list_description": "Статьи Дмитрия Петухова.", "empty": "Первая статья уже в работе.", "empty_home": "На главную",
+        "events": "События",
         "tag": "Тег", "updated": "Обновлено", "see_also": "Читайте также", "discussion": "Обсуждение",
-        "thread": "Тред", "copy": "Копировать", "copied": "Скопировано",
-        "anchor": "Ссылка на этот раздел", "table": "Таблица",
-        "audio": "Язык записи", "audio_fallback": "Браузер не может воспроизвести это аудио.",
+        "thread": "Тред", "copy": "Копировать", "copied": "Скопировано", "draft": "Черновик",
+        "target": "Цель", "anchor": "Ссылка на этот раздел", "table": "Таблица",
         "footnote_back": "Вернуться к сноске %d в тексте", "author": "Дмитрий Петухов",
         "locale": "ru_RU", "home": "/ru/", "prefix": "/ru",
     },
@@ -338,13 +339,9 @@ class Article:
             out.append(f"meta slug {self.meta.get('slug')!r} does not match folder slug {self.slug!r}")
         if self.is_published and not (self.published and DATE_RE.match(str(self.published))):
             out.append("published needs an exact date YYYY-MM-DD")
-        seen_tags = set()
         for t in self.tags:
-            if not TAG_RE.match(str(t)):
+            if not SLUG_RE.match(str(t)):
                 out.append(f"tag {t!r} is not kebab-case")
-            elif tag_slug(t) in seen_tags:
-                out.append(f"tag {t!r} repeats another tag")
-            seen_tags.add(tag_slug(t))
         if self.cover and not (self.dir / str(self.cover)).exists():
             out.append(f"cover {self.cover} does not exist")
         for lang in LANGS:
@@ -486,137 +483,12 @@ def image_size(path: pathlib.Path):
     return None
 
 
-
-# ----------------------------------------------------------------------------
-# Audio tabs
-# ----------------------------------------------------------------------------
-
-AUDIO_FENCE_RE = re.compile(r'<pre><code class="language-audio">(.*?)</code></pre>', re.S)
-AUDIO_KEY_RE = re.compile(r'^(ru|en|src|caption)\s*:\s*(.*)$', re.I)
-
-
-def parse_audio_fence(text: str) -> tuple[dict[str, str], str | None]:
-    """Parse the body of a fenced audio element. Returns (fields, error)."""
-    fields: dict[str, str] = {}
-    leftover: list[str] = []
-    for raw in html.unescape(text).splitlines():
-        line = raw.strip()
-        if not line:
-            continue
-        m = AUDIO_KEY_RE.match(line)
-        if not m:
-            if re.match(r"^[A-Za-z_][\w-]*\s*:", line):
-                key = line.split(":", 1)[0].strip()
-                return fields, f"fenced audio has unknown key {key}"
-            leftover.append(line)
-            continue
-        key = m.group(1).lower()
-        value = m.group(2).strip()
-        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-            value = value[1:-1]
-        if key in fields:
-            return fields, f"fenced audio has two {key} lines"
-        fields[key] = value
-    if leftover:
-        if "caption" in fields:
-            return fields, "fenced audio has unexpected text"
-        fields["caption"] = " ".join(leftover)
-    if fields.get("src"):
-        if fields.get("ru") or fields.get("en"):
-            return fields, "fenced audio has src together with ru or en"
-        return fields, None
-    if not fields.get("ru"):
-        return fields, "fenced audio is missing a ru source"
-    if not fields.get("en"):
-        return fields, "fenced audio is missing an en source"
-    return fields, None
-
-
-def resolve_audio_src(src: str, article: Article, lang: str) -> str | None:
-    src = src.strip()
-    if not src:
-        return None
-    if re.match(r"^https?://", src, re.I) or (src.startswith("/") and not src.startswith("//")):
-        return src
-    if re.match(r"^[a-z][a-z0-9+.-]*:", src, re.I) or src.startswith("//"):
-        return None
-    path = pathlib.PurePosixPath(src)
-    if ".." in path.parts:
-        return None
-    return article.url(lang) + src
-
-
-def is_source_audio_path(src: str) -> bool:
-    """True when src should be a file in the article source folder."""
-    src = src.strip()
-    if not src:
-        return False
-    if re.match(r"^https?://", src, re.I) or src.startswith("/") or src.startswith("//"):
-        return False
-    if re.match(r"^[a-z][a-z0-9+.-]*:", src, re.I):
-        return False
-    return ".." not in pathlib.PurePosixPath(src).parts
-
-
-AUDIO_MD_FENCE_RE = re.compile(r"^```audio[ \t]*\n(.*?)(?:^```[ \t]*\n?|\Z)", re.M | re.S)
-
-
-def find_audio_file(article: Article, src: str, media: pathlib.Path | None = None) -> pathlib.Path | None:
-    """A relative audio path from the source folder, or from --media if it is missing there."""
-    if not is_source_audio_path(src):
-        return None
-    local = article.dir / src
-    if local.is_file():
-        return local
-    if media is None:
-        return None
-    try:
-        root = media.resolve()
-        resolved = (media / src).resolve()
-    except OSError:
-        return None
-    if not resolved.is_file():
-        return None
-    if resolved != root and root not in resolved.parents:
-        return None
-    return resolved
-
-
-def referenced_audio(article: Article, media: pathlib.Path | None = None) -> list[tuple[str, pathlib.Path]]:
-    """Relative audio sources in en.md and ru.md that resolve from the source folder or --media."""
-    out: list[tuple[str, pathlib.Path]] = []
-    seen: set[pathlib.Path] = set()
-    for lang in LANGS:
-        t = article.text[lang]
-        if not t:
-            continue
-        for m in AUDIO_MD_FENCE_RE.finditer(t["body"]):
-            fields, err = parse_audio_fence(m.group(1))
-            if err:
-                continue
-            for key in ("ru", "en", "src"):
-                src = (fields.get(key) or "").strip()
-                file = find_audio_file(article, src, media)
-                if file is None:
-                    continue
-                try:
-                    key_path = file.resolve()
-                except OSError:
-                    continue
-                if key_path in seen:
-                    continue
-                seen.add(key_path)
-                out.append((src, file))
-    return out
-
-
 class Renderer:
     """Turns one article body into HTML with the article components."""
 
-    def __init__(self, article: Article, lang: str, media: pathlib.Path | None = None):
+    def __init__(self, article: Article, lang: str):
         self.article = article
         self.lang = lang
-        self.media = media
         self.errors: list[str] = []
 
     def render(self, body: str) -> str:
@@ -635,7 +507,6 @@ class Renderer:
         out = self._images(out)
         out = self._links(out)
         out = self._tables(out)
-        out = self._audio(out)
         out = self._code(out)
         return out
 
@@ -706,77 +577,6 @@ class Renderer:
         label = esc(S[self.lang]["table"])
         out = re.sub(r"<table>", f'<div class="table-wrap" tabindex="0" role="region" aria-label="{label}">\n<table>', out)
         return out.replace("</table>", "</table>\n</div>")
-
-
-    # audio tabs
-
-    def _audio(self, out: str) -> str:
-        s = S[self.lang]
-        n = 0
-
-        def repl(m):
-            nonlocal n
-            fields, err = parse_audio_fence(m.group(1))
-            if err:
-                self.errors.append(err)
-                return m.group(0)
-            srcs = {}
-            keys = ("src",) if fields.get("src") else ("ru", "en")
-            for key in keys:
-                raw = fields[key]
-                url = resolve_audio_src(raw, self.article, self.lang)
-                if url is None:
-                    self.errors.append(f"fenced audio has a bad {key} source {raw!r}")
-                    continue
-                if is_source_audio_path(raw) and find_audio_file(self.article, raw, self.media) is None:
-                    where = f"{self.article.dir.name}/"
-                    if self.media is not None:
-                        where += " or the media directory"
-                    self.errors.append(f"audio {raw} is not in {where}")
-                srcs[key] = url
-            if any(key not in srcs for key in keys):
-                return m.group(0)
-            caption = (fields.get("caption") or "").strip()
-            cap = f'\n<figcaption>{esc(caption)}</figcaption>' if caption else ""
-            if keys == ("src",):
-                return (
-                    f'<figure class="audio-figure"><div class="audio audio-single">'
-                    f'<audio controls preload="metadata" src="{esc(srcs["src"])}">{esc(s["audio_fallback"])}</audio>'
-                    f'</div>{cap}</figure>'
-                )
-            n += 1
-            order = [self.lang, "en" if self.lang != "en" else "ru"]
-            labels = {"ru": "RU", "en": "EN"}
-            tabs = []
-            panels = []
-            for i, lang in enumerate(order):
-                selected = i == 0
-                tab_id = f"audio-{n}-tab-{lang}"
-                panel_id = f"audio-{n}-panel-{lang}"
-                tabs.append(
-                    f'<button type="button" role="tab" class="audio-tab" id="{tab_id}" '
-                    f'data-lang="{lang}" aria-controls="{panel_id}" '
-                    f'aria-selected="{"true" if selected else "false"}" '
-                    f'tabindex="{0 if selected else -1}">{labels[lang]}</button>'
-                )
-                panels.append(
-                    f'<div class="audio-panel{" is-active" if selected else ""}" role="tabpanel" '
-                    f'id="{panel_id}" data-lang="{lang}" aria-labelledby="{tab_id}">'
-                    f'<div class="audio-panel-label">{labels[lang]}</div>'
-                    f'<audio controls preload="metadata" src="{esc(srcs[lang])}">{esc(s["audio_fallback"])}</audio>'
-                    f'</div>'
-                )
-            return (
-                f'<figure class="audio-figure">'
-                f'<div class="audio audio-tabs">'
-                f'<div class="audio-bar"><div class="audio-tablist" role="tablist" '
-                f'aria-label="{esc(s["audio"])}">{"".join(tabs)}</div></div>'
-                f'{"".join(panels)}</div>'
-                f'{cap}</figure>'
-            )
-
-        return AUDIO_FENCE_RE.sub(repl, out)
-
 
     # code and code tabs
 
@@ -856,13 +656,16 @@ def page(lang: str, title: str, description: str, canonical_path: str, en_path: 
          social: str, jsonld: str, content: str, noindex: bool = False) -> str:
     s = S[lang]
     robots = '  <meta name="robots" content="noindex, nofollow">\n' if noindex else ""
+    lang_css = (ROOT / "assets" / "lang.css").read_text(encoding="utf-8")
     return render_template(
         "page.html", lang=lang, title=esc(title), description=esc(description), robots=robots,
         canonical=esc(SITE + canonical_path), hreflang=hreflang_block(en_path, ru_path),
         social=social, jsonld=jsonld, lang_label=esc(s["lang_label"]),
         lang_links=lang_links(en_path, ru_path, lang),
+        events_href=s["prefix"] + "/events/", events_label=esc(s["events"]),
         blog_href=s["prefix"] + "/blog/", blog_label=esc(s["blog"]),
-        blog_current=' aria-current="page"', content=content)
+        blog_current=' aria-current="page"', content=content, lang_css=lang_css,
+        rss_title=esc(f"{s['blog']} – {s['author']}"), rss_href=f"{s['prefix']}/feed.xml")
 
 
 def social_block(lang: str, kind: str, url: str, title: str, description: str, image: str,
@@ -898,42 +701,29 @@ def jsonld_block(data: dict) -> str:
     return f'  <script type="application/ld+json">\n{text}\n  </script>'
 
 
-def tag_slug(tag) -> str:
-    """The URL form of a tag: the tag as written, in lower case."""
-    return str(tag).lower()
-
-
-def tag_names(articles) -> dict[str, str]:
-    """Tag URL form to its display spelling, the first one met in number order."""
-    names: dict[str, str] = {}
-    for a in sorted(articles, key=lambda x: x.number):
-        for t in a.tags:
-            names.setdefault(tag_slug(t), str(t))
-    return dict(sorted(names.items()))
-
-
 def tags_html(tags, lang: str, linked: bool = True) -> str:
     if not tags:
         return ""
     prefix = S[lang]["prefix"]
     chips = "".join(
-        (f'<a class="tag" href="{prefix}/blog/tags/{esc(tag_slug(t))}/">{esc(t)}</a>' if linked else f'<span class="tag">{esc(t)}</span>')
+        (f'<a class="tag" href="{prefix}/blog/tags/{esc(t)}/">{esc(t)}</a>' if linked else f'<span class="tag">{esc(t)}</span>')
         for t in tags)
     return f'<span class="tags">{chips}</span>'
 
 
-def date_html(article: Article, lang: str) -> str:
-    date = str(article.published if article.is_published else (article.target or ""))
-    if DATE_RE.match(date):
-        return f'<div class="post-date"><time datetime="{esc(date)}">{esc(fmt_date(date, lang))}</time></div>'
-    if date:
-        return f'<div class="post-date"><time>{esc(date)}</time></div>'
-    return ""
-
-
-def tags_line(article: Article, lang: str) -> str:
+def meta_line(article: Article, lang: str) -> str:
+    s = S[lang]
+    parts = []
+    if article.is_published:
+        parts.append(f'<time datetime="{esc(article.published)}">{esc(fmt_date(article.published, lang))}</time>')
+    else:
+        parts.append(f'<span class="draft-badge">{esc(s["draft"])}</span>')
+        if article.target:
+            parts.append(f'<span>{esc(s["target"])} {esc(article.target)}</span>')
     t = tags_html(article.tags, lang)
-    return f'<div class="post-meta">{t}</div>' if t else ""
+    if t:
+        parts.append(t)
+    return "".join(parts)
 
 
 def updates_section(article: Article, lang: str) -> str:
@@ -988,16 +778,16 @@ def discussion_section(article: Article, lang: str) -> str:
     return render_template("section.html", cls="discussion", heading=esc(s["discussion"]), content="\n".join(blocks))
 
 
-def render_article_page(article: Article, lang: str, errors: list[str], media: pathlib.Path | None = None) -> str:
+def render_article_page(article: Article, lang: str, errors: list[str]) -> str:
     s = S[lang]
     t = article.text[lang]
-    r = Renderer(article, lang, media)
+    r = Renderer(article, lang)
     body = r.render(t["body"])
     errors.extend(f"{article.key} {lang}: {e}" for e in r.errors)
     sections = "".join((updates_section(article, lang), see_also_section(article, lang), discussion_section(article, lang)))
     content = render_template(
         "article.html", back_href=S[lang]["prefix"] + "/blog/", back_label=esc(s["back_list"]),
-        title=esc(article.title(lang)), date=date_html(article, lang), meta=tags_line(article, lang), body=body, sections=sections)
+        title=esc(article.title(lang)), meta=meta_line(article, lang), body=body, sections=sections)
     url = SITE + article.url(lang)
     title = f'{article.title(lang)} — Dmitrii Petukhov'
     desc = t["description"]
@@ -1027,12 +817,12 @@ def render_article_page(article: Article, lang: str, errors: list[str], media: p
                 jsonld_block(ld), content, noindex=not article.is_published)
 
 
-def render_list_page(lang: str, articles: list[Article], tag: str | None, tag_name: str | None = None) -> str:
+def render_list_page(lang: str, articles: list[Article], tag: str | None) -> str:
     s = S[lang]
     prefix = s["prefix"]
     if articles:
         cards = "\n".join(
-            render_template("card.html", href=esc(a.url(lang)), title=esc(a.title(lang)), date=date_html(a, lang), meta=tags_line(a, lang),
+            render_template("card.html", href=esc(a.url(lang)), title=esc(a.title(lang)), meta=meta_line(a, lang),
                             description=esc(a.text[lang]["description"]))
             for a in articles)
         body = f'    <ul class="post-list">\n{cards}\n    </ul>\n'
@@ -1041,14 +831,18 @@ def render_list_page(lang: str, articles: list[Article], tag: str | None, tag_na
     else:
         body = (
             f'    <p class="list-empty">{esc(s["empty"])}</p>\n'
-            f'    <p class="list-home"><a href="{esc(s["home"])}">{esc(s["empty_home"])}</a></p>\n'
+            f'    <p class="list-home">'
+            f'<a href="{esc(s["home"])}">{esc(s["empty_home"])}</a>'
+            f' · <a href="{esc(s["prefix"] + "/events/")}">{esc(s["events"])}</a>'
+            f' · <a href="{esc(s["prefix"] + "/blog/")}">{esc(s["blog"])}</a>'
+            f'</p>\n'
         )
     if tag:
-        title_text = f'{s["tag"]}: {tag_name or tag}'
+        title_text = f'{s["tag"]}: {tag}'
         en_path, ru_path = f"/blog/tags/{tag}/", f"/ru/blog/tags/{tag}/"
         back = f"{prefix}/blog/"
         back_label = s["back_list"]
-        desc = f'{s["blog"]}: {tag_name or tag}'
+        desc = f'{s["blog"]}: {tag}'
     else:
         title_text = s["blog"]
         en_path, ru_path = "/blog/", "/ru/blog/"
@@ -1105,16 +899,6 @@ def copy_images(article: Article, out: pathlib.Path) -> None:
             shutil.copy2(img, dest / img.name)
 
 
-def copy_audio(article: Article, out: pathlib.Path, media: pathlib.Path | None = None) -> None:
-    for lang in LANGS:
-        dest = out / article.url(lang).strip("/")
-        dest.mkdir(parents=True, exist_ok=True)
-        for rel, file in referenced_audio(article, media):
-            target = dest / rel
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(file, target)
-
-
 def sitemap_entry(en_path: str, ru_path: str, loc_path: str, lastmod: str | None) -> str:
     en, ru, loc = SITE + en_path, SITE + ru_path, SITE + loc_path
     lm = f"\n    <lastmod>{lastmod}</lastmod>" if lastmod else ""
@@ -1144,7 +928,7 @@ def update_sitemap(out: pathlib.Path, published: list[Article]) -> None:
     entries += sitemap_entry("/blog/", "/ru/blog/", "/blog/", None)
     entries += sitemap_entry("/blog/", "/ru/blog/", "/ru/blog/", None)
     if published:
-        for tag in tag_names(published):
+        for tag in sorted({str(t) for a in published for t in a.tags}):
             entries += sitemap_entry(f"/blog/tags/{tag}/", f"/ru/blog/tags/{tag}/", f"/blog/tags/{tag}/", None)
             entries += sitemap_entry(f"/blog/tags/{tag}/", f"/ru/blog/tags/{tag}/", f"/ru/blog/tags/{tag}/", None)
         for a in published:
@@ -1155,7 +939,56 @@ def update_sitemap(out: pathlib.Path, published: list[Article]) -> None:
     write(out / "sitemap.xml", text)
 
 
-def build(out: pathlib.Path | None = None, number: int | None = None, media: pathlib.Path | None = None) -> list[str]:
+
+ATOM_NS = "http://www.w3.org/2005/Atom"
+ET.register_namespace("atom", ATOM_NS)
+
+
+def _rfc2822_date(iso_date: str) -> str:
+    dt = datetime.datetime.strptime(iso_date, "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc)
+    return email.utils.format_datetime(dt, usegmt=True)
+
+
+def write_feeds(out: pathlib.Path, published: list[Article]) -> None:
+    """Write static RSS 2.0 feeds at feed.xml (en) and ru/feed.xml (ru)."""
+    for lang in LANGS:
+        s = S[lang]
+        feed_path = f"{s['prefix']}/feed.xml"
+        feed_url = SITE + feed_path
+        blog_url = f"{SITE}{s['prefix']}/blog/"
+
+        rss = ET.Element("rss", {"version": "2.0"})
+        channel = ET.SubElement(rss, "channel")
+        ET.SubElement(channel, "title").text = f"{s['blog']} – {s['author']}"
+        ET.SubElement(channel, "link").text = blog_url
+        ET.SubElement(channel, "description").text = s["list_description"]
+        ET.SubElement(channel, "language").text = lang
+        ET.SubElement(channel, f"{{{ATOM_NS}}}link", {
+            "href": feed_url,
+            "rel": "self",
+            "type": "application/rss+xml",
+        })
+
+        lang_items = [a for a in published if lang in a.text]
+        if lang_items:
+            ET.SubElement(channel, "lastBuildDate").text = _rfc2822_date(str(lang_items[0].published))
+
+        for a in lang_items:
+            t = a.text[lang]
+            item_url = SITE + a.url(lang)
+            item = ET.SubElement(channel, "item")
+            ET.SubElement(item, "title").text = t["title"]
+            ET.SubElement(item, "link").text = item_url
+            ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = item_url
+            ET.SubElement(item, "pubDate").text = _rfc2822_date(str(a.published))
+            ET.SubElement(item, "description").text = t["description"]
+
+        ET.indent(rss, space="  ")
+        xml_text = ET.tostring(rss, encoding="unicode", xml_declaration=True) + "\n"
+        write(out / feed_path.lstrip("/"), xml_text)
+
+
+def build(out: pathlib.Path | None = None, number: int | None = None) -> list[str]:
     articles = load_articles()
     report: list[str] = []
     errors: list[str] = []
@@ -1169,30 +1002,30 @@ def build(out: pathlib.Path | None = None, number: int | None = None, media: pat
         if probs:
             raise BlogError(f"{a.dir.name}: " + "; ".join(probs))
 
-    site_media = media if out is not None else None
     clean_built(site_out)
     for a in published:
         for lang in LANGS:
-            write(site_out / a.url(lang).strip("/") / "index.html", render_article_page(a, lang, errors, site_media))
+            write(site_out / a.url(lang).strip("/") / "index.html", render_article_page(a, lang, errors))
         copy_images(a, site_out)
-        copy_audio(a, site_out, site_media)
         report.append(f"article {a.key}: published {a.published}, en + ru, {len(a.images())} image file(s)")
 
     for lang in LANGS:
         write(site_out / S[lang]["prefix"].strip("/") / "blog" / "index.html", render_list_page(lang, published, None))
     report.append(f"lists: /blog/ and /ru/blog/ with {len(published)} article(s)")
     if published:
-        tags = tag_names(published)
-        for tag, name in tags.items():
-            having = [a for a in published if tag in [tag_slug(t) for t in a.tags]]
+        tags = sorted({str(t) for a in published for t in a.tags})
+        for tag in tags:
+            having = [a for a in published if tag in [str(t) for t in a.tags]]
             for lang in LANGS:
-                write(site_out / S[lang]["prefix"].strip("/") / "blog" / "tags" / tag / "index.html", render_list_page(lang, having, tag, name))
+                write(site_out / S[lang]["prefix"].strip("/") / "blog" / "tags" / tag / "index.html", render_list_page(lang, having, tag))
         report.append(f"tag pages: {len(tags)} tag(s) x 2 languages")
     else:
         report.append("tag pages: none, no published articles")
 
     update_sitemap(site_out, published)
     report.append(f"sitemap.xml: {len(published)} published article(s) listed")
+    write_feeds(site_out, published)
+    report.append(f"feeds: feed.xml and ru/feed.xml with {len(published)} published article(s)")
 
     if number is not None:
         a = next((x for x in articles if x.number == number), None)
@@ -1205,9 +1038,8 @@ def build(out: pathlib.Path | None = None, number: int | None = None, media: pat
             prev = out.resolve() if out is not None else ROOT / PREVIEW
             link_site_assets(prev)
             for lang in LANGS:
-                write(prev / a.url(lang).strip("/") / "index.html", render_article_page(a, lang, errors, media))
+                write(prev / a.url(lang).strip("/") / "index.html", render_article_page(a, lang, errors))
             copy_images(a, prev)
-            copy_audio(a, prev, media)
             report.append(f"draft {a.key}: rendered to {prev.relative_to(ROOT) if prev.is_relative_to(ROOT) else prev}"
                           f"{a.url('en')} and {a.url('ru')} (noindex, not in lists or sitemap)")
     if errors:
@@ -1255,23 +1087,9 @@ def cmd_start(args) -> None:
         print(f"  {p.name}")
 
 
-def parse_media_dir(raw: str | None, out, number: int | None) -> pathlib.Path | None:
-    if not raw:
-        return None
-    if not out and number is None:
-        raise BlogError("--media requires --out, or --number to preview into .blog-preview/")
-    path = pathlib.Path(raw)
-    if not path.is_absolute():
-        raise BlogError("--media must be an absolute path")
-    if not path.is_dir():
-        raise BlogError(f"--media {path} is not a directory")
-    return path.resolve()
-
-
 def cmd_build(args) -> None:
     out = pathlib.Path(args.out).resolve() if args.out else None
-    media = parse_media_dir(args.media, out, args.number)
-    for line in build(out, args.number, media):
+    for line in build(out, args.number):
         print(line)
 
 
@@ -1407,7 +1225,6 @@ def main(argv=None) -> int:
     p = sub.add_parser("build", help="build published articles, lists, tags and the sitemap")
     p.add_argument("--number", type=int, help="also render this article, a draft goes to a preview folder")
     p.add_argument("--out", help="write into this folder instead of the repository")
-    p.add_argument("--media", help="absolute directory used for relative audio missing from the source folder")
     p.set_defaults(fn=cmd_build)
 
     p = sub.add_parser("publish", help="set an article to published and build")

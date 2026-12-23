@@ -1,12 +1,16 @@
 /* The event card, shared by the home page and /events/.
-   Both pages render it from events/build.py, so the markup and these
-   rules have to stay in step. Change it here, not in a page. */
+   events/build.py inlines this file into those pages (and keeps the
+   markup in step). Change it here, not in a page. */
 
 .next-meetup {
   border: 1px solid #263044;
   border-radius: 6px;
   padding: 20px 22px 22px;
   transition: box-shadow 0.14s ease;
+}
+
+.next-meetup + .next-meetup {
+  margin-top: 16px;
 }
 
 /* lighten on hover with a full-coverage inset, the way Paragrapher does it:
