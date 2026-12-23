@@ -46,7 +46,7 @@ description: "Три дня от аркадного «пиу-пиу» из во�
 <p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Hello, I am a robot, I am learning to speak."</p>
 </div>
 </div>
-<figcaption>Первая настоящая речь формантного синтезатора: плоская, как терминал 1984 года, но это уже голос. (RU: «Привет, я робот, я учусь говорить.» / EN: "Hello, I am a robot, I am learning to speak.")</figcaption>
+<figcaption>Первая настоящая речь формантного синтезатора: ровный постоянный тон, как у терминала 1984 года, но это уже голос. (RU: «Привет, я робот, я учусь говорить.» / EN: "Hello, I am a robot, I am learning to speak.")</figcaption>
 </figure>
 
 ```python
@@ -58,11 +58,11 @@ for freq, bw in [(730, 80), (1090, 90), (2440, 120), (3400, 160)]:
     y = biquad_resonator(y, freq, bw, sr=44100)
 ```
 
-*Весь момент озарения в шести строчках: жужжание голосовых связок, пропущенное через четыре резонансные полости.*
+*Весь момент «эврика» в шести строках: гул голосовых связок, который формируют четыре резонансные полости.*
 
-## Согласные как чистый физический хаос
+## Согласные это чистый хаос
 
-Мы с самого начала гоняли и английский, и русский, и мне уже показалось, что задача почти решена, пока я не скормил ему обычную фразу и не получил сплошную кашу. Так до меня дошло, что гласные были разминкой: настоящая физическая дичь начинается на согласных. Взрывным вроде `p/t/k` нужны микропауза и резкий шумовой щелчок, щелевым вроде `sh/s` нужно полосовое шипение, и всё это обязано плавно перетекать в следующую гласную (коартикуляция), иначе мозг мгновенно чует фальшь.
+Мы с самого начала игрались и с русским, и с английским, и мне уже казалось, что дело почти в шляпе, пока я не скормил боту фразу с кучей согласных и не получил сплошную гласную кашу. Так я узнал, что гласные это лёгкая часть, а согласные это чистый физический хаос. Взрывным вроде `п/т/к` нужна микропауза смычки и резкий шумовой всплеск, фрикативным вроде `ш/с` нужен полосовой шип, и всё это обязано плавно въезжать в следующую гласную (коартикуляция), иначе мозг мгновенно чувствует фальшь. Послушай одну и ту же ровную фразу сначала с выключенными взрывами, шипящими и коартикуляцией, а потом с полным движком согласных.
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -70,20 +70,20 @@ for freq, bw in [(730, 80), (1090, 90), (2440, 120), (3400, 160)]:
 <div class="audio-panel is-active" role="tabpanel" id="audio-2-panel-ru" data-lang="ru" aria-labelledby="audio-2-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="03_consonants_before_after_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (до -> после):</strong> «Кошка тихо крадётся по крыше, шумно шипит и стучит когтями.»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (без физики согласных -> полный движок согласных, оба на ровном тоне):</strong> «Кошка тихо спит на крыше, ветер шумит и стучит в окно.»</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-2-panel-en" data-lang="en" aria-labelledby="audio-2-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="03_consonants_before_after_en.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (before -> after):</strong> "Keep the sparks ticking past six sharp steps."</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (no consonant physics -> full consonant engine, both flat pitch):</strong> "Keep the sparks ticking past six sharp steps."</p>
 </div>
 </div>
-<figcaption>До и после: размазанная ранняя попытка против собранных взрывных, шипящих и коартикуляции. (RU: «Кошка тихо крадётся по крыше, шумно шипит и стучит когтями.» / EN: "Keep the sparks ticking past six sharp steps.")</figcaption>
+<figcaption>До и после на одном и том же ровном тоне: гласная каша без взрывов и шипящих против чётких взрывных, фрикативных и коартикуляции. (RU: «Кошка тихо спит на крыше, ветер шумит и стучит в окно.» / EN: "Keep the sparks ticking past six sharp steps.")</figcaption>
 </figure>
 
-## Характер вместо лифта
+## Даём голосу характер
 
-Окей, слова он выговаривать научился, но звучал всё ещё как лифт, объявляющий третий этаж. Тут я познакомился с просодией: кривой основного тона (`F0`), спадом интонации к концу фразы, ударными горбами, микропаузами и лёгким вибрато. Мы прикрутили простую разметку для ударений и интонационных акцентов, и робот перестал просто зачитывать текст: у него появился характер.
+Окей, слова он теперь выговаривал чётко, но всё равно звучал как лифт, объявляющий третий этаж. Тут я и узнал про просодию: кривую основного тона (`F0`), спад интонации к концу фразы, ударения, микропаузы и лёгкое вибрато. Мы прикрутили простую разметку для ударений и интонационных акцентов, и робот вдруг перестал просто зачитывать текст: у него появился характер. Послушай одну и ту же фразу сначала на мёртво-ровном тоне, а потом с живой просодией.
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -91,20 +91,20 @@ for freq, bw in [(730, 80), (1090, 90), (2440, 120), (3400, 160)]:
 <div class="audio-panel is-active" role="tabpanel" id="audio-3-panel-ru" data-lang="ru" aria-labelledby="audio-3-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="04_prosody_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Ну вот, теперь он не просто читает текст, у него появился характер!»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (ровный лифт -> живая просодия):</strong> «Ну вот, теперь он не просто читает текст, а говорит как живой!»</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-3-panel-en" data-lang="en" aria-labelledby="audio-3-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="04_prosody_en.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Well now, it is not just reading text anymore, it actually has attitude!"</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (flat elevator -> live prosody):</strong> "Well now, it is not just reading text anymore, it actually has attitude!"</p>
 </div>
 </div>
-<figcaption>Живая интонация, ударные акценты, фразировка и микропаузы. (RU: «Ну вот, теперь он не просто читает текст, у него появился характер!» / EN: "Well now, it is not just reading text anymore, it actually has attitude!")</figcaption>
+<figcaption>До и после: ровный монотонный лифт против живой интонации, ударений, фразировки и микропауз. (RU: «Ну вот, теперь он не просто читает текст, а говорит как живой!» / EN: "Well now, it is not just reading text anymore, it actually has attitude!")</figcaption>
 </figure>
 
-## Английские фонемы и конвейер по спектрограммам
+## Два языка, две таблицы фонем и цикл со спектрограммой
 
-Мы с самого старта играли и с русским, и с английским, и тут реальность дала сдачи: русские фонемы не равны английским, так что все сорок с лишним английских пришлось проектировать с нуля. Погоди, их десятки, намного больше, чем букв в алфавите: как мне вообще настраивать всё это руками? Именно это заставило нас бросить угадывания на слух и собрать нормальный инженерный конвейер: рендерим клип, кладём его спектрограмму рядом с XTTS-v2 и крутим физику (вроде привязки взрыва на английских `K/P` и полосы придыхания на 3.5 кГц), пока картинки реально не совпадут.
+Мы с самого начала крутили и русский, и английский, и вот тут прилетела реальность: русские фонемы это не английские фонемы. Прогони английский текст через русские фонемы (или русский через английские), и голос мгновенно разваливается. Все сорок с лишним английских фонем пришлось собирать с нуля, а настраивать десятки звуков на слух оказалось безнадёжно. Именно это заставило нас бросить угадайку и построить нормальный измерительный цикл: рендерим фразу, кладём её спектрограмму рядом с эталоном XTTS-v2 и крутим физику (например, опорные всплески английских `K/P` и полосу придыхания на 3.5 кГц), пока рисунки не начнут совпадать.
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -112,22 +112,22 @@ for freq, bw in [(730, 80), (1090, 90), (2440, 120), (3400, 160)]:
 <div class="audio-panel is-active" role="tabpanel" id="audio-4-panel-ru" data-lang="ru" aria-labelledby="audio-4-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="05_phonemes_before_after_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (до -> после):</strong> «Капитан купил крепкий кофе, потом пошёл пешком по парку.»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (английские фонемы -> откалиброванные русские фонемы):</strong> «Привет, как дела? Это мой новый голос!»</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-4-panel-en" data-lang="en" aria-labelledby="audio-4-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="05_phonemes_before_after_en.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (before -> after):</strong> "Keep a calm cup of coffee, pack the crisp cape."</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (Russian phonemes -> calibrated English phonemes):</strong> "Keep a calm cup of coffee, pack the crisp cape."</p>
 </div>
 </div>
-<figcaption>Калибровка взрывных K/P: ранний проход против настроенного движка. (RU: «Капитан купил крепкий кофе, потом пошёл пешком по парку.» / EN: "Keep a calm cup of coffee, pack the crisp cape.")</figcaption>
+<figcaption>Чужая таблица фонем против откалиброванных родных фонем: RU через английские фонемы против настроенного русского; EN через русские фонемы против откалиброванного английского v3. (RU: «Привет, как дела? Это мой новый голос!» / EN: "Keep a calm cup of coffee, pack the crisp cape.")</figcaption>
 </figure>
 
-![Сравнение спектрограмм XTTS-v2 и нашего формантного синтезатора v3 на английских взрывных K/P](kp8_ref_vs_v3.png "Конец гаданию на слух: эталон XTTS-v2 (сверху) против нашего формантного синтезатора v3 на чистом Python (снизу) на английских K/P.")
+![Эталон XTTS-v2 против нашего формантного синтезатора v3 на английских взрывных K/P](kp8_ref_vs_v3.png "Хватит гадать на слух: эталон XTTS-v2 (сверху) против нашего формантного синтезатора v3 на чистом Python (снизу) на английских взрывных K/P.")
 
 ## Пение по нотам
 
-А потом в голову пришла до смешного очевидная мысль: если речевой тон `F0` это просто кривая во времени, что будет, если скормить туда музыкальные ноты вместо речевой интонации? Мы привязали слоги к длительностям нот, добавили немного портаменто и певческого вибрато, и робот вдруг перестал говорить: он запел в ноты, с нулём сэмплов и без всякого автотюна.
+А потом меня ударила до смешного очевидная мысль: если интонация речи `F0` это просто кривая высоты тона во времени, что будет, если скормить ей музыкальные ноты вместо речевой мелодики? Мы привязали слоги к длительностям нот, добавили лёгкое портаменто и певческое вибрато, и робот вдруг перестал говорить: он запел чисто в ноты, без единого сэмпла и без Auto-Tune.
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -135,20 +135,20 @@ for freq, bw in [(730, 80), (1090, 90), (2440, 120), (3400, 160)]:
 <div class="audio-panel is-active" role="tabpanel" id="audio-5-panel-ru" data-lang="ru" aria-labelledby="audio-5-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="06_solo_sing_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек...»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (соло баритон):</strong> «Широка страна моя родная, много в ней лесов, полей и рек...»</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-5-panel-en" data-lang="en" aria-labelledby="audio-5-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="06_solo_sing_en.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "And the rockets' red glare, the bombs bursting in air..."</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (solo baritone):</strong> "And the rockets' red glare, the bombs bursting in air..."</p>
 </div>
 </div>
-<figcaption>Короткие сольные куплеты, спетые одним голосом прямо по нотной партитуре. (RU: «Широка страна моя родная, много в ней лесов, полей и рек...» / EN: "And the rockets' red glare, the bombs bursting in air...")</figcaption>
+<figcaption>Короткие сольные фрагменты: один сухой баритон поёт прямо по нотной партитуре. (RU: «Широка страна моя родная, много в ней лесов, полей и рек...» / EN: "And the rockets' red glare, the bombs bursting in air...")</figcaption>
 </figure>
 
-## Отделяем певца от пульта
+## Отделяем певца от микшерного пульта
 
-Разумеется, следующей идеей стал четырёхголосый хор, и первым порывом было слепить монолитный `choir.py`, который и поёт, и сводит всё в одном скрипте. На полпути я его прибил: певец должен только петь, а не притворяться микшерным пультом. Я перенёс партии `soprano`, `alto`, `tenor` и `bass` в `sing.py`, чтобы на выходе были сухие необработанные WAV-дорожки, а сведение отдал в отдельный проект, который строю прямо сейчас: свою собственную профессиональную аудиостудию (она заслуживает отдельной статьи).
+Дальше сама собой напрашивалась идея четырёхголосого хора, и первым порывом было слепить монолитный `choir.py`, который и поёт, и сводит всё в одном скрипте. На полпути я его прибил: певец должен только петь, а не притворяться микшерным пультом. Поэтому я перенёс партии `soprano`, `alto`, `tenor` и `bass` в `sing.py`, чтобы на выходе были сырые сухие WAV-стемы, а сведение отдал отдельному проекту, который строю прямо сейчас: собственной профессиональной аудиостудии (она точно заслуживает отдельного поста).
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -156,22 +156,22 @@ for freq, bw in [(730, 80), (1090, 90), (2440, 120), (3400, 160)]:
 <div class="audio-panel is-active" role="tabpanel" id="audio-6-panel-ru" data-lang="ru" aria-labelledby="audio-6-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="07_dry_bass_stem_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (партия баса):</strong> «Широка страна моя родная, много в ней лесов, полей и рек...»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (сухая партия баса):</strong> «Много в ней лесов, полей и рек! Я другой такой страны не знаю...»</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-6-panel-en" data-lang="en" aria-labelledby="audio-6-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="07_dry_bass_stem_en.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (bass stem):</strong> "And the rockets' red glare, the bombs bursting in air..."</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (dry bass stem):</strong> "And the rockets' red glare, the bombs bursting in air..."</p>
 </div>
 </div>
-<figcaption>Сырые необработанные моно-стемы партии баса прямо из sing.py до студийного микшера. (RU: «Широка страна моя родная...» / EN: "And the rockets' red glare...")</figcaption>
+<figcaption>Сырые необработанные моно-стемы баса напрямую из sing.py до попадания в студийный микшер. (RU: «Много в ней лесов, полей и рек! Я другой такой страны не знаю...» / EN: "And the rockets' red glare...")</figcaption>
 </figure>
 
 ## Четырёхголосый хор на двух языках
 
-Я разложил *The Star-Spangled Banner* на четыре голосовые партии, отрендерил четыре сухих стема и свёл их в студии как в настоящем концертном зале: сопрано и альт чуть левее и правее, тенор и бас ближе к центру, басу добавил грудного тепла, у сопрано вырезал резкий верх середины, на хоровую шину повесил склеивающую компрессию, а сверху положил 2.2-секундную реверберацию зала.
+Я разложил *The Star-Spangled Banner* на четыре хоровых голоса, отрендерил четыре сухих стема и свёл их в студии как настоящий концертный зал: сопрано и альт чуть левее и правее, тенор и бас ближе к центру, басу добавил грудного тепла, у сопрано прибрал резкий верх, на хоровую шину повесил склеивающую компрессию и 2.2-секундную реверберацию зала.
 
-Потом я прогнал точно такой же пайплайн и точно такой же студийный микс на *«Широка страна моя родная»* на русском, и одна и та же физическая модель удержала оба языка. Вот оба гимна рядом: переключай вкладку, чтобы услышать другой язык.
+Потом я прогнал ровно тот же пайплайн и ровно тот же студийный микс на русской *«Широка страна моя родная»*, и одна и та же физическая модель удержала оба языка. Вот оба гимна рядом: переключи вкладку, чтобы послушать второй язык.
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -187,7 +187,7 @@ for freq, bw in [(730, 80), (1090, 90), (2440, 120), (3400, 160)]:
 <p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "And the rockets' red glare, the bombs bursting in air, gave proof through the night that our flag was still there. O say does that star-spangled banner yet wave o'er the land of the free and the home of the brave."</p>
 </div>
 </div>
-<figcaption>Четырёхголосый хор SATB, один пайплайн и один студийный микс: EN The Star-Spangled Banner, RU «Широка страна моя родная».</figcaption>
+<figcaption>Четырёхголосый хор SATB, один пайплайн и один студийный микс: RU «Широка страна моя родная», EN The Star-Spangled Banner.</figcaption>
 </figure>
 
 За три дня до этого я попросил у бота Дональда Дака и получил «пиу-пиу». Оказалось, лучший способ разобраться в чёрном ящике это отказаться его арендовать и собрать каждый герц самому.
@@ -198,7 +198,7 @@ P.S. Помнишь ту аудиостудию, про которую я упо
 
 <figure class="audio-figure">
 <div class="audio audio-single">
-<audio controls preload="metadata" src="10_funk_112_teaser.ogg">Your browser does not support audio playback.</audio>
+<audio controls preload="metadata" src="10_funk_112_teaser.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
 </div>
 <figcaption>Тизер следующей статьи: фанк на 112 BPM прямо из аудиостудии.</figcaption>
 </figure>

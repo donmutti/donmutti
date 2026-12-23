@@ -46,7 +46,7 @@ Honestly, I didn't even know what a sine wave was doing there. I just told the b
 <p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Привет, я робот, я учусь говорить.»</p>
 </div>
 </div>
-<figcaption>First real speech out of the formant synth: flat and dead like a 1984 terminal, yet unmistakably talking. (EN: "Hello, I am a robot, I am learning to speak." / RU: «Привет, я робот, я учусь говорить.»)</figcaption>
+<figcaption>First real speech out of the formant synth: flat, constant pitch like a 1984 terminal, yet unmistakably talking. (EN: "Hello, I am a robot, I am learning to speak." / RU: «Привет, я робот, я учусь говорить.»)</figcaption>
 </figure>
 
 ```python
@@ -62,7 +62,7 @@ for freq, bw in [(730, 80), (1090, 90), (2440, 120), (3400, 160)]:
 
 ## Consonants are pure chaos
 
-We were playing with both English and Russian from the start, and I thought we were basically done, until I tried a normal sentence and it came out as total mush. That's how I learned vowels are the easy part: consonants are pure physics chaos. Plosives like `p/t/k` need a tiny silence gap and a sharp noise burst, fricatives like `sh/s` need band-passed hiss, and everything has to glide into the next vowel (coarticulation) or your brain immediately calls bullshit.
+We were playing with both English and Russian from the start, and I thought we were basically done, until I tried a consonant-heavy sentence and it came out as pure vowel mush. That's how I learned vowels are the easy part: consonants are pure physics chaos. Plosives like `p/t/k` need a tiny silence gap and a sharp noise burst, fricatives like `sh/s` need band-passed hiss, and everything has to glide into the next vowel (coarticulation) or your brain immediately calls bullshit. Listen to the same flat monotone line first with consonant bursts, fricative noise, and coarticulation turned off, then with the full consonant engine turned on.
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -70,20 +70,20 @@ We were playing with both English and Russian from the start, and I thought we w
 <div class="audio-panel is-active" role="tabpanel" id="audio-2-panel-en" data-lang="en" aria-labelledby="audio-2-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="03_consonants_before_after_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (before -> after):</strong> "Keep the sparks ticking past six sharp steps."</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (no consonant physics -> full consonant engine, both flat pitch):</strong> "Keep the sparks ticking past six sharp steps."</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-2-panel-ru" data-lang="ru" aria-labelledby="audio-2-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="03_consonants_before_after_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (до -> после):</strong> «Кошка тихо крадётся по крыше, шумно шипит и стучит когтями.»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (без физики согласных -> полный движок согласных, оба на ровном тоне):</strong> «Кошка тихо спит на крыше, ветер шумит и стучит в окно.»</p>
 </div>
 </div>
-<figcaption>Before and after: mushy early pass vs. fixed plosives, fricatives, and coarticulation. (EN: "Keep the sparks ticking past six sharp steps." / RU: «Кошка тихо крадётся по крыше, шумно шипит и стучит когтями.»)</figcaption>
+<figcaption>Before and after on the same flat pitch: vowel-formant mush with consonant bursts and fricatives stripped vs. crisp plosives, fricatives, and coarticulation. (EN: "Keep the sparks ticking past six sharp steps." / RU: «Кошка тихо спит на крыше, ветер шумит и стучит в окно.»)</figcaption>
 </figure>
 
 ## Giving the voice attitude
 
-Okay, now it could pronounce words, and it still sounded like an elevator announcing floor three. That's when I learned about prosody: the pitch curve (`F0`), phrase declination, stress bumps, micro-pauses, and a hint of vibrato. We added a simple markup for stress and pitch accents, and suddenly the robot wasn't just reading text, it had attitude.
+Okay, now it could pronounce crisp words, and it still sounded like an elevator announcing floor three. That's when I learned about prosody: the pitch curve (`F0`), phrase declination, stress bumps, micro-pauses, and a hint of vibrato. We added a simple markup for stress and pitch accents, and suddenly the robot wasn't just reading text, it had attitude. Listen to the exact same sentence first on a dead-flat pitch, then with live prosody markup.
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -91,20 +91,20 @@ Okay, now it could pronounce words, and it still sounded like an elevator announ
 <div class="audio-panel is-active" role="tabpanel" id="audio-3-panel-en" data-lang="en" aria-labelledby="audio-3-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="04_prosody_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Well now, it is not just reading text anymore, it actually has attitude!"</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (flat elevator -> live prosody):</strong> "Well now, it is not just reading text anymore, it actually has attitude!"</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-3-panel-ru" data-lang="ru" aria-labelledby="audio-3-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="04_prosody_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Ну вот, теперь он не просто читает текст, у него появился характер!»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (ровный лифт -> живая просодия):</strong> «Ну вот, теперь он не просто читает текст, а говорит как живой!»</p>
 </div>
 </div>
-<figcaption>Live intonation, stress bumps, phrasing, and micro-pauses. (EN: "Well now, it is not just reading text anymore, it actually has attitude!" / RU: «Ну вот, теперь он не просто читает текст, у него появился характер!»)</figcaption>
+<figcaption>Before and after: flat monotone elevator delivery vs. live intonation, stress bumps, phrasing, and micro-pauses. (EN: "Well now, it is not just reading text anymore, it actually has attitude!" / RU: «Ну вот, теперь он не просто читает текст, а говорит как живой!»)</figcaption>
 </figure>
 
-## English phonemes and the spectrogram loop
+## Two languages, two phoneme tables, and the spectrogram loop
 
-We had been playing with both Russian and English from the start, and that's when reality hit: Russian phonemes are not English phonemes, so all forty-something English ones had to be designed from scratch. Wait, dozens of them, way more than letters in the alphabet: how am I supposed to tune all of that by hand? That's what forced us to stop guessing by ear and build a real pipeline: render a clip, lay its spectrogram side by side against XTTS-v2, and tune the physics (like English `K/P` burst anchors and the 3.5 kHz aspiration band) until the shapes actually matched.
+We had been playing with both Russian and English from the start, and that's when reality hit: Russian phonemes are not English phonemes. Feed English words through Russian phonemes (or Russian words through English phonemes) and the voice immediately falls apart. All forty-something English phonemes had to be built from scratch, and tuning dozens of them by ear was hopeless. That's what forced us to build a real measurement loop: render a clip, lay its spectrogram side by side against XTTS-v2, and tune the physics (like English `K/P` burst anchors and the 3.5 kHz aspiration band) until the shapes actually matched.
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -112,15 +112,15 @@ We had been playing with both Russian and English from the start, and that's whe
 <div class="audio-panel is-active" role="tabpanel" id="audio-4-panel-en" data-lang="en" aria-labelledby="audio-4-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="05_phonemes_before_after_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (before -> after):</strong> "Keep a calm cup of coffee, pack the crisp cape."</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (Russian phonemes -> calibrated English phonemes):</strong> "Keep a calm cup of coffee, pack the crisp cape."</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-4-panel-ru" data-lang="ru" aria-labelledby="audio-4-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="05_phonemes_before_after_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (до -> после):</strong> «Капитан купил крепкий кофе, потом пошёл пешком по парку.»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (английские фонемы -> откалиброванные русские фонемы):</strong> «Привет, как дела? Это мой новый голос!»</p>
 </div>
 </div>
-<figcaption>Plosive K/P calibration, broken early pass vs. tuned engine. (EN: "Keep a calm cup of coffee, pack the crisp cape." / RU: «Капитан купил крепкий кофе, потом пошёл пешком по парку.»)</figcaption>
+<figcaption>Wrong-language phoneme table vs. calibrated native phonemes: EN pushed through Russian phonemes vs. tuned English v3; RU pushed through English phonemes vs. tuned Russian. (EN: "Keep a calm cup of coffee, pack the crisp cape." / RU: «Привет, как дела? Это мой новый голос!»)</figcaption>
 </figure>
 
 ![XTTS-v2 reference vs. our pure-Python formant synth v3 on English K/P bursts](kp8_ref_vs_v3.png "Stopping the guesswork: XTTS-v2 reference (top) vs. our pure-Python formant synth v3 (bottom) on English K/P bursts.")
@@ -135,15 +135,15 @@ And then a stupidly obvious thought hit me: if speech pitch `F0` is just a curve
 <div class="audio-panel is-active" role="tabpanel" id="audio-5-panel-en" data-lang="en" aria-labelledby="audio-5-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="06_solo_sing_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "And the rockets' red glare, the bombs bursting in air..."</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (solo baritone):</strong> "And the rockets' red glare, the bombs bursting in air..."</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-5-panel-ru" data-lang="ru" aria-labelledby="audio-5-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="06_solo_sing_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек...»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (соло баритон):</strong> «Широка страна моя родная, много в ней лесов, полей и рек...»</p>
 </div>
 </div>
-<figcaption>Short solo verses sung by one voice directly from a note score. (EN: "And the rockets' red glare, the bombs bursting in air..." / RU: «Широка страна моя родная, много в ней лесов, полей и рек...»)</figcaption>
+<figcaption>Short solo verses sung in tune by one dry baritone voice directly from a note score. (EN: "And the rockets' red glare, the bombs bursting in air..." / RU: «Широка страна моя родная, много в ней лесов, полей и рек...»)</figcaption>
 </figure>
 
 ## Splitting the singer from the console
@@ -156,15 +156,15 @@ Naturally, the next idea was a four-part choir, and my first instinct was to hac
 <div class="audio-panel is-active" role="tabpanel" id="audio-6-panel-en" data-lang="en" aria-labelledby="audio-6-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="07_dry_bass_stem_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (bass stem):</strong> "And the rockets' red glare, the bombs bursting in air..."</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (dry bass stem):</strong> "And the rockets' red glare, the bombs bursting in air..."</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-6-panel-ru" data-lang="ru" aria-labelledby="audio-6-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="07_dry_bass_stem_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (партия баса):</strong> «Широка страна моя родная, много в ней лесов, полей и рек...»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (сухая партия баса):</strong> «Много в ней лесов, полей и рек! Я другой такой страны не знаю...»</p>
 </div>
 </div>
-<figcaption>Raw, unmixed dry mono bass stems straight out of sing.py before hitting the studio mixer. (EN: "And the rockets' red glare..." / RU: «Широка страна моя родная...»)</figcaption>
+<figcaption>Raw, unmixed dry mono bass stems straight out of sing.py before hitting the studio mixer. (EN: "And the rockets' red glare..." / RU: «Много в ней лесов, полей и рек! Я другой такой страны не знаю...»)</figcaption>
 </figure>
 
 ## Four-part choir in two languages
