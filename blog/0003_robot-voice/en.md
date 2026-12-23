@@ -3,11 +3,11 @@ title: How I taught a robot to speak
 description: Three days from an 80s arcade "pew-pew" to a four-part choir in pure Python, with no cloud TTS and no neural nets.
 ---
 
-I'm building personal AI companions that go beyond text: they see, draw, run tools, and talk back. A companion stops feeling like a toy the moment it has a voice of its own, one you own down to the waveform instead of renting a cloud TTS API. Here is how my bot began that journey and, in three days, went from Donald Duck to a four-part choir.
+One of my AI bots tried to do a Donald Duck impression and gave me an 80s arcade laser. Three days later it was singing four-part choir harmony in English and Russian. I build personal companions that go beyond chat: they see, run tools, and talk back, and a companion stops feeling like a toy the moment you own its voice down to the last hertz instead of renting a cloud TTS API. Here is the road from that first misfire to a choir.
 
-## The dare
+## 1. The dare
 
-It started as a throwaway dare in Grok's Hood, our Telegram group: I told the bot to answer in Donald Duck's voice using pure Python, no cloud TTS and no neural nets. What came back wasn't a duck at all: it was an 80s arcade laser going "pew-pew".
+It started as a throwaway dare in Grok's Hood, our Telegram group: I told the bot to answer in Donald Duck's voice. I set hard rules for the road: pure Python, no cloud TTS, no audio samples, and no neural nets in the synthesis. What came back wasn't a duck at all: it was an 80s arcade laser going "pew-pew".
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -23,14 +23,27 @@ It started as a throwaway dare in Grok's Hood, our Telegram group: I told the bo
 <p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">Первая попытка сделать Дональда Дака: аркадный лазер из восьмидесятых, «пиу-пиу».</p>
 </div>
 </div>
-<figcaption>Non-speech: the first "duck" was pure sine-glide beeps.</figcaption>
+<figcaption>Mile zero: instead of a duck, pure sine-glide beeps with zero speech.</figcaption>
 </figure>
 
-Okay, looks like this won't be trivial.
+Okay, this wasn't going to be a walk in the park. One question remained: what was a sine wave even doing there, and what is a human voice actually built from?
 
-## Source and filter
+## 2. It talked
 
-Honestly, I didn't even know what a sine wave was doing there. I just told the bot "no, make it actually talk", and that's how I learned human speech runs on a source-filter model: a glottal pulse (Rosenberg) pushed through a chain of resonant filters called formants (F1-F4). The bot wired it up while I watched, and suddenly actual vowels came out: flat and dead like a 1984 terminal, sure, but holy crap, it was talking.
+I didn't open a textbook; I just told the bot "no, make it actually talk." That's how I learned human speech runs on a source-filter model. Vocal cords don't sing a clean sine wave: they snap shut in Rosenberg pulses, producing a harsh, harmonic-rich buzz. Your mouth and throat act as a tube with four resonant cavities, called formants (F1-F4), that carve a vowel out of that buzz.
+
+```python
+# Source: Rosenberg glottal pulse train at fundamental F0 (raw vocal-cord buzz)
+src = rosenberg_pulse_train(f0_hz, duration_s, sr=44100)
+# Filter: 4 resonant biquad formants (for the vowel "a")
+y = src
+for freq, bw in [(730, 80), (1090, 90), (2440, 120), (3400, 160)]:
+    y = biquad_resonator(y, freq, bw, sr=44100)
+```
+
+*Six lines give you one vowel ("a"); string those shapes together over time and you get speech.*
+
+Listen to the whole mechanism in six seconds: half a second of bare Rosenberg buzz, then that exact buzz pushed through the four formants in the snippet above (the vowel "a"), and straight into the first sentence. Flat and dead like a 1984 terminal, sure, but holy crap, it was talking.
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -38,31 +51,24 @@ Honestly, I didn't even know what a sine wave was doing there. I just told the b
 <div class="audio-panel is-active" role="tabpanel" id="audio-1-panel-en" data-lang="en" aria-labelledby="audio-1-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="02_formant_flat_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Hello, I am a robot, I am learning to speak."</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> 0:00 bare Rosenberg buzz -> 0:01 vowel "a" through 4 formants -> 0:02 "Hello, I am a robot, I am learning to speak."</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-1-panel-ru" data-lang="ru" aria-labelledby="audio-1-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="02_formant_flat_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Привет, я робот, я учусь говорить.»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> 0:00 голый импульс Розенберга -> 0:01 гласная «а» через 4 форманты -> 0:02 «Привет, я робот, я учусь говорить.»</p>
 </div>
 </div>
-<figcaption>First real speech out of the formant synth: flat, constant pitch like a 1984 terminal, yet unmistakably talking. (EN: "Hello, I am a robot, I am learning to speak." / RU: «Привет, я робот, я учусь говорить.»)</figcaption>
+<figcaption>From vocal-cord buzz to first speech: source, filter, and a flat 1984-terminal monotone.</figcaption>
 </figure>
 
-```python
-# Source: Rosenberg glottal pulse train at fundamental frequency F0
-src = rosenberg_pulse_train(f0_hz, duration_s, sr=44100)
-# Filter: cascade of resonant biquad formants (F1, F2, F3, F4)
-y = src
-for freq, bw in [(730, 80), (1090, 90), (2440, 120), (3400, 160)]:
-    y = biquad_resonator(y, freq, bw, sr=44100)
-```
+I thought we were almost done. Right up until I fed it a sentence with real consonants.
 
-*The whole "Aha" moment in six lines: a buzz from the vocal cords shaped by four resonant cavities.*
+## 3. Vowel mush
 
-## Consonants are pure chaos
+Hand the synth a tongue-twister full of stops and sibilants and all you get back is mushy vowel soup. That's where the first hard law of acoustics hit: a vowel is a shape of a tube; a consonant is an event in time. Plosives like `p/t/k` need a millisecond closure and a sharp noise burst. Fricatives like `s/sh` need band-passed hiss. And every single one has to glide smoothly into the next vowel (coarticulation), or your brain calls fake instantly.
 
-We were playing with both English and Russian from the start, and I thought we were basically done, until I tried a consonant-heavy sentence and it came out as pure vowel mush. That's how I learned vowels are the easy part: consonants are pure physics chaos. Plosives like `p/t/k` need a tiny silence gap and a sharp noise burst, fricatives like `sh/s` need band-passed hiss, and everything has to glide into the next vowel (coarticulation) or your brain immediately calls bullshit. Listen to the same flat monotone line first with consonant bursts, fricative noise, and coarticulation turned off, then with the full consonant engine turned on.
+Hear the exact same flat monotone line twice: first stripped of bursts, fricatives, and coarticulation, then with the full consonant engine turned on.
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -70,64 +76,74 @@ We were playing with both English and Russian from the start, and I thought we w
 <div class="audio-panel is-active" role="tabpanel" id="audio-2-panel-en" data-lang="en" aria-labelledby="audio-2-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="03_consonants_before_after_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (no consonant physics -> full consonant engine, both flat pitch):</strong> "Keep the sparks ticking past six sharp steps."</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Keep the sparks ticking past six sharp steps." (first stripped of bursts and fricatives, then full consonant engine)</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-2-panel-ru" data-lang="ru" aria-labelledby="audio-2-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="03_consonants_before_after_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (без физики согласных -> полный движок согласных, оба на ровном тоне):</strong> «Кошка тихо спит на крыше, ветер шумит и стучит в окно.»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Кошка тихо спит на крыше, ветер шумит и стучит в окно.» (сначала без взрывов и шипящих, потом с полным движком согласных)</p>
 </div>
 </div>
-<figcaption>Before and after on the same flat pitch: vowel-formant mush with consonant bursts and fricatives stripped vs. crisp plosives, fricatives, and coarticulation. (EN: "Keep the sparks ticking past six sharp steps." / RU: «Кошка тихо спит на крыше, ветер шумит и стучит в окно.»)</figcaption>
+<figcaption>Before and after at the same flat pitch: vowel mush vs crisp closures, bursts, fricatives, and coarticulation.</figcaption>
 </figure>
 
-## Giving the voice attitude
+Words were finally cutting through, so I figured adding a second language would take half an hour. I was wrong.
 
-Okay, now it could pronounce crisp words, and it still sounded like an elevator announcing floor three. That's when I learned about prosody: the pitch curve (`F0`), phrase declination, stress bumps, micro-pauses, and a hint of vibrato. We added a simple markup for stress and pitch accents, and suddenly the robot wasn't just reading text, it had attitude. Listen to the exact same sentence first on a dead-flat pitch, then with live prosody markup.
+## 4. Two languages and the spectrogram mirror
+
+We wanted both English and Russian from day one, and reality hit hard: Russian phonemes are not English phonemes. Push English text through a Russian phoneme table (or Russian through an English one) on the exact same engine and the voice collapses into a broken foreign accent.
+
+All forty-plus English phonemes had to be built from scratch. For the first couple of hours we tuned them by ear in headphones, and ears give out long before physics does: after an hour you can't tell why an English `K` still sounds like a spit. That was the turning point of the whole trip. We quit guessing and built a measurement loop: ran the synth on plosive test pairs (`car/par`, `core/pore`, `crunch/prunch`, `creep/preep`), laid our spectrogram right under an XTTS-v2 reference, and tuned the physics (anchored `K/P` bursts and the 3.5 kHz aspiration band) until the patterns lined up. To be crystal clear: the XTTS-v2 neural net is strictly a ruler here; not a single sample from it ever enters our synth.
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
 <div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-3-tab-en" data-lang="en" aria-controls="audio-3-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-3-tab-ru" data-lang="ru" aria-controls="audio-3-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
 <div class="audio-panel is-active" role="tabpanel" id="audio-3-panel-en" data-lang="en" aria-labelledby="audio-3-tab-en">
 <div class="audio-panel-label">EN</div>
-<audio controls preload="metadata" src="04_prosody_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (flat elevator -> live prosody):</strong> "Well now, it is not just reading text anymore, it actually has attitude!"</p>
+<audio controls preload="metadata" src="05_phonemes_before_after_en.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Keep a calm cup of coffee, pack the crisp cape." (same engine: first through Russian phonemes, then calibrated English phonemes)</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-3-panel-ru" data-lang="ru" aria-labelledby="audio-3-tab-ru">
 <div class="audio-panel-label">RU</div>
-<audio controls preload="metadata" src="04_prosody_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (ровный лифт -> живая просодия):</strong> «Ну вот, теперь он не просто читает текст, а говорит как живой!»</p>
+<audio controls preload="metadata" src="05_phonemes_before_after_ru.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Привет, как дела? Это мой новый голос!» (один и тот же движок: сначала через английскую таблицу фонем, потом через откалиброванный русский)</p>
 </div>
 </div>
-<figcaption>Before and after: flat monotone elevator delivery vs. live intonation, stress bumps, phrasing, and micro-pauses. (EN: "Well now, it is not just reading text anymore, it actually has attitude!" / RU: «Ну вот, теперь он не просто читает текст, а говорит как живой!»)</figcaption>
+<figcaption>Clean A/B on the exact same engine and prosody: only the phoneme table changes (foreign vs calibrated native).</figcaption>
 </figure>
 
-## Two languages, two phoneme tables, and the spectrogram loop
+![XTTS-v2 reference vs our v3 formant synth on K/P test pairs](kp8_ref_vs_v3.png "Stop guessing by ear: XTTS-v2 reference (top) vs our pure-Python formant synth (bottom) on English K/P test pairs: car/par, core/pore, crunch/prunch, creep/preep.")
 
-We had been playing with both Russian and English from the start, and that's when reality hit: Russian phonemes are not English phonemes. Feed English words through Russian phonemes (or Russian words through English phonemes) and the voice immediately falls apart. All forty-something English phonemes had to be built from scratch, and tuning dozens of them by ear was hopeless. That's what forced us to build a real measurement loop: render a clip, lay its spectrogram side by side against XTTS-v2, and tune the physics (like English `K/P` burst anchors and the 3.5 kHz aspiration band) until the shapes actually matched.
+Your ears lie; a spectrogram doesn't. Both languages now pronounced every consonant cleanly, which exposed the next wall: the voice still sounded like an elevator announcing the third floor.
+
+## 5. An elevator announcing the third floor
+
+That's when I discovered prosody. Natural speech isn't just phonemes; it rides on a separate pitch track (`F0`), phrase-final declination, word stresses, and micro-pauses. We bolted on a tiny intonation markup, and the robot stopped reciting text: it got attitude. Hear the exact same sentence first deadpan flat, then with a live `F0` curve.
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
 <div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-4-tab-en" data-lang="en" aria-controls="audio-4-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-4-tab-ru" data-lang="ru" aria-controls="audio-4-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
 <div class="audio-panel is-active" role="tabpanel" id="audio-4-panel-en" data-lang="en" aria-labelledby="audio-4-tab-en">
 <div class="audio-panel-label">EN</div>
-<audio controls preload="metadata" src="05_phonemes_before_after_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (Russian phonemes -> calibrated English phonemes):</strong> "Keep a calm cup of coffee, pack the crisp cape."</p>
+<audio controls preload="metadata" src="04_prosody_en.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Well now, it is not just reading text anymore, it actually has attitude!" (first deadpan monotone, then expressive prosody)</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-4-panel-ru" data-lang="ru" aria-labelledby="audio-4-tab-ru">
 <div class="audio-panel-label">RU</div>
-<audio controls preload="metadata" src="05_phonemes_before_after_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (английские фонемы -> откалиброванные русские фонемы):</strong> «Привет, как дела? Это мой новый голос!»</p>
+<audio controls preload="metadata" src="04_prosody_ru.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Ну вот, теперь он не просто читает текст, а говорит как живой!» (сначала ровный монотонный лифт, потом живая просодия)</p>
 </div>
 </div>
-<figcaption>Wrong-language phoneme table vs. calibrated native phonemes: EN pushed through Russian phonemes vs. tuned English v3; RU pushed through English phonemes vs. tuned Russian. (EN: "Keep a calm cup of coffee, pack the crisp cape." / RU: «Привет, как дела? Это мой новый голос!»)</figcaption>
+<figcaption>Before and after on the same phonemes: deadpan elevator monotone vs F0 contour, stresses, phrasing, and micro-pauses.</figcaption>
 </figure>
 
-![XTTS-v2 reference vs. our pure-Python formant synth v3 on English K/P bursts](kp8_ref_vs_v3.png "Stopping the guesswork: XTTS-v2 reference (top) vs. our pure-Python formant synth v3 (bottom) on English K/P bursts.")
+And right there, a ridiculously obvious thought hit me.
 
-## Singing by note
+## 6. Notes instead of intonation
 
-And then a stupidly obvious thought hit me: if speech pitch `F0` is just a curve over time, what happens if I feed it musical notes instead of speech intonation? We mapped syllables to note durations, added a bit of portamento and singing vibrato, and suddenly the robot wasn't talking anymore, it was singing in tune, with zero samples and zero Auto-Tune.
+If speech intonation `F0` is just a separate pitch curve over time, what happens when you feed it musical notes instead of speech melody? We locked syllables to note durations, added subtle portamento between pitches and singing vibrato, and the robot stopped talking: it sang dead in tune, with zero samples and zero Auto-Tune.
+
+To hear that leap directly, listen to the same line on the same baritone engine: spoken first, then sung a second later (the soprano melody lowered into baritone range).
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -135,20 +151,22 @@ And then a stupidly obvious thought hit me: if speech pitch `F0` is just a curve
 <div class="audio-panel is-active" role="tabpanel" id="audio-5-panel-en" data-lang="en" aria-labelledby="audio-5-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="06_solo_sing_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (solo baritone):</strong> "And the rockets' red glare, the bombs bursting in air..."</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "And the rockets' red glare, the bombs bursting in air." (spoken first, then sung by the same engine)</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-5-panel-ru" data-lang="ru" aria-labelledby="audio-5-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="06_solo_sing_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (соло баритон):</strong> «Широка страна моя родная, много в ней лесов, полей и рек...»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек.» (сначала сказано вслух, потом спето тем же движком)</p>
 </div>
 </div>
-<figcaption>Short solo verses sung in tune by one dry baritone voice directly from a note score. (EN: "And the rockets' red glare, the bombs bursting in air..." / RU: «Широка страна моя родная, много в ней лесов, полей и рек...»)</figcaption>
+<figcaption>Same line, same engine: spoken aloud first, then sung straight off a musical score (dry solo baritone).</figcaption>
 </figure>
 
-## Splitting the singer from the console
+One singing robot is fun. If one can hold a tune, why not put three more next to it?
 
-Naturally, the next idea was a four-part choir, and my first instinct was to hack a monolithic `choir.py` that sang and mixed everything in one script. Halfway through I killed it: a singer should only sing, not pretend to be a mixing console. So I moved `soprano`, `alto`, `tenor`, and `bass` into `sing.py` to output raw dry WAV stems, and handed the mixing to a separate project I'm building right now: my own professional audio studio (that one deserves its own post).
+## 7. A singer is not a mixing console
+
+My first instinct was a monolithic `choir.py` that both sings all four parts and mixes them in one script. Halfway through I killed it. Sum four dry synthesized voices straight down the middle with no panning, no EQ, and no room, and you don't get a choir: you get four robots locked in a closet. Hear it for yourself: first a dry mono bass stem straight out of `sing.py`, then after the pause all four dry SATB stems piled into dead-center mono with zero mixing.
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -156,22 +174,24 @@ Naturally, the next idea was a four-part choir, and my first instinct was to hac
 <div class="audio-panel is-active" role="tabpanel" id="audio-6-panel-en" data-lang="en" aria-labelledby="audio-6-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="07_dry_bass_stem_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN (dry bass stem):</strong> "And the rockets' red glare, the bombs bursting in air..."</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> 0:00 dry mono bass stem ("And the rockets' red glare...") -> 0:06 all 4 dry SATB stems summed raw in mono center</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-6-panel-ru" data-lang="ru" aria-labelledby="audio-6-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="07_dry_bass_stem_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU (сухая партия баса):</strong> «Много в ней лесов, полей и рек! Я другой такой страны не знаю...»</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> 0:00 сухой моно-стем баса («Много в ней лесов, полей и рек...») -> 0:06 все 4 сухих голоса SATB в моно-центре без сведения</p>
 </div>
 </div>
-<figcaption>Raw, unmixed dry mono bass stems straight out of sing.py before hitting the studio mixer. (EN: "And the rockets' red glare..." / RU: «Много в ней лесов, полей и рек! Я другой такой страны не знаю...»)</figcaption>
+<figcaption>Before mixing: a dry solo bass stem from sing.py vs all four dry SATB stems summed raw in mono center.</figcaption>
 </figure>
 
-## Four-part choir in two languages
+The architectural call was obvious: a singer should only sing, not pretend to be a mixing console. I moved `soprano`, `alto`, `tenor`, and `bass` into `sing.py` to output clean dry WAV stems, and handed the mixing to a separate project I'm building right now: my own audio studio (definitely a post of its own).
 
-I arranged *The Star-Spangled Banner* into four voice parts, rendered four dry stems, and mixed them in the studio like a real concert hall: soprano and alto slightly left and right, tenor and bass anchored toward the center, chest warmth boosted on the bass, upper-mid squeal carved out of soprano, glue compression on the choir bus, and a 2.2-second hall reverb.
+## 8. Four-part choir in two languages
 
-Then I ran the exact same pipeline and the exact same studio mix on *Широка страна моя родная* in Russian, and the same physical model held both languages together. Here are both anthems side by side: switch the tab to hear the other language.
+Everything finally clicked together. I arranged the second half of verse one of *The Star-Spangled Banner* for four choir voices, rendered four dry stems, and mixed them in the studio like a real concert hall: soprano and alto panned slightly left and right, tenor and bass closer to center, chest warmth on the bass, harsh top end tamed on the soprano, glue compression on the choir bus, and a 2.2-second hall reverb.
+
+Then I ran the exact same pipeline and the exact same studio mix on the Russian classic *Shiroka Strana Moya Rodnaya*, and the same physical model held up in both languages. Hear the jump from "four robots in a closet" above, and flip the tab to compare languages.
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -187,14 +207,14 @@ Then I ran the exact same pipeline and the exact same studio mix on *Широк�
 <p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек! Я другой такой страны не знаю, где так вольно дышит человек.»</p>
 </div>
 </div>
-<figcaption>Four-part SATB choir, same pipeline and studio mix: EN The Star-Spangled Banner, RU Широка страна моя родная.</figcaption>
+<figcaption>Four-part SATB choir, same pipeline and studio mix: EN The Star-Spangled Banner (second half of verse one), RU Широка страна моя родная.</figcaption>
 </figure>
 
-Three days earlier I asked a bot for Donald Duck and got "pew-pew". Turns out the best way to understand a black box is to refuse to rent one and build every hertz yourself.
+I never did get my Donald Duck. In three days, a synthesizer that speaks and sings four-part choir in two languages grew in its place. Turned out the best way to understand a black box is to refuse to rent one and build every hertz yourself.
 
 ---
 
-P.S. Remember that audio studio I mentioned? Next post is about how we built it. Here's a quick taste of what it sounds like when it's not mixing a choir.
+P.S. Remember that mixing console and audio studio from step seven? Next post is about how we built it. Here's a quick taste of what it sounds like when it's not mixing a choir.
 
 <figure class="audio-figure">
 <div class="audio audio-single">
