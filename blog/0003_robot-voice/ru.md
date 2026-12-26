@@ -25,16 +25,7 @@ save_ogg("01_pew_pew.ogg", sig)
 
 ## 2. Ты — труба!
 
-Я пропустил учебник и велел боту перестать пищать и объяснить, как вообще устроена речь. Оказалось, человеческий голос работает по модели «источник-фильтр».
-
-<figure class="video-figure">
-<div class="video-wrap">
-<iframe src="https://www.youtube.com/embed/TbWDuLH5f20" title="Говорящий робот WT-7RII, Университет Васэда / лаборатория Таканиси (2009)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-<figcaption>Говорящий робот WT-7RII, Университет Васэда / лаборатория Таканиси (2009)</figcaption>
-</figure>
-
-Наши голосовые связки не выдают чистую синусоиду. Они смыкаются сотни раз в секунду, создавая резкий, богатый гармониками гул, который называется импульсом Розенберга:
+Человеческий голос работает по модели «источник-фильтр». Наши голосовые связки не выдают чистую синусоиду. Они смыкаются сотни раз в секунду, создавая резкий, богатый гармониками гул, который называется импульсом Розенберга:
 
 ```python
 def rosenberg_pulse(f0=130, duration=0.8, sr=24000):
@@ -80,6 +71,13 @@ save_ogg("02a_rosenberg_to_a.ogg", sig)
 <audio controls preload="metadata" src="02a_rosenberg_to_a.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
 </div>
 <figcaption>Импульс Розенберга, превращённый в «А» четырьмя биквадратными фильтрами.</figcaption>
+</figure>
+
+<figure class="video-figure">
+<div class="video-wrap">
+<iframe src="https://www.youtube.com/embed/TbWDuLH5f20" title="Говорящий робот WT-7RII, Университет Васэда / лаборатория Таканиси (2009)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<figcaption>Говорящий робот WT-7RII, Университет Васэда / лаборатория Таканиси (2009)</figcaption>
 </figure>
 
 Настоящие синтезаторы переворачивают математику: вместо фильтрации гула они сразу суммируют гармоники и взвешивают каждую по четырём формантным кривым.

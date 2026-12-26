@@ -25,16 +25,7 @@ A real voice needed some architecture. But what is speech actually made of?
 
 ## 2. We are tubes!
 
-I skipped the textbook and told the bot to stop beeping and explain how speech actually works. Turns out a human voice is a source-filter model.
-
-<figure class="video-figure">
-<div class="video-wrap">
-<iframe src="https://www.youtube.com/embed/TbWDuLH5f20" title="WT-7RII talking robot, Waseda University / Takanishi Lab (2009)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-<figcaption>WT-7RII talking robot, Waseda University / Takanishi Lab (2009)</figcaption>
-</figure>
-
-Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:
+A human voice is a source-filter model. Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:
 
 ```python
 def rosenberg_pulse(f0=130, duration=0.8, sr=24000):
@@ -80,6 +71,13 @@ save_ogg("02a_rosenberg_to_a.ogg", sig)
 <audio controls preload="metadata" src="02a_rosenberg_to_a.ogg">Your browser does not support audio playback.</audio>
 </div>
 <figcaption>Rosenberg buzz shaped into "A" by 4 biquad filters.</figcaption>
+</figure>
+
+<figure class="video-figure">
+<div class="video-wrap">
+<iframe src="https://www.youtube.com/embed/TbWDuLH5f20" title="WT-7RII talking robot, Waseda University / Takanishi Lab (2009)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<figcaption>WT-7RII talking robot, Waseda University / Takanishi Lab (2009)</figcaption>
 </figure>
 
 Real synthesizers flip the math: instead of filtering a buzz, they sum the harmonics directly and weight each one by the four formant curves.

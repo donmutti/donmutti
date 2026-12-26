@@ -182,15 +182,7 @@
 <span class="n">save_ogg</span><span class="p">(</span><span class="s2">"01_pew_pew.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
 <p>A real voice needed some architecture. But what is speech actually made of?</p>
 <h2 id="2-we-are-tubes" class="sec-h2"><a class="sec-num" href="#2-we-are-tubes" title="Link to this section">2</a><span class="sec-title">We are tubes!</span></h2>
-<p>I skipped the textbook and told the bot to stop beeping and explain how speech actually works. Turns out a human voice is a source-filter model.</p>
-<figure class="video-figure">
-<div class="video-wrap">
-<iframe src="https://www.youtube.com/embed/TbWDuLH5f20" title="WT-7RII talking robot, Waseda University / Takanishi Lab (2009)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-<figcaption>WT-7RII talking robot, Waseda University / Takanishi Lab (2009)</figcaption>
-</figure>
-
-<p>Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:</p>
+<p>A human voice is a source-filter model. Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="k">def</span><span class="w"> </span><span class="nf">rosenberg_pulse</span><span class="p">(</span><span class="n">f0</span><span class="o">=</span><span class="mi">130</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">24000</span><span class="p">):</span>
     <span class="n">phase</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">duration</span> <span class="o">*</span> <span class="n">sr</span><span class="p">))</span> <span class="o">/</span> <span class="n">sr</span> <span class="o">*</span> <span class="n">f0</span><span class="p">)</span> <span class="o">%</span> <span class="mf">1.0</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">phase</span> <span class="o">&lt;</span> <span class="mf">0.40</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">phase</span> <span class="o">/</span> <span class="mf">0.40</span><span class="p">)),</span>
@@ -228,6 +220,13 @@
 <audio controls preload="metadata" src="02a_rosenberg_to_a.ogg">Your browser does not support audio playback.</audio>
 </div>
 <figcaption>Rosenberg buzz shaped into "A" by 4 biquad filters.</figcaption>
+</figure>
+
+<figure class="video-figure">
+<div class="video-wrap">
+<iframe src="https://www.youtube.com/embed/TbWDuLH5f20" title="WT-7RII talking robot, Waseda University / Takanishi Lab (2009)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<figcaption>WT-7RII talking robot, Waseda University / Takanishi Lab (2009)</figcaption>
 </figure>
 
 <p>Real synthesizers flip the math: instead of filtering a buzz, they sum the harmonics directly and weight each one by the four formant curves.</p>
