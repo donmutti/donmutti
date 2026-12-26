@@ -182,9 +182,9 @@
 <p>Apparently, my creative bot had nothing better to offer than a few sine waves:</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="n">sig</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">440</span><span class="p">,</span> <span class="mi">880</span><span class="p">,</span> <span class="mi">1320</span><span class="p">])</span>
 <span class="n">save_ogg</span><span class="p">(</span><span class="s2">"01_pew_pew.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
-<p>Okay, a human voice wasn't a pure sine wave. What is it actually made of?</p>
+<p>Okay, clearly not a human voice. So what is speech actually made of?</p>
 <h2 id="2-the-aaah">2. The "AAAH"<a class="headerlink" href="#2-the-aaah" title="Link to this section">#</a></h2>
-<p>Instead of opening a textbook (which is the slowest way of learning these days), I told the bot to stop beeping and explain to me how speech actually works. That's how I learned a human voice runs on a source-filter model.</p>
+<p>Skipping the textbook (slowest way to learn these days), I told the bot to stop beeping and walk me through how speech actually works. That's how I learned a human voice runs on a source-filter model.</p>
 <figure>
 <img draggable="false" loading="lazy" decoding="async" width="1088" height="876" src="/blog/0003-robot-voice/robotic_mouth.png" alt="WT-7RII talking robot, Waseda University / Takanishi Lab (2009)">
 <figcaption>WT-7RII talking robot, Waseda University / Takanishi Lab (2009)</figcaption>
@@ -230,9 +230,7 @@
 <figcaption>Rosenberg buzz shaped into "A" by 4 biquad filters.</figcaption>
 </figure>
 
-<p>Try it yourself: look in a mirror, say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.</p>
-<p>Why stop at four? Above roughly 4 kHz, higher resonances carry breathiness and air, not which vowel you're saying. Two formants already separate "ee" from "oo"; four give you a recognizable human voice.</p>
-<p>That works, and you already hear a clear "A". Chaining resonant filters can ring or drift when pitch jumps fast, so our real synth flips the math around: instead of filtering a buzz, it sums the harmonics directly and weights each one by the four formant curves.</p>
+<p>In real synthesizers, the math is flipped around: instead of filtering a buzz, it sums the harmonics directly and weights each one by the four formant curves.</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="n">formants</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">730</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="p">(</span><span class="mi">1090</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">2440</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">150</span><span class="p">)]</span>
 <span class="n">gain</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">([</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">((</span><span class="n">f</span> <span class="o">-</span> <span class="n">fc</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">bw</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">fc</span><span class="p">,</span> <span class="n">bw</span> <span class="ow">in</span> <span class="n">formants</span><span class="p">])</span>
 <span class="n">sig</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
@@ -247,7 +245,9 @@
 <figcaption>Same "A", built by summing weighted harmonics.</figcaption>
 </figure>
 
+<p>Why stop at four? Above roughly 4 kHz, higher resonances carry breathiness and air, not which vowel you're saying. Two formants already separate "ee" from "oo"; four give you a recognizable human voice.</p>
 <p>Same four numbers, no recorded samples, no neural net, just sine waves added together. Hearing an actual "AAAH" come out of six lines of Python was the moment the whole thing stopped feeling like magic.</p>
+<p>Try it yourself: look in a mirror, say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.</p>
 <h2 id="3-vowel-mush">3. Vowel mush<a class="headerlink" href="#3-vowel-mush" title="Link to this section">#</a></h2>
 <p>Hand the synth a tongue-twister full of stops and sibilants and all you get back is mushy vowel soup. That's where the first hard law of acoustics hit: a vowel is a shape of a tube; a consonant is an event in time. Plosives like <code>p/t/k</code> need a millisecond closure and a sharp noise burst. Fricatives like <code>s/sh</code> need band-passed hiss. And every single one has to glide smoothly into the next vowel (coarticulation), or your brain calls fake instantly.</p>
 <p>Hear the exact same flat monotone line twice: first stripped of bursts, fricatives, and coarticulation, then with the full consonant engine turned on.</p>

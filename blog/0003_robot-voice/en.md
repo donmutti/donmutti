@@ -25,11 +25,11 @@ sig = sum(np.sin(2 * np.pi * f * t) for f in [440, 880, 1320])
 save_ogg("01_pew_pew.ogg", sig)
 ```
 
-Okay, a human voice wasn't a pure sine wave. What is it actually made of?
+Okay, clearly not a human voice. So what is speech actually made of?
 
 ## 2. The "AAAH"
 
-Instead of opening a textbook (which is the slowest way of learning these days), I told the bot to stop beeping and explain to me how speech actually works. That's how I learned a human voice runs on a source-filter model.
+Skipping the textbook (slowest way to learn these days), I told the bot to stop beeping and walk me through how speech actually works. That's how I learned a human voice runs on a source-filter model.
 
 <figure>
 <img src="robotic_mouth.png" alt="WT-7RII talking robot, Waseda University / Takanishi Lab (2009)">
@@ -84,11 +84,7 @@ save_ogg("02a_rosenberg_to_a.ogg", sig)
 <figcaption>Rosenberg buzz shaped into "A" by 4 biquad filters.</figcaption>
 </figure>
 
-Try it yourself: look in a mirror, say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.
-
-Why stop at four? Above roughly 4 kHz, higher resonances carry breathiness and air, not which vowel you're saying. Two formants already separate "ee" from "oo"; four give you a recognizable human voice.
-
-That works, and you already hear a clear "A". Chaining resonant filters can ring or drift when pitch jumps fast, so our real synth flips the math around: instead of filtering a buzz, it sums the harmonics directly and weights each one by the four formant curves.
+In real synthesizers, the math is flipped around: instead of filtering a buzz, it sums the harmonics directly and weights each one by the four formant curves.
 
 ```python
 formants = [(730, 80), (1090, 90), (2440, 120), (3400, 150)]
@@ -107,7 +103,11 @@ save_ogg("02b_harmonics_to_a.ogg", sig)
 <figcaption>Same "A", built by summing weighted harmonics.</figcaption>
 </figure>
 
+Why stop at four? Above roughly 4 kHz, higher resonances carry breathiness and air, not which vowel you're saying. Two formants already separate "ee" from "oo"; four give you a recognizable human voice.
+
 Same four numbers, no recorded samples, no neural net, just sine waves added together. Hearing an actual "AAAH" come out of six lines of Python was the moment the whole thing stopped feeling like magic.
+
+Try it yourself: look in a mirror, say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.
 
 ## 3. Vowel mush
 
