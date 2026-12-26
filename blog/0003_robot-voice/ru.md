@@ -91,9 +91,9 @@ save_ogg("02a_rosenberg_to_a.ogg", sig)
 
 ```python
 formants = [(730, 80), (1090, 90), (2440, 120), (3400, 150)]
-gain = lambda f: sum(1 / (1 + ((f - fc) / (bw / 2)) ** 2) for fc, bw in formants)
+gain = lambda f: np.prod([1 / np.sqrt(1 + ((f - fc) / (bw / 2)) ** 2) for fc, bw in formants])
 sig = sum(
-    (1 / k) * gain(k * 130) * np.sin(2 * np.pi * k * 130 * t)
+    (1 / k**1.5) * gain(k * 130) * np.sin(2 * np.pi * k * 130 * t)
     for k in range(1, 35)
 )
 save_ogg("02b_harmonics_to_a.ogg", sig)
