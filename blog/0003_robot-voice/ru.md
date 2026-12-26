@@ -31,8 +31,10 @@ save_ogg("01_pew_pew.ogg", sig)
 
 Пропустив учебник (самый медленный способ учиться в наши дни), я велел боту перестать пищать и по шагам разобрать, как вообще устроена речь. Так я узнал, что человеческий голос работает по модели «источник-фильтр».
 
-<figure>
-<img src="robotic_mouth.png" alt="Говорящий робот WT-7RII, Университет Васэда / лаборатория Таканиси (2009)">
+<figure class="video-figure">
+<div class="video-wrap">
+<iframe src="https://www.youtube.com/embed/TbWDuLH5f20" title="Говорящий робот WT-7RII, Университет Васэда / лаборатория Таканиси (2009)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
 <figcaption>Говорящий робот WT-7RII, Университет Васэда / лаборатория Таканиси (2009)</figcaption>
 </figure>
 

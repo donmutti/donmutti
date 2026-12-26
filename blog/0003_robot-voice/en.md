@@ -31,8 +31,10 @@ Okay, clearly not a human voice. So what is speech actually made of?
 
 Skipping the textbook (slowest way to learn these days), I told the bot to stop beeping and walk me through how speech actually works. That's how I learned a human voice runs on a source-filter model.
 
-<figure>
-<img src="robotic_mouth.png" alt="WT-7RII talking robot, Waseda University / Takanishi Lab (2009)">
+<figure class="video-figure">
+<div class="video-wrap">
+<iframe src="https://www.youtube.com/embed/TbWDuLH5f20" title="WT-7RII talking robot, Waseda University / Takanishi Lab (2009)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
 <figcaption>WT-7RII talking robot, Waseda University / Takanishi Lab (2009)</figcaption>
 </figure>
 
