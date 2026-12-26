@@ -46,7 +46,7 @@ Next, that buzz travels through one continuous tube from your vocal cords to you
 3. **F3** – lip rounding and tongue tip.
 4. **F4** – larynx and head size (gives a voice its timbre).
 
-![Four formant cavities along the vocal tract](robotic_mouth.png)
+![WT-7RII talking robot, Waseda University / Takanishi Lab (2009)](robotic_mouth.png)
 
 Try it yourself: look in a mirror, say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.
 
