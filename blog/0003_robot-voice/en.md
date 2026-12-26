@@ -23,7 +23,7 @@ save_ogg("01_pew_pew.ogg", sig)
 
 Okay, clearly not a human voice. So what is speech actually made of?
 
-## 2. The "AAAH"
+## 2. We are tubes!
 
 Skipping the textbook (slowest way to learn these days), I told the bot to stop beeping and walk me through how speech actually works. That's how I learned a human voice runs on a source-filter model.
 
