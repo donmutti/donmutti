@@ -611,7 +611,17 @@ sup[id^="fnref"] a { padding: 0 1px; }
   html { scroll-behavior: smooth; }
 }
 
-/* ---- inline platform icons on external prose links ---- */
+/* ---- inline prose links & platform icons ---- */
+.post-body a:not(.sec-num):not(.headerlink) {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 3px;
+}
+.post-body a:not(.sec-num):not(.headerlink):hover {
+  text-decoration-color: currentColor;
+}
 .post-body a .ext-icon {
   display: inline-block;
   width: 0.95em;
@@ -620,6 +630,8 @@ sup[id^="fnref"] a { padding: 0 1px; }
   vertical-align: -0.14em;
   flex-shrink: 0;
 }
-.post-body a .ext-icon-yt { width: 1.1em; }
-.post-body a .ext-icon-x { width: 0.88em; height: 0.88em; }
-.post-body a .ext-icon-wiki { width: 1.05em; }
+.post-body a .ext-icon-yt { width: 1.1em; color: #FF0000; }
+.post-body a .ext-icon-tg { color: #26A5E4; }
+.post-body a .ext-icon-gh { color: #f0f6fc; }
+.post-body a .ext-icon-x { width: 0.88em; height: 0.88em; color: #e7e9ea; }
+.post-body a .ext-icon-wiki { width: 1.05em; color: #e2e8f0; }
