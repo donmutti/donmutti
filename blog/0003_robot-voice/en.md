@@ -25,8 +25,6 @@ A real voice needed more than that. What is speech actually made of?
 
 ## 2. We are tubes!
 
-Remember [that creepy video from 2009](https://www.youtube.com/watch?v=TbWDuLH5f20) with a Japanese talking robo-throat?
-
 A human voice is a source-filter model. Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:
 
 ```python
@@ -46,7 +44,9 @@ save_ogg("02_rosenberg_buzz.ogg", rosenberg_pulse())
 <figcaption>Raw Rosenberg pulse.</figcaption>
 </figure>
 
-Next, that buzz travels through one continuous tube from your vocal cords to your lips. Four cavities along that tube shape four resonant peaks, called formants:
+Next, that buzz travels through one continuous tube from your vocal cords to your lips. Remember that [creepy robo-throat from 2009](https://www.youtube.com/watch?v=TbWDuLH5f20)?
+
+Four cavities along that tube shape four resonant peaks, called formants:
 
 1. **F1** – throat and jaw opening (opens wider for "aaah", closes for "eee").
 2. **F2** – mouth cavity and tongue body (moves forward for "eee", back for "ooo").
