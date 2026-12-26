@@ -3,6 +3,8 @@ title: How I gave a bot a voice
 description: From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.
 ---
 
+## 1. A voiceless bot
+
 My bot lives in a [public Telegram group](https://t.me/+-owVziYvSYk1Yjky). About 30 people watch and test it, asking for new features live.
 
 One day, when the bot mastered voice messages, we noticed it had no voice of its own. Betting on its creativity, I [dared](https://t.me/c/3930642897/5574) the bot: "Speak to me in Donald Duck's voice!"
@@ -26,7 +28,7 @@ ffmpeg -f lavfi -i "aevalsrc=sin(2*PI*(1200-800*t)*t):d=0.4" 01_pew_pew.ogg
 
 Okay, if a human voice isn't a pure sine wave, what is it actually made of?
 
-## 1. The "AAAH"
+## 2. The "AAAH"
 
 Instead of opening a textbook (which is the slowest way of learning these days), I told the bot to stop beeping and explain to me how speech actually works. That's how I learned a human voice runs on a source-filter model.
 
@@ -108,7 +110,7 @@ save_ogg("02b_harmonics_to_a.ogg", sig)
 
 Same four numbers, no recorded samples, no neural net, just sine waves added together. Hearing an actual "AAAH" come out of six lines of Python was the moment the whole thing stopped feeling like magic.
 
-## 2. Vowel mush
+## 3. Vowel mush
 
 Hand the synth a tongue-twister full of stops and sibilants and all you get back is mushy vowel soup. That's where the first hard law of acoustics hit: a vowel is a shape of a tube; a consonant is an event in time. Plosives like `p/t/k` need a millisecond closure and a sharp noise burst. Fricatives like `s/sh` need band-passed hiss. And every single one has to glide smoothly into the next vowel (coarticulation), or your brain calls fake instantly.
 
@@ -133,7 +135,7 @@ Hear the exact same flat monotone line twice: first stripped of bursts, fricativ
 
 Words were finally cutting through, so I figured adding a second language would take half an hour. I was wrong.
 
-## 3. Two languages and the spectrogram mirror
+## 4. Two languages and the spectrogram mirror
 
 We wanted both English and Russian from day one, and reality hit hard: Russian phonemes are not English phonemes. Push English text through a Russian phoneme table (or Russian through an English one) on the exact same engine and the voice collapses into a broken foreign accent.
 
@@ -160,7 +162,7 @@ All forty-plus English phonemes had to be built from scratch. For the first coup
 
 Your ears lie; a spectrogram doesn't. Both languages now pronounced every consonant cleanly, which exposed the next wall: the voice still sounded like an elevator announcing the third floor.
 
-## 4. An elevator announcing the third floor
+## 5. An elevator announcing the third floor
 
 That's when I discovered prosody. Natural speech isn't just phonemes; it rides on a separate pitch track (`F0`), phrase-final declination, word stresses, and micro-pauses. We bolted on a tiny intonation markup, and the robot stopped reciting text: it got attitude. Hear the exact same sentence first deadpan flat, then with a live `F0` curve.
 
@@ -183,7 +185,7 @@ That's when I discovered prosody. Natural speech isn't just phonemes; it rides o
 
 And right there, a ridiculously obvious thought hit me.
 
-## 5. Notes instead of intonation
+## 6. Notes instead of intonation
 
 If speech intonation `F0` is just a separate pitch curve over time, what happens when you feed it musical notes instead of speech melody? We locked syllables to note durations, added subtle portamento between pitches and singing vibrato, and the robot stopped talking: it sang dead in tune, with zero samples and zero Auto-Tune.
 
@@ -208,7 +210,7 @@ To hear that leap directly, listen to the same line on the same baritone engine:
 
 One singing robot is fun. If one can hold a tune, why not put three more next to it?
 
-## 6. A singer is not a mixing console
+## 7. A singer is not a mixing console
 
 My first instinct was a monolithic `choir.py` that both sings all four parts and mixes them in one script. Halfway through I killed it. Sum four dry synthesized voices straight down the middle with no panning, no EQ, and no room, and you don't get a choir: you get four robots locked in a closet. Hear it for yourself: first a dry mono bass stem straight out of `sing.py`, then after the pause all four dry SATB stems piled into dead-center mono with zero mixing.
 
@@ -231,7 +233,7 @@ My first instinct was a monolithic `choir.py` that both sings all four parts and
 
 The architectural call was obvious: a singer should only sing, not pretend to be a mixing console. I moved `soprano`, `alto`, `tenor`, and `bass` into `sing.py` to output clean dry WAV stems, and handed the mixing to a separate project I'm building right now: my own audio studio (definitely a post of its own).
 
-## 7. Four-part choir in two languages
+## 8. Four-part choir in two languages
 
 Everything finally clicked together. I arranged the second half of verse one of *The Star-Spangled Banner* for four choir voices, rendered four dry stems, and mixed them in the studio like a real concert hall: soprano and alto panned slightly left and right, tenor and bass closer to center, chest warmth on the bass, harsh top end tamed on the soprano, glue compression on the choir bus, and a 2.2-second hall reverb.
 
