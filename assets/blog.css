@@ -612,52 +612,14 @@ sup[id^="fnref"] a { padding: 0 1px; }
 }
 
 /* ---- inline platform icons on external prose links ---- */
-.post-body a[href*="youtube.com"]::before,
-.post-body a[href*="youtu.be"]::before,
-.post-body a[href*="t.me/"]::before,
-.post-body a[href*="telegram.me/"]::before,
-.post-body a[href*="github.com"]::before,
-.post-body a[href*="x.com/"]::before,
-.post-body a[href*="twitter.com/"]::before,
-.post-body a[href*="wikipedia.org"]::before {
-  content: '';
+.post-body a .ext-icon {
   display: inline-block;
   width: 0.95em;
   height: 0.95em;
   margin-right: 0.32em;
   vertical-align: -0.14em;
-  background-color: currentColor;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
+  flex-shrink: 0;
 }
-.post-body a[href*="youtube.com"]::before,
-.post-body a[href*="youtu.be"]::before {
-  width: 1.1em;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z'/%3E%3C/svg%3E");
-}
-.post-body a[href*="t.me/"]::before,
-.post-body a[href*="telegram.me/"]::before {
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.9 3.6a1.1 1.1 0 0 0-1.2-.2L2.6 10.6a1 1 0 0 0 .1 1.9l4.5 1.4 1.7 5.3a.9.9 0 0 0 1.5.4l2.5-2.5 4.8 3.5a1.1 1.1 0 0 0 1.7-.7l3-15a1.1 1.1 0 0 0-.5-1.3zm-3.8 3.3-8.2 7.3-.7 2.8-1-3.3 9.9-6.8z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.9 3.6a1.1 1.1 0 0 0-1.2-.2L2.6 10.6a1 1 0 0 0 .1 1.9l4.5 1.4 1.7 5.3a.9.9 0 0 0 1.5.4l2.5-2.5 4.8 3.5a1.1 1.1 0 0 0 1.7-.7l3-15a1.1 1.1 0 0 0-.5-1.3zm-3.8 3.3-8.2 7.3-.7 2.8-1-3.3 9.9-6.8z'/%3E%3C/svg%3E");
-}
-.post-body a[href*="github.com"]::before {
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z'/%3E%3C/svg%3E");
-}
-.post-body a[href*="x.com/"]::before,
-.post-body a[href*="twitter.com/"]::before {
-  width: 0.88em;
-  height: 0.88em;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.2 2.25h3.3l-7.2 8.23 8.5 11.27h-6.65l-5.2-6.8-5.96 6.8H1.7l7.7-8.8L1.2 2.25H8l4.7 6.22 5.5-6.22zm-1.16 17.52h1.83L7.05 4.13H5.08l11.96 15.64z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.2 2.25h3.3l-7.2 8.23 8.5 11.27h-6.65l-5.2-6.8-5.96 6.8H1.7l7.7-8.8L1.2 2.25H8l4.7 6.22 5.5-6.22zm-1.16 17.52h1.83L7.05 4.13H5.08l11.96 15.64z'/%3E%3C/svg%3E");
-}
-.post-body a[href*="wikipedia.org"]::before {
-  width: 1.05em;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1.5 5h4.3v1.1l-1.3.3 3.4 9.2 2.6-6.2-1.1-3-1.2-.3V5h4.6v1.1l-1.2.3 1 2.6 1.5-2.6-1.1-.3V5h4.2v1.1l-1.4.3-2.1 3.7 2.4 5.5 3.1-9.2-1.3-.3V5h3.9v1.1l-1.3.3L16 19.5h-1.1l-3-7-3.1 7H7.7L2.8 6.4 1.5 6.1V5z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1.5 5h4.3v1.1l-1.3.3 3.4 9.2 2.6-6.2-1.1-3-1.2-.3V5h4.6v1.1l-1.2.3 1 2.6 1.5-2.6-1.1-.3V5h4.2v1.1l-1.4.3-2.1 3.7 2.4 5.5 3.1-9.2-1.3-.3V5h3.9v1.1l-1.3.3L16 19.5h-1.1l-3-7-3.1 7H7.7L2.8 6.4 1.5 6.1V5z'/%3E%3C/svg%3E");
-}
+.post-body a .ext-icon-yt { width: 1.1em; }
+.post-body a .ext-icon-x { width: 0.88em; height: 0.88em; }
+.post-body a .ext-icon-wiki { width: 1.05em; }

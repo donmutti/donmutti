@@ -507,6 +507,7 @@ class Renderer:
         out = self._figures(out)
         out = self._images(out)
         out = self._links(out)
+        out = self._ext_link_icons(out)
         out = self._tables(out)
         out = self._code(out)
         return out
@@ -533,6 +534,42 @@ class Renderer:
                 f'</h2>'
             )
         return pat.sub(repl, html_text)
+
+    _EXT_LINK_ICONS = (
+        (
+            ("youtube.com", "youtu.be"),
+            '<svg class="ext-icon ext-icon-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
+        ),
+        (
+            ("t.me/", "telegram.me/"),
+            '<svg class="ext-icon ext-icon-tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6a1.1 1.1 0 0 0-1.2-.2L2.6 10.6a1 1 0 0 0 .1 1.9l4.5 1.4 1.7 5.3a.9.9 0 0 0 1.5.4l2.5-2.5 4.8 3.5a1.1 1.1 0 0 0 1.7-.7l3-15a1.1 1.1 0 0 0-.5-1.3zm-3.8 3.3-8.2 7.3-.7 2.8-1-3.3 9.9-6.8z"/></svg>',
+        ),
+        (
+            ("github.com",),
+            '<svg class="ext-icon ext-icon-gh" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>',
+        ),
+        (
+            ("x.com/", "twitter.com/"),
+            '<svg class="ext-icon ext-icon-x" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.25h3.3l-7.2 8.23 8.5 11.27h-6.65l-5.2-6.8-5.96 6.8H1.7l7.7-8.8L1.2 2.25H8l4.7 6.22 5.5-6.22zm-1.16 17.52h1.83L7.05 4.13H5.08l11.96 15.64z"/></svg>',
+        ),
+        (
+            ("wikipedia.org",),
+            '<svg class="ext-icon ext-icon-wiki" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.5 5h4.3v1.1l-1.3.3 3.4 9.2 2.6-6.2-1.1-3-1.2-.3V5h4.6v1.1l-1.2.3 1 2.6 1.5-2.6-1.1-.3V5h4.2v1.1l-1.4.3-2.1 3.7 2.4 5.5 3.1-9.2-1.3-.3V5h3.9v1.1l-1.3.3L16 19.5h-1.1l-3-7-3.1 7H7.7L2.8 6.4 1.5 6.1V5z"/></svg>',
+        ),
+    )
+
+    def _ext_link_icons(self, out: str) -> str:
+        def repl(m):
+            tag = m.group(0)
+            hm = re.search(r'href="([^"]+)"', tag)
+            if not hm:
+                return tag
+            href = hm.group(1).lower()
+            for patterns, svg in self._EXT_LINK_ICONS:
+                if any(p in href for p in patterns):
+                    return tag + svg
+            return tag
+        return re.sub(r'<a\s[^>]*>', repl, out)
 
     def _figures(self, out: str) -> str:
         def fig(m):
