@@ -166,6 +166,14 @@ a.tag:hover { color: #fff; border-color: #3a4960; text-decoration: none; }
   font-size: 15px;
   font-weight: 500;
   color: #6b7585;
+  text-decoration: none;
+  transition: color 0.12s ease;
+}
+.post-body h2.sec-h2:hover .sec-num,
+.post-body h2.sec-h2 .sec-num:hover,
+.post-body h2.sec-h2 .sec-num:focus-visible {
+  color: #0186ff;
+  text-decoration: none;
 }
 @media (min-width: 900px) {
   .post-body h2.sec-h2 {

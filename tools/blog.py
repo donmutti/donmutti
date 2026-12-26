@@ -515,12 +515,20 @@ class Renderer:
 
     def _section_headings(self, html_text: str) -> str:
         pat = re.compile(r'<h2([^>]*)>\s*(\d+)\.\s+(.*?)</h2>', flags=re.DOTALL)
-        total = len(pat.findall(html_text))
+        link_pat = re.compile(r'<a\s+class="headerlink"\s+href="([^"]+)"(?:\s+title="([^"]*)")?[^>]*>#</a>')
         def repl(m: re.Match) -> str:
             attrs, num, rest = m.group(1), int(m.group(2)), m.group(3)
+            lm = link_pat.search(rest)
+            if lm:
+                href = lm.group(1)
+                title_attr = f' title="{lm.group(2)}"' if lm.group(2) else ''
+                rest = link_pat.sub('', rest).strip()
+                num_html = f'<a class="sec-num" href="{href}"{title_attr}>{num}</a>'
+            else:
+                num_html = f'<span class="sec-num">{num}</span>'
             return (
                 f'<h2{attrs} class="sec-h2">'
-                f'<span class="sec-num">{num}/{total}</span>'
+                f'{num_html}'
                 f'<span class="sec-title">{rest}</span>'
                 f'</h2>'
             )
