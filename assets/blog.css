@@ -600,3 +600,7 @@ sup[id^="fnref"] a { padding: 0 1px; }
   .lightbox-caption { transition: none; }
 }
 
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
