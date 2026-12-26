@@ -3,17 +3,17 @@ title: How I gave a bot a voice
 description: From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.
 ---
 
-My bot lives in a public Telegram group. About 30 people watch and test it, asking for new features live, without restarting. One day, when the bot mastered voice messages, we noticed it had no voice of its own. Betting on its creativity, I [dared](https://t.me/c/3930642897/5574) the bot: "Speak to me in Donald Duck's voice!"
+My bot lives in a public Telegram group. About 30 people watch and test it, asking for new features live. One day, when the bot mastered voice messages, we noticed it had no voice of its own.
 
-Of course, I wanted no text-to-speech engines, audio samples, or neural nets. The hope was the bot would somehow implement a voice for itself using pure Python and deterministic libraries.
+Betting on its creativity, I [dared](https://t.me/c/3930642897/5574) the bot: "Speak to me in Donald Duck's voice!" Of course, I wanted no text-to-speech engines, audio samples, or neural nets. The hope was the bot would somehow implement a voice for itself using pure Python and deterministic libraries.
 
-What came back wasn't a duck. It was an 8-bit arcade laser going "pew-pew".
+What came back wasn't a duck:
 
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
 </div>
-<figcaption>"Pew-pew": first sounds were a mere sine wave sliding down in pitch.</figcaption>
+<figcaption>It was an 8-bit arcade laser going "pew-pew".</figcaption>
 </figure>
 
 Apparently, my creative bot found nothing better than this:
