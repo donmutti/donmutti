@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Как я дал боту голос — Dmitrii Petukhov</title>
+  <meta name="description" content="От звуков 8-битного спикера до хора, поющего гимн, за три дня работы. Только Python и ffmpeg, без движков синтеза речи и нейросетей.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://donmutti.com/ru/blog/0003-robot-voice/">
+  <link rel="alternate" hreflang="en" href="https://donmutti.com/blog/0003-robot-voice/">
+  <link rel="alternate" hreflang="ru" href="https://donmutti.com/ru/blog/0003-robot-voice/">
+  <link rel="alternate" hreflang="x-default" href="https://donmutti.com/blog/0003-robot-voice/">
+  <link rel="alternate" type="application/rss+xml" title="Блог – Дмитрий Петухов" href="/ru/feed.xml">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://donmutti.com/ru/blog/0003-robot-voice/">
+  <meta property="og:title" content="Как я дал боту голос">
+  <meta property="og:description" content="От звуков 8-битного спикера до хора, поющего гимн, за три дня работы. Только Python и ffmpeg, без движков синтеза речи и нейросетей.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://donmutti.com/card.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Как я дал боту голос">
+  <meta name="twitter:description" content="От звуков 8-битного спикера до хора, поющего гимн, за три дня работы. Только Python и ffmpeg, без движков синтеза речи и нейросетей.">
+  <meta name="twitter:image" content="https://donmutti.com/card.png">
+
+  <link rel="preload" href="/assets/fonts/Raleway-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/OpenSans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Raleway-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/OpenSans-700.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+/* Language switch and the Blog link. The pages reserve a top band so this never covers content. */
+
+.topnav {
+  position: fixed;
+  z-index: 2;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topnav-blog {
+  display: inline-block;
+  padding: 6px 11px 7px;
+  border: 1px solid #2b3647;
+  border-radius: 999px;
+  background: #111827;
+  color: #8d97a8;
+  font-family: 'Open Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topnav-blog:hover {
+  color: #cbd2dd;
+  text-decoration: none;
+}
+
+.topnav-blog[aria-current="page"] {
+  color: #fff;
+  background: #1c2536;
+}
+
+.topnav-blog:focus-visible {
+  outline: 2px solid #0186ff;
+  outline-offset: 2px;
+}
+
+.lang {
+  display: flex;
+  padding: 2px;
+  border: 1px solid #2b3647;
+  border-radius: 999px;
+  background: #111827;
+  font-family: 'Open Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.lang a {
+  color: #8d97a8;
+  text-decoration: none;
+  padding: 4px 9px 5px;
+  border-radius: 999px;
+}
+
+.lang a[aria-current="page"] {
+  color: #fff;
+  background: #1c2536;
+}
+
+.lang a:hover {
+  color: #cbd2dd;
+  text-decoration: none;
+}
+
+.lang a:focus-visible {
+  outline: 2px solid #0186ff;
+  outline-offset: 2px;
+}
+
+  </style>
+  <link rel="stylesheet" href="/assets/blog.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script defer src="/assets/blog.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://donmutti.com/ru/blog/0003-robot-voice/#article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://donmutti.com/ru/blog/0003-robot-voice/"
+  },
+  "headline": "Как я дал боту голос",
+  "description": "От звуков 8-битного спикера до хора, поющего гимн, за три дня работы. Только Python и ffmpeg, без движков синтеза речи и нейросетей.",
+  "inLanguage": "ru",
+  "url": "https://donmutti.com/ru/blog/0003-robot-voice/",
+  "image": "https://donmutti.com/card.png",
+  "author": {
+    "@type": "Person",
+    "@id": "https://donmutti.com/#person",
+    "name": "Дмитрий Петухов",
+    "url": "https://donmutti.com"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://donmutti.com/#person",
+    "name": "Дмитрий Петухов"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="topnav">
+    <a class="topnav-blog" href="/ru/events/">События</a>
+    <a class="topnav-blog" href="/ru/blog/" aria-current="page">Блог</a>
+    <nav class="lang" aria-label="Язык">
+    <a href="/blog/0003-robot-voice/" hreflang="en" lang="en">EN</a>
+    <a href="/ru/blog/0003-robot-voice/" hreflang="ru" lang="ru" aria-current="page">RU</a>
+    </nav>
+  </div>
+  <main>
+    <nav class="toolbar">
+      <a href="/ru/blog/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Блог</a>
+    </nav>
+
+    <article class="post">
+      <header class="post-head">
+        <h1>Как я дал боту голос</h1>
+        <div class="post-meta"><span class="draft-badge">Черновик</span><span>Цель 2026-12-xx</span></div>
+      </header>
+
+      <div class="post-body">
+<p>Мой бот живёт в <a href="https://t.me/+-owVziYvSYk1Yjky" target="_blank" rel="noopener">публичной Telegram-группе</a>. Около 30 человек следят за ним и тестируют его, прося новые фичи вживую.</p>
+<p>Однажды, когда бот освоил голосовые сообщения, мы заметили, что у него нет собственного голоса. Рассчитывая на его креативность, я <a href="https://t.me/c/3930642897/5574" target="_blank" rel="noopener">бросил боту вызов</a>: «Поговори со мной голосом Дональда Дака!»</p>
+<p>Конечно, мне не нужны были движки синтеза речи, аудиосэмплы или нейросети. Надежда была на то, что бот как-нибудь реализует себе голос сам, используя чистый Python и детерминированные библиотеки.</p>
+<p>В ответ пришла не утка:</p>
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
+</div>
+<figcaption>Пришёл 8-битный аркадный лазер, делающий «пиу-пиу».</figcaption>
+</figure>
+
+<p>Судя по всему, мой креативный бот не придумал ничего лучше этого:</p>
+<div class="code" data-lang="bash"><div class="code-bar"><span class="code-lang">Bash</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl">ffmpeg<span class="w"> </span>-f<span class="w"> </span>lavfi<span class="w"> </span>-i<span class="w"> </span><span class="s2">"aevalsrc=sin(2*PI*(1200-800*t)*t):d=0.4"</span><span class="w"> </span>01_pew_pew.ogg</code></pre></div>
+<p>Ладно, если человеческий голос не чистая синусоида, то из чего он вообще состоит?</p>
+<h2 id="1-ааа">1. «ААА»<a class="headerlink" href="#1-ааа" title="Ссылка на этот раздел">#</a></h2>
+<p>Вместо того чтобы открывать учебник (а сегодня это самый медленный способ чему-то научиться), я велел боту перестать пищать и объяснить, как вообще устроена речь. Так я узнал, что человеческий голос работает по модели «источник-фильтр».</p>
+<p>Наши голосовые связки не выдают чистую синусоиду. Они смыкаются сотни раз в секунду, создавая резкий, богатый гармониками гул, который называется импульсом Розенберга:</p>
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02_rosenberg_buzz.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+</div>
+<figcaption>Сырой импульс Розенберга.</figcaption>
+</figure>
+
+<p>Дальше этот гул проходит через одну непрерывную трубу от голосовых связок до губ. Четыре полости вдоль этой трубы формируют четыре резонансных пика, которые называются формантами:</p>
+<ol>
+<li><strong>F1</strong> – глотка и раскрытие челюсти (шире для «ааа», уже для «иии»).</li>
+<li><strong>F2</strong> – полость рта и тело языка (язык идёт вперёд для «иии», назад для «ууу»).</li>
+<li><strong>F3</strong> – округление губ и кончик языка.</li>
+<li><strong>F4</strong> – гортань и размер головы (задаёт тембр голоса).</li>
+</ol>
+<figure><img draggable="false" loading="lazy" decoding="async" width="1088" height="876" alt="Четыре формантные полости голосового тракта" src="/ru/blog/0003-robot-voice/robotic_mouth.png" /></figure>
+<p>Попробуйте сами: посмотрите в зеркало, скажите «ААА», а потом плавно перейдите в «УУУ». Почувствуйте, как язык уходит назад, а губы вытягиваются трубочкой. Вы только что вручную подкрутили F2 и F3.</p>
+<p>Почему остановились на четырёх? Выше примерно 4 кГц резонансы отвечают за придыхание и воздух, а не за то, какую гласную вы произносите. Две форманты уже отличают «и» от «у», а четыре дают узнаваемый человеческий голос.</p>
+<p>В коде учебная версия занимает четыре строки: берём тот самый сырой импульс Розенберга и прогоняем его через четыре биквадратных фильтра, настроенных на «А».</p>
+<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="n">sig</span> <span class="o">=</span> <span class="n">rosenberg_pulse</span><span class="p">(</span><span class="n">f0</span><span class="o">=</span><span class="mi">130</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">bw</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">730</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="p">(</span><span class="mi">1090</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">2440</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">150</span><span class="p">)]:</span>
+    <span class="n">sig</span> <span class="o">=</span> <span class="n">biquad_bandpass</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">bw</span><span class="p">)</span>
+<span class="n">save_ogg</span><span class="p">(</span><span class="s2">"02a_rosenberg_to_a.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02a_rosenberg_to_a.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+</div>
+<figcaption>Импульс Розенберга, превращённый в «А» четырьмя биквадратными фильтрами.</figcaption>
+</figure>
+
+<p>Это работает, и вы уже слышите чистое «А». Но цепочка резонансных фильтров может звенеть или плыть при резких скачках высоты тона, поэтому наш настоящий синтезатор переворачивает математику наоборот: вместо фильтрации гула он напрямую суммирует гармоники и взвешивает каждую по четырём формантным кривым.</p>
+<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="n">formants</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">730</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="p">(</span><span class="mi">1090</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">2440</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">150</span><span class="p">)]</span>
+<span class="n">gain</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">((</span><span class="n">f</span> <span class="o">-</span> <span class="n">fc</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">bw</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">fc</span><span class="p">,</span> <span class="n">bw</span> <span class="ow">in</span> <span class="n">formants</span><span class="p">)</span>
+<span class="n">sig</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+    <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="n">gain</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="mi">130</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">k</span> <span class="o">*</span> <span class="mi">130</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">35</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">save_ogg</span><span class="p">(</span><span class="s2">"02b_harmonics_to_a.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02b_harmonics_to_a.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+</div>
+<figcaption>То же «А», собранное суммированием взвешенных гармоник.</figcaption>
+</figure>
+
+<p>Те же четыре числа, никаких записанных сэмплов, никакой нейросети, просто сложенные вместе синусоиды. Момент, когда из шести строк на Python прозвучало настоящее «ААА», стал точкой, где всё это перестало казаться магией.</p>
+<h2 id="2-каша-вместо-согласных">2. Каша вместо согласных<a class="headerlink" href="#2-каша-вместо-согласных" title="Ссылка на этот раздел">#</a></h2>
+<p>Стоило скормить боту скороговорку с кучей глухих и шипящих, как вместо слов полилась сплошная гласная каша. Тут открылся первый жёсткий закон акустики: гласная это форма трубы, а согласная это событие во времени. Взрывным вроде <code>п/т/к</code> нужна миллисекундная пауза смычки и резкий шумовой всплеск. Фрикативным вроде <code>ш/с</code> нужен полосовой шип. И всё это обязано плавно въезжать в следующую гласную (коартикуляция), иначе мозг мгновенно чувствует фальшь.</p>
+<p>Послушай одну и ту же фразу на том же ровном тоне: сначала с выключенными взрывами, шипящими и коартикуляцией, потом с полным движком согласных.</p>
+<figure class="audio-figure">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-2-tab-ru" data-lang="ru" aria-controls="audio-2-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-2-tab-en" data-lang="en" aria-controls="audio-2-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-2-panel-ru" data-lang="ru" aria-labelledby="audio-2-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="03_consonants_before_after_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Кошка тихо спит на крыше, ветер шумит и стучит в окно.» (сначала без взрывов и шипящих, потом с полным движком согласных)</p>
+</div>
+<div class="audio-panel" role="tabpanel" id="audio-2-panel-en" data-lang="en" aria-labelledby="audio-2-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="03_consonants_before_after_en.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Keep the sparks ticking past six sharp steps." (first stripped of bursts and fricatives, then full consonant engine)</p>
+</div>
+</div>
+<figcaption>До и после на одном и том же ровном тоне: гласная каша против чётких смычек, взрывов, шипящих и коартикуляции.</figcaption>
+</figure>
+
+<p>Слова наконец прорезались, и я решил, что второй язык прикрутится за полчаса. Ошибся.</p>
+<h2 id="3-два-языка-и-зеркало-спектрограммы">3. Два языка и зеркало спектрограммы<a class="headerlink" href="#3-два-языка-и-зеркало-спектрограммы" title="Ссылка на этот раздел">#</a></h2>
+<p>Мы с самого начала хотели, чтобы робот говорил и по-русски, и по-английски, и тут прилетела реальность: русские фонемы это не английские фонемы. Прогони английскую фразу через русскую таблицу звуков (или русскую через английскую) на том же самом движке, и речь мгновенно разваливается в чужой акцент и грязь.</p>
+<p>Все сорок с лишним английских фонем пришлось собирать с нуля. Первую пару часов мы крутили их на слух в наушниках, и ухо сдавалось раньше, чем физика: через час уже не понимаешь, почему английская <code>K</code> звучит как плевок. Это стал главный поворот всей дороги. Мы бросили угадайку и построили измерительный цикл: гоняли синтезатор на тестовых парах взрывных (<code>car/par</code>, <code>core/pore</code>, <code>crunch/prunch</code>, <code>creep/preep</code>), клали нашу спектрограмму рядом с эталоном XTTS-v2 и крутили физику (опорные всплески <code>K/P</code> и полосу придыхания на 3.5 кГц), пока рисунки не начали совпадать. Важная оговорка: нейросеть XTTS-v2 здесь выступает строго как линейка, ни одного сэмпла из неё в наш синтезатор не попадает.</p>
+<figure class="audio-figure">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-3-tab-ru" data-lang="ru" aria-controls="audio-3-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-3-tab-en" data-lang="en" aria-controls="audio-3-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-3-panel-ru" data-lang="ru" aria-labelledby="audio-3-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="05_phonemes_before_after_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Привет, как дела? Это мой новый голос!» (один и тот же движок: сначала через английскую таблицу фонем, потом через откалиброванный русский)</p>
+</div>
+<div class="audio-panel" role="tabpanel" id="audio-3-panel-en" data-lang="en" aria-labelledby="audio-3-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="05_phonemes_before_after_en.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Keep a calm cup of coffee, pack the crisp cape." (same engine: first through Russian phonemes, then calibrated English phonemes)</p>
+</div>
+</div>
+<figcaption>Честный A/B на одном движке и одной интонации: меняется только таблица фонем (чужая против откалиброванной родной).</figcaption>
+</figure>
+
+<figure><img draggable="false" loading="lazy" decoding="async" width="2240" height="1092" alt="Эталон XTTS-v2 против нашего формантного синтезатора v3 на тестовых парах K/P" src="/ru/blog/0003-robot-voice/kp8_ref_vs_v3.png" />
+<figcaption>Хватит гадать на слух: эталон XTTS-v2 (сверху) против нашего формантного синтезатора на чистом Python (снизу) на тестовых парах car/par, core/pore, crunch/prunch, creep/preep.</figcaption>
+</figure>
+<p>Ухо врёт, спектрограмма нет. Оба языка теперь выговаривали согласные чисто, но оставалась новая проблема: робот всё ещё звучал как лифт, объявляющий третий этаж.</p>
+<h2 id="4-лифт-объявляет-третий-этаж">4. Лифт объявляет третий этаж<a class="headerlink" href="#4-лифт-объявляет-третий-этаж" title="Ссылка на этот раздел">#</a></h2>
+<p>Тут я открыл просодию. Оказалось, живая речь держится не только на звуках, но и на отдельной дорожке высоты основного тона (<code>F0</code>), спаде интонации к концу фразы, логических ударениях и микропаузах. Мы прикрутили простую разметку интонации, и робот перестал зачитывать текст по слогам: у него появился характер. Послушай одну и ту же фразу сначала на мёртво-ровном тоне, а потом с живой кривой <code>F0</code>.</p>
+<figure class="audio-figure">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-4-tab-ru" data-lang="ru" aria-controls="audio-4-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-4-tab-en" data-lang="en" aria-controls="audio-4-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-4-panel-ru" data-lang="ru" aria-labelledby="audio-4-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="04_prosody_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Ну вот, теперь он не просто читает текст, а говорит как живой!» (сначала ровный монотонный лифт, потом живая просодия)</p>
+</div>
+<div class="audio-panel" role="tabpanel" id="audio-4-panel-en" data-lang="en" aria-labelledby="audio-4-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="04_prosody_en.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Well now, it is not just reading text anymore, it actually has attitude!" (first deadpan monotone, then expressive prosody)</p>
+</div>
+</div>
+<figcaption>До и после на тех же фонемах: мёртво-ровный тон против кривой F0, ударений, фразировки и микропауз.</figcaption>
+</figure>
+
+<p>И вот в этот момент меня ударила до смешного очевидная мысль.</p>
+<h2 id="5-вместо-интонации-ноты">5. Вместо интонации ноты<a class="headerlink" href="#5-вместо-интонации-ноты" title="Ссылка на этот раздел">#</a></h2>
+<p>Если речевая интонация <code>F0</code> это просто отдельная кривая высоты тона во времени, что будет, если подсунуть ей вместо речевой мелодики настоящую нотную партитуру? Мы привязали слоги к длительностям нот, добавили плавное портаменто на переходах и певческое вибрато, и робот вдруг перестал говорить: он запел чисто в ноты, без единого сэмпла и без Auto-Tune.</p>
+<p>Чтобы почувствовать этот скачок ушами, послушай одну и ту же строчку на одном и том же баритоновом движке: сначала он её просто произносит, а через секунду поёт (мелодия сопрано, опущенная в баритоновый регистр).</p>
+<figure class="audio-figure">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-5-tab-ru" data-lang="ru" aria-controls="audio-5-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-5-tab-en" data-lang="en" aria-controls="audio-5-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-5-panel-ru" data-lang="ru" aria-labelledby="audio-5-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="06_solo_sing_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек.» (сначала сказано вслух, потом спето тем же движком)</p>
+</div>
+<div class="audio-panel" role="tabpanel" id="audio-5-panel-en" data-lang="en" aria-labelledby="audio-5-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="06_solo_sing_en.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "And the rockets' red glare, the bombs bursting in air." (spoken first, then sung by the same engine)</p>
+</div>
+</div>
+<figcaption>Одна строка и один движок: речь против пения по нотной партитуре (сухой сольный баритон).</figcaption>
+</figure>
+
+<p>Один поющий робот это весело. Но раз один держит ноту, почему не посадить рядом ещё троих?</p>
+<h2 id="6-певец-не-микшерный-пульт">6. Певец не микшерный пульт<a class="headerlink" href="#6-певец-не-микшерный-пульт" title="Ссылка на этот раздел">#</a></h2>
+<p>Первым порывом было слепить монолитный <code>choir.py</code>, который и поёт все четыре партии, и сводит их в одном скрипте. На полпути я его прибил. Когда складываешь четыре сухих синтезированных голоса просто в центр без панорамы, эквализации и пространства, получаются не хористы, а четыре робота, запертых в одном шкафу. Послушай сам: сначала идёт сухой моно-стем баса напрямую из <code>sing.py</code>, а сразу после паузы все четыре сухих голоса, сложенные в кучу без сведения.</p>
+<figure class="audio-figure">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-6-tab-ru" data-lang="ru" aria-controls="audio-6-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-6-tab-en" data-lang="en" aria-controls="audio-6-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-6-panel-ru" data-lang="ru" aria-labelledby="audio-6-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="07_dry_bass_stem_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> 0:00 сухой моно-стем баса («Много в ней лесов, полей и рек...») -> 0:06 все 4 сухих голоса SATB в моно-центре без сведения</p>
+</div>
+<div class="audio-panel" role="tabpanel" id="audio-6-panel-en" data-lang="en" aria-labelledby="audio-6-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="07_dry_bass_stem_en.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> 0:00 dry mono bass stem ("And the rockets' red glare...") -> 0:06 all 4 dry SATB stems summed raw in mono center</p>
+</div>
+</div>
+<figcaption>До сведения: сухой сольный бас из sing.py против сырой суммы всех четырёх сухих стемов в одном моно-центре.</figcaption>
+</figure>
+
+<p>Архитектурный вывод оказался простым: певец должен только петь, а не притворяться микшерным пультом. Я перенёс партии <code>soprano</code>, <code>alto</code>, <code>tenor</code> и <code>bass</code> в <code>sing.py</code>, чтобы на выходе были честные сухие WAV-стемы, а сведение отдал отдельному проекту, который строю прямо сейчас: собственной аудиостудии (она точно заслуживает отдельного поста).</p>
+<h2 id="7-четырёхголосый-хор-на-двух-языках">7. Четырёхголосый хор на двух языках<a class="headerlink" href="#7-четырёхголосый-хор-на-двух-языках" title="Ссылка на этот раздел">#</a></h2>
+<p>Дальше всё сошлось в одну точку. Я разложил вторую половину первого куплета <em>The Star-Spangled Banner</em> на четыре хоровых голоса, отрендерил четыре сухих стема и свёл их в студии как настоящий концертный зал: сопрано и альт чуть левее и правее, тенор и бас ближе к центру, басу добавил грудного тепла, у сопрано прибрал резкий верх, на хоровую шину повесил склеивающую компрессию и 2.2-секундную реверберацию зала.</p>
+<p>Потом я прогнал ровно тот же пайплайн и ровно тот же студийный микс на русской <em>«Широка страна моя родная»</em>, и одна и та же физическая модель удержала оба языка. Послушай разницу после «четырёх роботов в шкафу» из прошлого блока и переключи вкладку, чтобы сравнить языки.</p>
+<figure class="audio-figure">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-7-tab-ru" data-lang="ru" aria-controls="audio-7-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-7-tab-en" data-lang="en" aria-controls="audio-7-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-7-panel-ru" data-lang="ru" aria-labelledby="audio-7-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="09_shiroka_strana_choir.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек! Я другой такой страны не знаю, где так вольно дышит человек.»</p>
+</div>
+<div class="audio-panel" role="tabpanel" id="audio-7-panel-en" data-lang="en" aria-labelledby="audio-7-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="08_star_spangled_choir.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "And the rockets' red glare, the bombs bursting in air, gave proof through the night that our flag was still there. O say does that star-spangled banner yet wave o'er the land of the free and the home of the brave."</p>
+</div>
+</div>
+<figcaption>Четырёхголосый хор SATB, один пайплайн и один студийный микс: RU «Широка страна моя родная», EN The Star-Spangled Banner (вторая половина первого куплета).</figcaption>
+</figure>
+
+<p>Утку Дональда Дака я так и не получил. За три дня вместо неё вырос синтезатор, который говорит и поёт хором на двух языках. Оказалось, лучший способ разобраться в чёрном ящике это отказаться его арендовать и собрать каждый герц самому.</p>
+<hr />
+<p>P.S. Помнишь тот самый микшерный пульт и аудиостудию из седьмого блока? Следующий пост будет о том, как мы её построили. Вот короткий тизер того, как она звучит, когда не сводит хор.</p>
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="10_funk_112_teaser.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+</div>
+<figcaption>Тизер следующей статьи: фанк на 112 BPM прямо из аудиостудии.</figcaption>
+</figure>
+      </div>
+
+    </article>
+
+  </main>
+</body>
+</html>

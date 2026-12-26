@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>How I gave a bot a voice — Dmitrii Petukhov</title>
+  <meta name="description" content="From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://donmutti.com/blog/0003-robot-voice/">
+  <link rel="alternate" hreflang="en" href="https://donmutti.com/blog/0003-robot-voice/">
+  <link rel="alternate" hreflang="ru" href="https://donmutti.com/ru/blog/0003-robot-voice/">
+  <link rel="alternate" hreflang="x-default" href="https://donmutti.com/blog/0003-robot-voice/">
+  <link rel="alternate" type="application/rss+xml" title="Blog – Dmitrii Petukhov" href="/feed.xml">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://donmutti.com/blog/0003-robot-voice/">
+  <meta property="og:title" content="How I gave a bot a voice">
+  <meta property="og:description" content="From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:image" content="https://donmutti.com/card.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How I gave a bot a voice">
+  <meta name="twitter:description" content="From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.">
+  <meta name="twitter:image" content="https://donmutti.com/card.png">
+
+  <link rel="preload" href="/assets/fonts/Raleway-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/OpenSans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Raleway-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/OpenSans-700.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+/* Language switch and the Blog link. The pages reserve a top band so this never covers content. */
+
+.topnav {
+  position: fixed;
+  z-index: 2;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topnav-blog {
+  display: inline-block;
+  padding: 6px 11px 7px;
+  border: 1px solid #2b3647;
+  border-radius: 999px;
+  background: #111827;
+  color: #8d97a8;
+  font-family: 'Open Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topnav-blog:hover {
+  color: #cbd2dd;
+  text-decoration: none;
+}
+
+.topnav-blog[aria-current="page"] {
+  color: #fff;
+  background: #1c2536;
+}
+
+.topnav-blog:focus-visible {
+  outline: 2px solid #0186ff;
+  outline-offset: 2px;
+}
+
+.lang {
+  display: flex;
+  padding: 2px;
+  border: 1px solid #2b3647;
+  border-radius: 999px;
+  background: #111827;
+  font-family: 'Open Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.lang a {
+  color: #8d97a8;
+  text-decoration: none;
+  padding: 4px 9px 5px;
+  border-radius: 999px;
+}
+
+.lang a[aria-current="page"] {
+  color: #fff;
+  background: #1c2536;
+}
+
+.lang a:hover {
+  color: #cbd2dd;
+  text-decoration: none;
+}
+
+.lang a:focus-visible {
+  outline: 2px solid #0186ff;
+  outline-offset: 2px;
+}
+
+  </style>
+  <link rel="stylesheet" href="/assets/blog.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script defer src="/assets/blog.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://donmutti.com/blog/0003-robot-voice/#article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://donmutti.com/blog/0003-robot-voice/"
+  },
+  "headline": "How I gave a bot a voice",
+  "description": "From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.",
+  "inLanguage": "en",
+  "url": "https://donmutti.com/blog/0003-robot-voice/",
+  "image": "https://donmutti.com/card.png",
+  "author": {
+    "@type": "Person",
+    "@id": "https://donmutti.com/#person",
+    "name": "Dmitrii Petukhov",
+    "url": "https://donmutti.com"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://donmutti.com/#person",
+    "name": "Dmitrii Petukhov"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="topnav">
+    <a class="topnav-blog" href="/events/">Events</a>
+    <a class="topnav-blog" href="/blog/" aria-current="page">Blog</a>
+    <nav class="lang" aria-label="Language">
+    <a href="/blog/0003-robot-voice/" hreflang="en" lang="en" aria-current="page">EN</a>
+    <a href="/ru/blog/0003-robot-voice/" hreflang="ru" lang="ru">RU</a>
+    </nav>
+  </div>
+  <main>
+    <nav class="toolbar">
+      <a href="/blog/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Blog</a>
+    </nav>
+
+    <article class="post">
+      <header class="post-head">
+        <h1>How I gave a bot a voice</h1>
+        <div class="post-meta"><span class="draft-badge">Draft</span><span>Target 2026-12-xx</span></div>
+      </header>
+
+      <div class="post-body">
+<p>My bot lives in a <a href="https://t.me/+-owVziYvSYk1Yjky" target="_blank" rel="noopener">public Telegram group</a>. About 30 people watch and test it, asking for new features live.</p>
+<p>One day, when the bot mastered voice messages, we noticed it had no voice of its own. Betting on its creativity, I <a href="https://t.me/c/3930642897/5574" target="_blank" rel="noopener">dared</a> the bot: "Speak to me in Donald Duck's voice!"</p>
+<p>Of course, I wanted no text-to-speech engines, audio samples, or neural nets. The hope was the bot would somehow implement a voice for itself using pure Python and deterministic libraries.</p>
+<p>What came back wasn't a duck:</p>
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
+</div>
+<figcaption>It was an 8-bit arcade laser going "pew-pew".</figcaption>
+</figure>
+
+<p>Apparently, my creative bot found nothing better than this:</p>
+<div class="code" data-lang="bash"><div class="code-bar"><span class="code-lang">Bash</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl">ffmpeg<span class="w"> </span>-f<span class="w"> </span>lavfi<span class="w"> </span>-i<span class="w"> </span><span class="s2">"aevalsrc=sin(2*PI*(1200-800*t)*t):d=0.4"</span><span class="w"> </span>01_pew_pew.ogg</code></pre></div>
+<p>Okay, if a human voice isn't a pure sine wave, what is it actually made of?</p>
+<h2 id="1-the-aaah">1. The "AAAH"<a class="headerlink" href="#1-the-aaah" title="Link to this section">#</a></h2>
+<p>Instead of opening a textbook (which is the slowest way of learning these days), I told the bot to stop beeping and explain to me how speech actually works. That's how I learned a human voice runs on a source-filter model.</p>
+<p>Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:</p>
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02_rosenberg_buzz.ogg">Your browser does not support audio playback.</audio>
+</div>
+<figcaption>Raw Rosenberg pulse.</figcaption>
+</figure>
+
+<p>Next, that buzz travels through one continuous tube from your vocal cords to your lips. Four cavities along that tube shape four resonant peaks, called formants:</p>
+<ol>
+<li><strong>F1</strong> – throat and jaw opening (opens wider for "aaah", closes for "eee").</li>
+<li><strong>F2</strong> – mouth cavity and tongue body (moves forward for "eee", back for "ooo").</li>
+<li><strong>F3</strong> – lip rounding and tongue tip.</li>
+<li><strong>F4</strong> – larynx and head size (gives a voice its timbre).</li>
+</ol>
+<figure><img draggable="false" loading="lazy" decoding="async" width="1088" height="876" alt="Four formant cavities along the vocal tract" src="/blog/0003-robot-voice/robotic_mouth.png" /></figure>
+<p>Try it yourself: look in a mirror, say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.</p>
+<p>Why stop at four? Above roughly 4 kHz, higher resonances carry breathiness and air, not which vowel you're saying. Two formants already separate "ee" from "oo"; four give you a recognizable human voice.</p>
+<p>In code, the textbook version is four lines: take that raw Rosenberg buzz and push it through four biquad filters tuned to "A".</p>
+<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="n">sig</span> <span class="o">=</span> <span class="n">rosenberg_pulse</span><span class="p">(</span><span class="n">f0</span><span class="o">=</span><span class="mi">130</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">bw</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">730</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="p">(</span><span class="mi">1090</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">2440</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">150</span><span class="p">)]:</span>
+    <span class="n">sig</span> <span class="o">=</span> <span class="n">biquad_bandpass</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">bw</span><span class="p">)</span>
+<span class="n">save_ogg</span><span class="p">(</span><span class="s2">"02a_rosenberg_to_a.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02a_rosenberg_to_a.ogg">Your browser does not support audio playback.</audio>
+</div>
+<figcaption>Rosenberg buzz shaped into "A" by 4 biquad filters.</figcaption>
+</figure>
+
+<p>That works, and you already hear a clear "A". Chaining resonant filters can ring or drift when pitch jumps fast, so our real synth flips the math around: instead of filtering a buzz, it sums the harmonics directly and weights each one by the four formant curves.</p>
+<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="n">formants</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">730</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="p">(</span><span class="mi">1090</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">2440</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">150</span><span class="p">)]</span>
+<span class="n">gain</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">((</span><span class="n">f</span> <span class="o">-</span> <span class="n">fc</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">bw</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">fc</span><span class="p">,</span> <span class="n">bw</span> <span class="ow">in</span> <span class="n">formants</span><span class="p">)</span>
+<span class="n">sig</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+    <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="n">gain</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="mi">130</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">k</span> <span class="o">*</span> <span class="mi">130</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">35</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">save_ogg</span><span class="p">(</span><span class="s2">"02b_harmonics_to_a.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02b_harmonics_to_a.ogg">Your browser does not support audio playback.</audio>
+</div>
+<figcaption>Same "A", built by summing weighted harmonics.</figcaption>
+</figure>
+
+<p>Same four numbers, no recorded samples, no neural net, just sine waves added together. Hearing an actual "AAAH" come out of six lines of Python was the moment the whole thing stopped feeling like magic.</p>
+<h2 id="2-vowel-mush">2. Vowel mush<a class="headerlink" href="#2-vowel-mush" title="Link to this section">#</a></h2>
+<p>Hand the synth a tongue-twister full of stops and sibilants and all you get back is mushy vowel soup. That's where the first hard law of acoustics hit: a vowel is a shape of a tube; a consonant is an event in time. Plosives like <code>p/t/k</code> need a millisecond closure and a sharp noise burst. Fricatives like <code>s/sh</code> need band-passed hiss. And every single one has to glide smoothly into the next vowel (coarticulation), or your brain calls fake instantly.</p>
+<p>Hear the exact same flat monotone line twice: first stripped of bursts, fricatives, and coarticulation, then with the full consonant engine turned on.</p>
+<figure class="audio-figure">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-2-tab-en" data-lang="en" aria-controls="audio-2-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-2-tab-ru" data-lang="ru" aria-controls="audio-2-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-2-panel-en" data-lang="en" aria-labelledby="audio-2-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="03_consonants_before_after_en.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Keep the sparks ticking past six sharp steps." (first stripped of bursts and fricatives, then full consonant engine)</p>
+</div>
+<div class="audio-panel" role="tabpanel" id="audio-2-panel-ru" data-lang="ru" aria-labelledby="audio-2-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="03_consonants_before_after_ru.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Кошка тихо спит на крыше, ветер шумит и стучит в окно.» (сначала без взрывов и шипящих, потом с полным движком согласных)</p>
+</div>
+</div>
+<figcaption>Before and after at the same flat pitch: vowel mush vs crisp closures, bursts, fricatives, and coarticulation.</figcaption>
+</figure>
+
+<p>Words were finally cutting through, so I figured adding a second language would take half an hour. I was wrong.</p>
+<h2 id="3-two-languages-and-the-spectrogram-mirror">3. Two languages and the spectrogram mirror<a class="headerlink" href="#3-two-languages-and-the-spectrogram-mirror" title="Link to this section">#</a></h2>
+<p>We wanted both English and Russian from day one, and reality hit hard: Russian phonemes are not English phonemes. Push English text through a Russian phoneme table (or Russian through an English one) on the exact same engine and the voice collapses into a broken foreign accent.</p>
+<p>All forty-plus English phonemes had to be built from scratch. For the first couple of hours we tuned them by ear in headphones, and ears give out long before physics does: after an hour you can't tell why an English <code>K</code> still sounds like a spit. That was the turning point of the whole trip. We quit guessing and built a measurement loop: ran the synth on plosive test pairs (<code>car/par</code>, <code>core/pore</code>, <code>crunch/prunch</code>, <code>creep/preep</code>), laid our spectrogram right under an XTTS-v2 reference, and tuned the physics (anchored <code>K/P</code> bursts and the 3.5 kHz aspiration band) until the patterns lined up. To be crystal clear: the XTTS-v2 neural net is strictly a ruler here; not a single sample from it ever enters our synth.</p>
+<figure class="audio-figure">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-3-tab-en" data-lang="en" aria-controls="audio-3-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-3-tab-ru" data-lang="ru" aria-controls="audio-3-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-3-panel-en" data-lang="en" aria-labelledby="audio-3-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="05_phonemes_before_after_en.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Keep a calm cup of coffee, pack the crisp cape." (same engine: first through Russian phonemes, then calibrated English phonemes)</p>
+</div>
+<div class="audio-panel" role="tabpanel" id="audio-3-panel-ru" data-lang="ru" aria-labelledby="audio-3-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="05_phonemes_before_after_ru.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Привет, как дела? Это мой новый голос!» (один и тот же движок: сначала через английскую таблицу фонем, потом через откалиброванный русский)</p>
+</div>
+</div>
+<figcaption>Clean A/B on the exact same engine and prosody: only the phoneme table changes (foreign vs calibrated native).</figcaption>
+</figure>
+
+<figure><img draggable="false" loading="lazy" decoding="async" width="2240" height="1092" alt="XTTS-v2 reference vs our v3 formant synth on K/P test pairs" src="/blog/0003-robot-voice/kp8_ref_vs_v3.png" />
+<figcaption>Stop guessing by ear: XTTS-v2 reference (top) vs our pure-Python formant synth (bottom) on English K/P test pairs: car/par, core/pore, crunch/prunch, creep/preep.</figcaption>
+</figure>
+<p>Your ears lie; a spectrogram doesn't. Both languages now pronounced every consonant cleanly, which exposed the next wall: the voice still sounded like an elevator announcing the third floor.</p>
+<h2 id="4-an-elevator-announcing-the-third-floor">4. An elevator announcing the third floor<a class="headerlink" href="#4-an-elevator-announcing-the-third-floor" title="Link to this section">#</a></h2>
+<p>That's when I discovered prosody. Natural speech isn't just phonemes; it rides on a separate pitch track (<code>F0</code>), phrase-final declination, word stresses, and micro-pauses. We bolted on a tiny intonation markup, and the robot stopped reciting text: it got attitude. Hear the exact same sentence first deadpan flat, then with a live <code>F0</code> curve.</p>
+<figure class="audio-figure">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-4-tab-en" data-lang="en" aria-controls="audio-4-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-4-tab-ru" data-lang="ru" aria-controls="audio-4-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-4-panel-en" data-lang="en" aria-labelledby="audio-4-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="04_prosody_en.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Well now, it is not just reading text anymore, it actually has attitude!" (first deadpan monotone, then expressive prosody)</p>
+</div>
+<div class="audio-panel" role="tabpanel" id="audio-4-panel-ru" data-lang="ru" aria-labelledby="audio-4-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="04_prosody_ru.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Ну вот, теперь он не просто читает текст, а говорит как живой!» (сначала ровный монотонный лифт, потом живая просодия)</p>
+</div>
+</div>
+<figcaption>Before and after on the same phonemes: deadpan elevator monotone vs F0 contour, stresses, phrasing, and micro-pauses.</figcaption>
+</figure>
+
+<p>And right there, a ridiculously obvious thought hit me.</p>
+<h2 id="5-notes-instead-of-intonation">5. Notes instead of intonation<a class="headerlink" href="#5-notes-instead-of-intonation" title="Link to this section">#</a></h2>
+<p>If speech intonation <code>F0</code> is just a separate pitch curve over time, what happens when you feed it musical notes instead of speech melody? We locked syllables to note durations, added subtle portamento between pitches and singing vibrato, and the robot stopped talking: it sang dead in tune, with zero samples and zero Auto-Tune.</p>
+<p>To hear that leap directly, listen to the same line on the same baritone engine: spoken first, then sung a second later (the soprano melody lowered into baritone range).</p>
+<figure class="audio-figure">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-5-tab-en" data-lang="en" aria-controls="audio-5-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-5-tab-ru" data-lang="ru" aria-controls="audio-5-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-5-panel-en" data-lang="en" aria-labelledby="audio-5-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="06_solo_sing_en.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "And the rockets' red glare, the bombs bursting in air." (spoken first, then sung by the same engine)</p>
+</div>
+<div class="audio-panel" role="tabpanel" id="audio-5-panel-ru" data-lang="ru" aria-labelledby="audio-5-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="06_solo_sing_ru.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек.» (сначала сказано вслух, потом спето тем же движком)</p>
+</div>
+</div>
+<figcaption>Same line, same engine: spoken aloud first, then sung straight off a musical score (dry solo baritone).</figcaption>
+</figure>
+
+<p>One singing robot is fun. If one can hold a tune, why not put three more next to it?</p>
+<h2 id="6-a-singer-is-not-a-mixing-console">6. A singer is not a mixing console<a class="headerlink" href="#6-a-singer-is-not-a-mixing-console" title="Link to this section">#</a></h2>
+<p>My first instinct was a monolithic <code>choir.py</code> that both sings all four parts and mixes them in one script. Halfway through I killed it. Sum four dry synthesized voices straight down the middle with no panning, no EQ, and no room, and you don't get a choir: you get four robots locked in a closet. Hear it for yourself: first a dry mono bass stem straight out of <code>sing.py</code>, then after the pause all four dry SATB stems piled into dead-center mono with zero mixing.</p>
+<figure class="audio-figure">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-6-tab-en" data-lang="en" aria-controls="audio-6-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-6-tab-ru" data-lang="ru" aria-controls="audio-6-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-6-panel-en" data-lang="en" aria-labelledby="audio-6-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="07_dry_bass_stem_en.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> 0:00 dry mono bass stem ("And the rockets' red glare...") -> 0:06 all 4 dry SATB stems summed raw in mono center</p>
+</div>
+<div class="audio-panel" role="tabpanel" id="audio-6-panel-ru" data-lang="ru" aria-labelledby="audio-6-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="07_dry_bass_stem_ru.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> 0:00 сухой моно-стем баса («Много в ней лесов, полей и рек...») -> 0:06 все 4 сухих голоса SATB в моно-центре без сведения</p>
+</div>
+</div>
+<figcaption>Before mixing: a dry solo bass stem from sing.py vs all four dry SATB stems summed raw in mono center.</figcaption>
+</figure>
+
+<p>The architectural call was obvious: a singer should only sing, not pretend to be a mixing console. I moved <code>soprano</code>, <code>alto</code>, <code>tenor</code>, and <code>bass</code> into <code>sing.py</code> to output clean dry WAV stems, and handed the mixing to a separate project I'm building right now: my own audio studio (definitely a post of its own).</p>
+<h2 id="7-four-part-choir-in-two-languages">7. Four-part choir in two languages<a class="headerlink" href="#7-four-part-choir-in-two-languages" title="Link to this section">#</a></h2>
+<p>Everything finally clicked together. I arranged the second half of verse one of <em>The Star-Spangled Banner</em> for four choir voices, rendered four dry stems, and mixed them in the studio like a real concert hall: soprano and alto panned slightly left and right, tenor and bass closer to center, chest warmth on the bass, harsh top end tamed on the soprano, glue compression on the choir bus, and a 2.2-second hall reverb.</p>
+<p>Then I ran the exact same pipeline and the exact same studio mix on the Russian classic <em>Shiroka Strana Moya Rodnaya</em>, and the same physical model held up in both languages. Hear the jump from "four robots in a closet" above, and flip the tab to compare languages.</p>
+<figure class="audio-figure">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-7-tab-en" data-lang="en" aria-controls="audio-7-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-7-tab-ru" data-lang="ru" aria-controls="audio-7-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-7-panel-en" data-lang="en" aria-labelledby="audio-7-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="08_star_spangled_choir.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "And the rockets' red glare, the bombs bursting in air, gave proof through the night that our flag was still there. O say does that star-spangled banner yet wave o'er the land of the free and the home of the brave."</p>
+</div>
+<div class="audio-panel" role="tabpanel" id="audio-7-panel-ru" data-lang="ru" aria-labelledby="audio-7-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="09_shiroka_strana_choir.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек! Я другой такой страны не знаю, где так вольно дышит человек.»</p>
+</div>
+</div>
+<figcaption>Four-part SATB choir, same pipeline and studio mix: EN The Star-Spangled Banner (second half of verse one), RU Широка страна моя родная.</figcaption>
+</figure>
+
+<p>I never did get my Donald Duck. In three days, a synthesizer that speaks and sings four-part choir in two languages grew in its place. Turned out the best way to understand a black box is to refuse to rent one and build every hertz yourself.</p>
+<hr />
+<p>P.S. Remember that mixing console and audio studio from step seven? Next post is about how we built it. Here's a quick taste of what it sounds like when it's not mixing a choir.</p>
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="10_funk_112_teaser.ogg">Your browser does not support audio playback.</audio>
+</div>
+<figcaption>Teaser for the next post: funk at 112 BPM straight out of the audio studio.</figcaption>
+</figure>
+      </div>
+
+    </article>
+
+  </main>
+</body>
+</html>
