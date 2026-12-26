@@ -137,21 +137,29 @@ a.tag:hover { color: #fff; border-color: #3a4960; text-decoration: none; }
 .post-body h2.sec-h2 {
   display: flex;
   align-items: baseline;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+}
+.post-body h2.sec-h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(111, 134, 155, 0.45) 0%,
+    rgba(111, 134, 155, 0.22) 70%,
+    rgba(111, 134, 155, 0.08) 100%
+  );
 }
 .post-body h2.sec-h2 .sec-title {
   flex: 0 1 auto;
 }
 .post-body h2.sec-h2 .sec-rule {
-  flex: 1 1 24px;
-  height: 1px;
-  align-self: flex-end;
-  margin-bottom: 0.24em;
-  background: linear-gradient(
-    90deg,
-    rgba(111, 134, 155, 0.45) 0%,
-    rgba(111, 134, 155, 0.18) 100%
-  );
+  display: none;
 }
 .post-body h2.sec-h2 .sec-num {
   flex: 0 0 auto;
