@@ -26,41 +26,68 @@ ffmpeg -f lavfi -i "aevalsrc=sin(2*PI*(1200-800*t)*t):d=0.4" 01_pew_pew.ogg
 
 Okay, if a human voice isn't a pure sine wave, what is it actually made of?
 
-## 1. It talked
+## 1. The "AAAH"
 
-I didn't open a textbook; I just told the bot "no, make it actually talk." That's how I learned human speech runs on a source-filter model. Vocal cords don't sing a clean sine wave: they snap shut in Rosenberg pulses, producing a harsh, harmonic-rich buzz. Your mouth and throat act as a tube with four resonant cavities, called formants (F1-F4), that carve a vowel out of that buzz.
+Instead of opening a textbook (which is the slowest way of learning these days), I told the bot to stop beeping and explain to me how speech actually works. That's how I learned a human voice runs on a source-filter model.
 
-```python
-# Source: Rosenberg glottal pulse train at fundamental F0 (raw vocal-cord buzz)
-src = rosenberg_pulse_train(f0_hz, duration_s, sr=44100)
-# Filter: 4 resonant biquad formants (for the vowel "a")
-y = src
-for freq, bw in [(730, 80), (1090, 90), (2440, 120), (3400, 160)]:
-    y = biquad_resonator(y, freq, bw, sr=44100)
-```
-
-*Six lines give you one vowel ("a"); string those shapes together over time and you get speech.*
-
-Listen to the whole mechanism in six seconds: half a second of bare Rosenberg buzz, then that exact buzz pushed through the four formants in the snippet above (the vowel "a"), and straight into the first sentence. Flat and dead like a 1984 terminal, sure, but holy crap, it was talking.
+Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:
 
 <figure class="audio-figure">
-<div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-1-tab-en" data-lang="en" aria-controls="audio-1-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-1-tab-ru" data-lang="ru" aria-controls="audio-1-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
-<div class="audio-panel is-active" role="tabpanel" id="audio-1-panel-en" data-lang="en" aria-labelledby="audio-1-tab-en">
-<div class="audio-panel-label">EN</div>
-<audio controls preload="metadata" src="02_formant_flat_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> 0:00 bare Rosenberg buzz -> 0:01 vowel "a" through 4 formants -> 0:02 "Hello, I am a robot, I am learning to speak."</p>
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02_rosenberg_buzz.ogg">Your browser does not support audio playback.</audio>
 </div>
-<div class="audio-panel" role="tabpanel" id="audio-1-panel-ru" data-lang="ru" aria-labelledby="audio-1-tab-ru">
-<div class="audio-panel-label">RU</div>
-<audio controls preload="metadata" src="02_formant_flat_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> 0:00 голый импульс Розенберга -> 0:01 гласная «а» через 4 форманты -> 0:02 «Привет, я робот, я учусь говорить.»</p>
-</div>
-</div>
-<figcaption>From vocal-cord buzz to first speech: source, filter, and a flat 1984-terminal monotone.</figcaption>
+<figcaption>Raw Rosenberg pulse.</figcaption>
 </figure>
 
-I thought we were almost done. Right up until I fed it a sentence with real consonants.
+Next, that buzz travels through one continuous tube from your vocal cords to your lips. Four cavities along that tube shape four resonant peaks, called formants:
+
+1. **F1** – throat and jaw opening (opens wider for "aaah", closes for "eee").
+2. **F2** – mouth cavity and tongue body (moves forward for "eee", back for "ooo").
+3. **F3** – lip rounding and tongue tip.
+4. **F4** – larynx and head size (gives a voice its timbre).
+
+![Four formant cavities along the vocal tract](robotic_mouth.png)
+
+Try it yourself: look in a mirror, say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.
+
+Why stop at four? Above roughly 4 kHz, higher resonances carry breathiness and air, not which vowel you're saying. Two formants already separate "ee" from "oo"; four give you a recognizable human voice.
+
+In code, the textbook version is four lines: take that raw Rosenberg buzz and push it through four biquad filters tuned to "A".
+
+```python
+sig = rosenberg_pulse(f0=130, duration=0.8)
+for f, bw in [(730, 80), (1090, 90), (2440, 120), (3400, 150)]:
+    sig = biquad_bandpass(sig, f, bw)
+save_ogg("02a_rosenberg_to_a.ogg", sig)
+```
+
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02a_rosenberg_to_a.ogg">Your browser does not support audio playback.</audio>
+</div>
+<figcaption>Rosenberg buzz shaped into "A" by 4 biquad filters.</figcaption>
+</figure>
+
+That works, and you already hear a clear "A". Chaining resonant filters can ring or drift when pitch jumps fast, so our real synth flips the math around: instead of filtering a buzz, it sums the harmonics directly and weights each one by the four formant curves.
+
+```python
+formants = [(730, 80), (1090, 90), (2440, 120), (3400, 150)]
+gain = lambda f: sum(1 / (1 + ((f - fc) / (bw / 2)) ** 2) for fc, bw in formants)
+sig = sum(
+    (1 / k) * gain(k * 130) * np.sin(2 * np.pi * k * 130 * t)
+    for k in range(1, 35)
+)
+save_ogg("02b_harmonics_to_a.ogg", sig)
+```
+
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02b_harmonics_to_a.ogg">Your browser does not support audio playback.</audio>
+</div>
+<figcaption>Same "A", built by summing weighted harmonics.</figcaption>
+</figure>
+
+Same four numbers, no recorded samples, no neural net, just sine waves added together. Hearing an actual "AAAH" come out of six lines of Python was the moment the whole thing stopped feeling like magic.
 
 ## 2. Vowel mush
 

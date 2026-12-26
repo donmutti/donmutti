@@ -182,34 +182,54 @@
 <p>Судя по всему, мой креативный бот не придумал ничего лучше этого:</p>
 <div class="code" data-lang="bash"><div class="code-bar"><span class="code-lang">Bash</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl">ffmpeg<span class="w"> </span>-f<span class="w"> </span>lavfi<span class="w"> </span>-i<span class="w"> </span><span class="s2">"aevalsrc=sin(2*PI*(1200-800*t)*t):d=0.4"</span><span class="w"> </span>01_pew_pew.ogg</code></pre></div>
 <p>Ладно, если человеческий голос не чистая синусоида, то из чего он вообще состоит?</p>
-<h2 id="1-он-заговорил">1. Он заговорил<a class="headerlink" href="#1-он-заговорил" title="Ссылка на этот раздел">#</a></h2>
-<p>Я не стал лезть в учебники, а просто сказал боту: «нет, заставь его говорить по-настоящему». Так я узнал про модель «источник + фильтр», на которой держится вся человеческая речь. Голосовые связки не поют чистую синусоиду: они хлопают импульсами Розенберга, давая резкий, богатый гармониками гул. А рот и глотка работают как труба с четырьмя резонансными полостями, формантами (F1-F4), которые вырезают из этого гула нужную гласную.</p>
-<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="c1"># Источник: импульсы Розенберга на основной частоте F0 (голый гул связок)</span>
-<span class="n">src</span> <span class="o">=</span> <span class="n">rosenberg_pulse_train</span><span class="p">(</span><span class="n">f0_hz</span><span class="p">,</span> <span class="n">duration_s</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">44100</span><span class="p">)</span>
-<span class="c1"># Фильтр: 4 резонансных биквадратных форманты (для гласной «а»)</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">src</span>
-<span class="k">for</span> <span class="n">freq</span><span class="p">,</span> <span class="n">bw</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">730</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="p">(</span><span class="mi">1090</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">2440</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">160</span><span class="p">)]:</span>
-    <span class="n">y</span> <span class="o">=</span> <span class="n">biquad_resonator</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">bw</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">44100</span><span class="p">)</span></code></pre></div>
-<p><em>Шесть строк дают ровно одну гласную «а», а связывая такие наборы во времени, получаем речь.</em></p>
-<p>Послушай всю механику в одном клипе за шесть секунд: сначала полсекунды голого жужжания импульсов Розенберга, потом ровно то же жужжание через четыре форманты из кода выше (гласная «а»), и сразу первая фраза. Плоская и мёртвая, как терминал 1984 года, но, чёрт возьми, он заговорил.</p>
+<h2 id="1-ааа">1. «ААА»<a class="headerlink" href="#1-ааа" title="Ссылка на этот раздел">#</a></h2>
+<p>Вместо того чтобы открывать учебник (а сегодня это самый медленный способ чему-то научиться), я велел боту перестать пищать и объяснить, как вообще устроена речь. Так я узнал, что человеческий голос работает по модели «источник-фильтр».</p>
+<p>Наши голосовые связки не выдают чистую синусоиду. Они смыкаются сотни раз в секунду, создавая резкий, богатый гармониками гул, который называется импульсом Розенберга:</p>
 <figure class="audio-figure">
-<div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-1-tab-ru" data-lang="ru" aria-controls="audio-1-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-1-tab-en" data-lang="en" aria-controls="audio-1-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
-<div class="audio-panel is-active" role="tabpanel" id="audio-1-panel-ru" data-lang="ru" aria-labelledby="audio-1-tab-ru">
-<div class="audio-panel-label">RU</div>
-<audio controls preload="metadata" src="02_formant_flat_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> 0:00 голый импульс Розенберга -> 0:01 гласная «а» через 4 форманты -> 0:02 «Привет, я робот, я учусь говорить.»</p>
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02_rosenberg_buzz.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
 </div>
-<div class="audio-panel" role="tabpanel" id="audio-1-panel-en" data-lang="en" aria-labelledby="audio-1-tab-en">
-<div class="audio-panel-label">EN</div>
-<audio controls preload="metadata" src="02_formant_flat_en.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> 0:00 bare Rosenberg buzz -> 0:01 vowel "a" through 4 formants -> 0:02 "Hello, I am a robot, I am learning to speak."</p>
-</div>
-</div>
-<figcaption>От жужжания связок к первой речи: источник, фильтр и ровный постоянный тон терминала 1984 года.</figcaption>
+<figcaption>Сырой импульс Розенберга.</figcaption>
 </figure>
 
-<p>Мне показалось, что дело почти в шляпе. Ровно до первой фразы, в которой оказались нормальные согласные.</p>
+<p>Дальше этот гул проходит через одну непрерывную трубу от голосовых связок до губ. Четыре полости вдоль этой трубы формируют четыре резонансных пика, которые называются формантами:</p>
+<ol>
+<li><strong>F1</strong> – глотка и раскрытие челюсти (шире для «ааа», уже для «иии»).</li>
+<li><strong>F2</strong> – полость рта и тело языка (язык идёт вперёд для «иии», назад для «ууу»).</li>
+<li><strong>F3</strong> – округление губ и кончик языка.</li>
+<li><strong>F4</strong> – гортань и размер головы (задаёт тембр голоса).</li>
+</ol>
+<figure><img draggable="false" loading="lazy" decoding="async" width="1088" height="876" alt="Четыре формантные полости голосового тракта" src="/ru/blog/0003-robot-voice/robotic_mouth.png" /></figure>
+<p>Попробуйте сами: посмотрите в зеркало, скажите «ААА», а потом плавно перейдите в «УУУ». Почувствуйте, как язык уходит назад, а губы вытягиваются трубочкой. Вы только что вручную подкрутили F2 и F3.</p>
+<p>Почему остановились на четырёх? Выше примерно 4 кГц резонансы отвечают за придыхание и воздух, а не за то, какую гласную вы произносите. Две форманты уже отличают «и» от «у», а четыре дают узнаваемый человеческий голос.</p>
+<p>В коде учебная версия занимает четыре строки: берём тот самый сырой импульс Розенберга и прогоняем его через четыре биквадратных фильтра, настроенных на «А».</p>
+<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="n">sig</span> <span class="o">=</span> <span class="n">rosenberg_pulse</span><span class="p">(</span><span class="n">f0</span><span class="o">=</span><span class="mi">130</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">bw</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">730</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="p">(</span><span class="mi">1090</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">2440</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">150</span><span class="p">)]:</span>
+    <span class="n">sig</span> <span class="o">=</span> <span class="n">biquad_bandpass</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">bw</span><span class="p">)</span>
+<span class="n">save_ogg</span><span class="p">(</span><span class="s2">"02a_rosenberg_to_a.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02a_rosenberg_to_a.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+</div>
+<figcaption>Импульс Розенберга, превращённый в «А» четырьмя биквадратными фильтрами.</figcaption>
+</figure>
+
+<p>Это работает, и вы уже слышите чистое «А». Но цепочка резонансных фильтров может звенеть или плыть при резких скачках высоты тона, поэтому наш настоящий синтезатор переворачивает математику наоборот: вместо фильтрации гула он напрямую суммирует гармоники и взвешивает каждую по четырём формантным кривым.</p>
+<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="n">formants</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">730</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="p">(</span><span class="mi">1090</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">2440</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">150</span><span class="p">)]</span>
+<span class="n">gain</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">((</span><span class="n">f</span> <span class="o">-</span> <span class="n">fc</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">bw</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">fc</span><span class="p">,</span> <span class="n">bw</span> <span class="ow">in</span> <span class="n">formants</span><span class="p">)</span>
+<span class="n">sig</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+    <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="n">gain</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="mi">130</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">k</span> <span class="o">*</span> <span class="mi">130</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">35</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">save_ogg</span><span class="p">(</span><span class="s2">"02b_harmonics_to_a.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02b_harmonics_to_a.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+</div>
+<figcaption>То же «А», собранное суммированием взвешенных гармоник.</figcaption>
+</figure>
+
+<p>Те же четыре числа, никаких записанных сэмплов, никакой нейросети, просто сложенные вместе синусоиды. Момент, когда из шести строк на Python прозвучало настоящее «ААА», стал точкой, где всё это перестало казаться магией.</p>
 <h2 id="2-каша-вместо-согласных">2. Каша вместо согласных<a class="headerlink" href="#2-каша-вместо-согласных" title="Ссылка на этот раздел">#</a></h2>
 <p>Стоило скормить боту скороговорку с кучей глухих и шипящих, как вместо слов полилась сплошная гласная каша. Тут открылся первый жёсткий закон акустики: гласная это форма трубы, а согласная это событие во времени. Взрывным вроде <code>п/т/к</code> нужна миллисекундная пауза смычки и резкий шумовой всплеск. Фрикативным вроде <code>ш/с</code> нужен полосовой шип. И всё это обязано плавно въезжать в следующую гласную (коартикуляция), иначе мозг мгновенно чувствует фальшь.</p>
 <p>Послушай одну и ту же фразу на том же ровном тоне: сначала с выключенными взрывами, шипящими и коартикуляцией, потом с полным движком согласных.</p>

@@ -182,34 +182,54 @@
 <p>Apparently, my creative bot found nothing better than this:</p>
 <div class="code" data-lang="bash"><div class="code-bar"><span class="code-lang">Bash</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl">ffmpeg<span class="w"> </span>-f<span class="w"> </span>lavfi<span class="w"> </span>-i<span class="w"> </span><span class="s2">"aevalsrc=sin(2*PI*(1200-800*t)*t):d=0.4"</span><span class="w"> </span>01_pew_pew.ogg</code></pre></div>
 <p>Okay, if a human voice isn't a pure sine wave, what is it actually made of?</p>
-<h2 id="1-it-talked">1. It talked<a class="headerlink" href="#1-it-talked" title="Link to this section">#</a></h2>
-<p>I didn't open a textbook; I just told the bot "no, make it actually talk." That's how I learned human speech runs on a source-filter model. Vocal cords don't sing a clean sine wave: they snap shut in Rosenberg pulses, producing a harsh, harmonic-rich buzz. Your mouth and throat act as a tube with four resonant cavities, called formants (F1-F4), that carve a vowel out of that buzz.</p>
-<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="c1"># Source: Rosenberg glottal pulse train at fundamental F0 (raw vocal-cord buzz)</span>
-<span class="n">src</span> <span class="o">=</span> <span class="n">rosenberg_pulse_train</span><span class="p">(</span><span class="n">f0_hz</span><span class="p">,</span> <span class="n">duration_s</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">44100</span><span class="p">)</span>
-<span class="c1"># Filter: 4 resonant biquad formants (for the vowel "a")</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">src</span>
-<span class="k">for</span> <span class="n">freq</span><span class="p">,</span> <span class="n">bw</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">730</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="p">(</span><span class="mi">1090</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">2440</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">160</span><span class="p">)]:</span>
-    <span class="n">y</span> <span class="o">=</span> <span class="n">biquad_resonator</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">bw</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">44100</span><span class="p">)</span></code></pre></div>
-<p><em>Six lines give you one vowel ("a"); string those shapes together over time and you get speech.</em></p>
-<p>Listen to the whole mechanism in six seconds: half a second of bare Rosenberg buzz, then that exact buzz pushed through the four formants in the snippet above (the vowel "a"), and straight into the first sentence. Flat and dead like a 1984 terminal, sure, but holy crap, it was talking.</p>
+<h2 id="1-the-aaah">1. The "AAAH"<a class="headerlink" href="#1-the-aaah" title="Link to this section">#</a></h2>
+<p>Instead of opening a textbook (which is the slowest way of learning these days), I told the bot to stop beeping and explain to me how speech actually works. That's how I learned a human voice runs on a source-filter model.</p>
+<p>Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:</p>
 <figure class="audio-figure">
-<div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-1-tab-en" data-lang="en" aria-controls="audio-1-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-1-tab-ru" data-lang="ru" aria-controls="audio-1-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
-<div class="audio-panel is-active" role="tabpanel" id="audio-1-panel-en" data-lang="en" aria-labelledby="audio-1-tab-en">
-<div class="audio-panel-label">EN</div>
-<audio controls preload="metadata" src="02_formant_flat_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> 0:00 bare Rosenberg buzz -> 0:01 vowel "a" through 4 formants -> 0:02 "Hello, I am a robot, I am learning to speak."</p>
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02_rosenberg_buzz.ogg">Your browser does not support audio playback.</audio>
 </div>
-<div class="audio-panel" role="tabpanel" id="audio-1-panel-ru" data-lang="ru" aria-labelledby="audio-1-tab-ru">
-<div class="audio-panel-label">RU</div>
-<audio controls preload="metadata" src="02_formant_flat_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> 0:00 голый импульс Розенберга -> 0:01 гласная «а» через 4 форманты -> 0:02 «Привет, я робот, я учусь говорить.»</p>
-</div>
-</div>
-<figcaption>From vocal-cord buzz to first speech: source, filter, and a flat 1984-terminal monotone.</figcaption>
+<figcaption>Raw Rosenberg pulse.</figcaption>
 </figure>
 
-<p>I thought we were almost done. Right up until I fed it a sentence with real consonants.</p>
+<p>Next, that buzz travels through one continuous tube from your vocal cords to your lips. Four cavities along that tube shape four resonant peaks, called formants:</p>
+<ol>
+<li><strong>F1</strong> – throat and jaw opening (opens wider for "aaah", closes for "eee").</li>
+<li><strong>F2</strong> – mouth cavity and tongue body (moves forward for "eee", back for "ooo").</li>
+<li><strong>F3</strong> – lip rounding and tongue tip.</li>
+<li><strong>F4</strong> – larynx and head size (gives a voice its timbre).</li>
+</ol>
+<figure><img draggable="false" loading="lazy" decoding="async" width="1088" height="876" alt="Four formant cavities along the vocal tract" src="/blog/0003-robot-voice/robotic_mouth.png" /></figure>
+<p>Try it yourself: look in a mirror, say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.</p>
+<p>Why stop at four? Above roughly 4 kHz, higher resonances carry breathiness and air, not which vowel you're saying. Two formants already separate "ee" from "oo"; four give you a recognizable human voice.</p>
+<p>In code, the textbook version is four lines: take that raw Rosenberg buzz and push it through four biquad filters tuned to "A".</p>
+<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="n">sig</span> <span class="o">=</span> <span class="n">rosenberg_pulse</span><span class="p">(</span><span class="n">f0</span><span class="o">=</span><span class="mi">130</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">bw</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">730</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="p">(</span><span class="mi">1090</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">2440</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">150</span><span class="p">)]:</span>
+    <span class="n">sig</span> <span class="o">=</span> <span class="n">biquad_bandpass</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">bw</span><span class="p">)</span>
+<span class="n">save_ogg</span><span class="p">(</span><span class="s2">"02a_rosenberg_to_a.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02a_rosenberg_to_a.ogg">Your browser does not support audio playback.</audio>
+</div>
+<figcaption>Rosenberg buzz shaped into "A" by 4 biquad filters.</figcaption>
+</figure>
+
+<p>That works, and you already hear a clear "A". Chaining resonant filters can ring or drift when pitch jumps fast, so our real synth flips the math around: instead of filtering a buzz, it sums the harmonics directly and weights each one by the four formant curves.</p>
+<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="n">formants</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">730</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="p">(</span><span class="mi">1090</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">2440</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">150</span><span class="p">)]</span>
+<span class="n">gain</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">((</span><span class="n">f</span> <span class="o">-</span> <span class="n">fc</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">bw</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">fc</span><span class="p">,</span> <span class="n">bw</span> <span class="ow">in</span> <span class="n">formants</span><span class="p">)</span>
+<span class="n">sig</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+    <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="n">gain</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="mi">130</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">k</span> <span class="o">*</span> <span class="mi">130</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">35</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">save_ogg</span><span class="p">(</span><span class="s2">"02b_harmonics_to_a.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="02b_harmonics_to_a.ogg">Your browser does not support audio playback.</audio>
+</div>
+<figcaption>Same "A", built by summing weighted harmonics.</figcaption>
+</figure>
+
+<p>Same four numbers, no recorded samples, no neural net, just sine waves added together. Hearing an actual "AAAH" come out of six lines of Python was the moment the whole thing stopped feeling like magic.</p>
 <h2 id="2-vowel-mush">2. Vowel mush<a class="headerlink" href="#2-vowel-mush" title="Link to this section">#</a></h2>
 <p>Hand the synth a tongue-twister full of stops and sibilants and all you get back is mushy vowel soup. That's where the first hard law of acoustics hit: a vowel is a shape of a tube; a consonant is an event in time. Plosives like <code>p/t/k</code> need a millisecond closure and a sharp noise burst. Fricatives like <code>s/sh</code> need band-passed hiss. And every single one has to glide smoothly into the next vowel (coarticulation), or your brain calls fake instantly.</p>
 <p>Hear the exact same flat monotone line twice: first stripped of bursts, fricatives, and coarticulation, then with the full consonant engine turned on.</p>
