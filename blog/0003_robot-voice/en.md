@@ -30,7 +30,16 @@ Okay, if a human voice isn't a pure sine wave, what is it actually made of?
 
 Instead of opening a textbook (which is the slowest way of learning these days), I told the bot to stop beeping and explain to me how speech actually works. That's how I learned a human voice runs on a source-filter model.
 
+![WT-7RII talking robot, Waseda University / Takanishi Lab (2009)](robotic_mouth.png)
+
 Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:
+
+```python
+phase = (t * 130.0) % 1.0
+p = np.where(phase < 0.40, 0.5 * (1 - np.cos(np.pi * phase / 0.40)),
+    np.where(phase < 0.56, np.cos(np.pi * (phase - 0.40) / 0.32), 0.0))
+save_ogg("02_rosenberg_buzz.ogg", np.diff(p, prepend=p[0]))
+```
 
 <figure class="audio-figure">
 <div class="audio audio-single">
@@ -45,12 +54,6 @@ Next, that buzz travels through one continuous tube from your vocal cords to you
 2. **F2** – mouth cavity and tongue body (moves forward for "eee", back for "ooo").
 3. **F3** – lip rounding and tongue tip.
 4. **F4** – larynx and head size (gives a voice its timbre).
-
-![WT-7RII talking robot, Waseda University / Takanishi Lab (2009)](robotic_mouth.png)
-
-Try it yourself: look in a mirror, say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.
-
-Why stop at four? Above roughly 4 kHz, higher resonances carry breathiness and air, not which vowel you're saying. Two formants already separate "ee" from "oo"; four give you a recognizable human voice.
 
 In code, the textbook version is four lines: take that raw Rosenberg buzz and push it through four biquad filters tuned to "A".
 
@@ -67,6 +70,10 @@ save_ogg("02a_rosenberg_to_a.ogg", sig)
 </div>
 <figcaption>Rosenberg buzz shaped into "A" by 4 biquad filters.</figcaption>
 </figure>
+
+Try it yourself: look in a mirror, say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.
+
+Why stop at four? Above roughly 4 kHz, higher resonances carry breathiness and air, not which vowel you're saying. Two formants already separate "ee" from "oo"; four give you a recognizable human voice.
 
 That works, and you already hear a clear "A". Chaining resonant filters can ring or drift when pitch jumps fast, so our real synth flips the math around: instead of filtering a buzz, it sums the harmonics directly and weights each one by the four formant curves.
 
