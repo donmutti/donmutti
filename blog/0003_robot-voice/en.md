@@ -73,13 +73,6 @@ save_ogg("02a_rosenberg_to_a.ogg", sig)
 <figcaption>Rosenberg buzz shaped into "A" by 4 biquad filters.</figcaption>
 </figure>
 
-<figure class="video-figure">
-<div class="video-wrap">
-<iframe src="https://www.youtube.com/embed/TbWDuLH5f20" title="WT-7RII talking robot, Waseda University / Takanishi Lab (2009)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-<figcaption>WT-7RII talking robot, Waseda University / Takanishi Lab (2009)</figcaption>
-</figure>
-
 Real synthesizers flip the math: instead of filtering a buzz, they sum the harmonics directly and weight each one by the four formant curves.
 
 ```python

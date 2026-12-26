@@ -73,13 +73,6 @@ save_ogg("02a_rosenberg_to_a.ogg", sig)
 <figcaption>Импульс Розенберга, превращённый в «А» четырьмя биквадратными фильтрами.</figcaption>
 </figure>
 
-<figure class="video-figure">
-<div class="video-wrap">
-<iframe src="https://www.youtube.com/embed/TbWDuLH5f20" title="Говорящий робот WT-7RII, Университет Васэда / лаборатория Таканиси (2009)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-<figcaption>Говорящий робот WT-7RII, Университет Васэда / лаборатория Таканиси (2009)</figcaption>
-</figure>
-
 Настоящие синтезаторы переворачивают математику: вместо фильтрации гула они сразу суммируют гармоники и взвешивают каждую по четырём формантным кривым.
 
 ```python
