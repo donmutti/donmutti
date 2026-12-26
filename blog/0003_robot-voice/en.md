@@ -11,21 +11,21 @@ My bot lives in [this public Telegram group](https://t.me/+-owVziYvSYk1Yjky) and
 <div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
 </div>
-<figcaption>It was an 8-bit arcade laser going "pew-pew".</figcaption>
+<figcaption>A 1980s PC speaker beep.</figcaption>
 </figure>
 
-Apparently, my creative bot had nothing better to offer than a few sine waves:
+All he could come up with was three sine waves stacked on top of each other:
 
 ```python
 sig = sum(np.sin(2 * np.pi * f * t) for f in [440, 880, 1320])
 save_ogg("01_pew_pew.ogg", sig)
 ```
 
-Okay, clearly not a human voice. So what is speech actually made of?
+Apparently, a human voice needs some architecture. But what is it actually made of?
 
 ## 2. We are tubes!
 
-Skipping the textbook (slowest way to learn these days), I told the bot to stop beeping and walk me through how speech actually works. That's how I learned a human voice runs on a source-filter model.
+I skipped the textbook and told the bot to stop beeping and explain how speech actually works. Turns out a human voice is a source-filter model.
 
 <figure class="video-figure">
 <div class="video-wrap">
@@ -60,7 +60,7 @@ Next, that buzz travels through one continuous tube from your vocal cords to you
 3. **F3** – lip rounding and tongue tip.
 4. **F4** – larynx and head size (gives a voice its timbre).
 
-In code, the textbook version is just a few lines: take that raw Rosenberg buzz and push it through four biquad filters tuned to "A".
+In code, that's a few lines: push the Rosenberg buzz through four biquad filters tuned to "A".
 
 ```python
 def biquad_bandpass(x, f, bw, sr=24000):
@@ -82,7 +82,7 @@ save_ogg("02a_rosenberg_to_a.ogg", sig)
 <figcaption>Rosenberg buzz shaped into "A" by 4 biquad filters.</figcaption>
 </figure>
 
-In real synthesizers, the math is flipped around: instead of filtering a buzz, it sums the harmonics directly and weights each one by the four formant curves.
+Real synthesizers flip the math: instead of filtering a buzz, they sum the harmonics directly and weight each one by the four formant curves.
 
 ```python
 formants = [(730, 80), (1090, 90), (2440, 120), (3400, 150)]
@@ -101,17 +101,35 @@ save_ogg("02b_harmonics_to_a.ogg", sig)
 <figcaption>Same "A", built by summing weighted harmonics.</figcaption>
 </figure>
 
-Why stop at four? Above roughly 4 kHz, higher resonances carry breathiness and air, not which vowel you're saying. Two formants already separate "ee" from "oo"; four give you a recognizable human voice.
+Why four, and why those frequencies? They match the size of a human throat and mouth, all sitting below 4 kHz. Above that, higher resonances only add air, not vowel identity. Two formants separate "ee" from "oo". Four make it sound human. A fifth buys you nothing.
 
-Same four numbers, no recorded samples, no neural net, just sine waves added together. Hearing an actual "AAAH" come out of six lines of Python was the moment the whole thing stopped feeling like magic.
+Try it yourself: say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.
 
-Try it yourself: look in a mirror, say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.
+No samples, no neural net, just sine waves added together. Hearing an actual "AAAH" come out of six lines of Python made the whole thing stop feeling like magic.
 
-## 3. Vowels and consonants
+## 3. Vowels
 
-Cool, I had a robot that could say "AAAH" at the doctor's office. Now, it had to actually say something simple, like "Hello" maybe?
+Great, I had a robot that could say "AAAH" at the doctor's office. Now, what would it take to say "Hello, world"?
 
-Adding the rest of the English and Russian vowels was easy: just a lookup table of four formant numbers per vowel. The problem was that a phrase made only of vowels sounded like someone talking underwater:
+Turns out linguists measured every vowel's formant frequencies decades ago. My bot pulled the standard tables (Peterson & Barney and Hillenbrand for English, Fant and Bondarko for Russian) and turned them into a plain Python dictionary:
+
+```python
+EN_VOWELS = {
+    "AA": dict(F=(730, 1100, 2450), dur=0.16),
+    "OW": dict(F=(520, 950, 2400), dur=0.17, F_end=(380, 820, 2300)),
+    ...
+}
+
+RU_VOWELS = {
+    "а": dict(F=(700, 1250, 2500), dur=0.17),
+    "и": dict(F=(270, 2250, 2950), dur=0.15),
+    ...
+}
+
+F4 = 3400  # larynx and head size, fixed for the whole voice
+```
+
+Three formant frequencies and a duration per vowel, plus an end target for English diphthongs that glide between two shapes. That was enough to chain vowels into a phrase, except a phrase made only of vowels sounds like someone talking underwater:
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -128,6 +146,8 @@ Adding the rest of the English and Russian vowels was easy: just a lookup table 
 </div>
 </div>
 </figure>
+
+## 4. Consonants
 
 I needed consonants. A vowel is a shape of a tube, and you can hold it as long as you have breath. A consonant is an event in time.
 
@@ -175,7 +195,7 @@ Drop those stops and hisses back between the vowels, and the underwater mumble s
 
 Try it yourself: hold two fingers on your throat and say "sss", then flip to "zzz". Your mouth stays frozen; only your vocal cords switch on. Now say "apa" slowly and catch the tiny silence right before your lips pop open.
 
-## 4. Two languages: robot ≠ робот
+## 5. Two languages: robot ≠ робот
 
 I wanted both English and Russian from day one, and that's how I learned each language needs its own phoneme table from scratch: `robot` and `робот` look like the same word, yet share almost no sounds. The engine underneath stays the same, only the phoneme table changes: run English through Russian phonemes and you get a heavy foreign accent, not English.
 
@@ -199,7 +219,7 @@ Russian has six stressed vowels and hard-soft consonant pairs; English has seven
 
 Building both tables was the easy part. Tuning forty-plus English phonemes so they stopped sounding like a broken accent was where ears stopped being enough.
 
-## 5. The spectrogram mirror
+## 6. The spectrogram mirror
 
 All forty-plus English phonemes had to be built from scratch. For the first couple of hours we tuned them by ear in headphones, and ears give out long before physics does: after an hour you can't tell why an English `K` still sounds like a spit. That was the turning point of the whole trip. We quit guessing and built a measurement loop: ran the synth on plosive test pairs (`car/par`, `core/pore`, `crunch/prunch`, `creep/preep`), laid our spectrogram right under an XTTS-v2 reference, and tuned the physics (anchored `K/P` bursts and the 3.5 kHz aspiration band) until the patterns lined up. To be crystal clear: the XTTS-v2 neural net is strictly a ruler here; not a single sample from it ever enters our synth.
 
@@ -207,7 +227,7 @@ All forty-plus English phonemes had to be built from scratch. For the first coup
 
 Your ears lie; a spectrogram doesn't. Both languages now pronounced every consonant cleanly, which exposed the next wall: the voice still sounded like an elevator announcing the third floor.
 
-## 6. An elevator announcing the third floor
+## 7. An elevator announcing the third floor
 
 That's when I discovered prosody. Natural speech isn't just phonemes; it rides on a separate pitch track (`F0`), phrase-final declination, word stresses, and micro-pauses. We bolted on a tiny intonation markup, and the robot stopped reciting text: it got attitude. Hear the exact same sentence first deadpan flat, then with a live `F0` curve.
 
@@ -230,7 +250,7 @@ That's when I discovered prosody. Natural speech isn't just phonemes; it rides o
 
 And right there, a ridiculously obvious thought hit me.
 
-## 7. Notes instead of intonation
+## 8. Notes instead of intonation
 
 If speech intonation `F0` is just a separate pitch curve over time, what happens when you feed it musical notes instead of speech melody? We locked syllables to note durations, added subtle portamento between pitches and singing vibrato, and the robot stopped talking: it sang dead in tune, with zero samples and zero Auto-Tune.
 
@@ -255,7 +275,7 @@ To hear that leap directly, listen to the same line on the same baritone engine:
 
 One singing robot is fun. If one can hold a tune, why not put three more next to it?
 
-## 8. A singer is not a mixing console
+## 9. A singer is not a mixing console
 
 My first instinct was a monolithic `choir.py` that both sings all four parts and mixes them in one script. Halfway through I killed it. Sum four dry synthesized voices straight down the middle with no panning, no EQ, and no room, and you don't get a choir: you get four robots locked in a closet. Hear it for yourself: first a dry mono bass stem straight out of `sing.py`, then after the pause all four dry SATB stems piled into dead-center mono with zero mixing.
 
@@ -278,7 +298,7 @@ My first instinct was a monolithic `choir.py` that both sings all four parts and
 
 The architectural call was obvious: a singer should only sing, not pretend to be a mixing console. I moved `soprano`, `alto`, `tenor`, and `bass` into `sing.py` to output clean dry WAV stems, and handed the mixing to a separate project I'm building right now: my own audio studio (definitely a post of its own).
 
-## 9. Four-part choir in two languages
+## 10. Four-part choir in two languages
 
 Everything finally clicked together. I arranged the second half of verse one of *The Star-Spangled Banner* for four choir voices, rendered four dry stems, and mixed them in the studio like a real concert hall: soprano and alto panned slightly left and right, tenor and bass closer to center, chest warmth on the bass, harsh top end tamed on the soprano, glue compression on the choir bus, and a 2.2-second hall reverb.
 
