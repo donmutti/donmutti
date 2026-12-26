@@ -130,7 +130,32 @@ a.tag:hover { color: #fff; border-color: #3a4960; text-decoration: none; }
   scroll-margin-top: 24px;
 }
 
-.post-body h2 { font-size: 27px; margin: 1.9em 0 0.6em; }
+.post-body h2 {
+  font-size: 27px;
+  margin: 3.1em 0 0.8em;
+  padding-top: 1.6em;
+}
+.post-body h2::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(1, 134, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.14) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+.post-body > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+.post-body > h2:first-child::before {
+  display: none;
+}
 .post-body h3 { font-size: 21px; margin: 1.7em 0 0.5em; }
 .post-body h4 { font-size: 17px; margin: 1.5em 0 0.4em; letter-spacing: 0.01em; }
 
