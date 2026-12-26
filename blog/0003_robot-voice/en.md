@@ -5,7 +5,7 @@ description: From the sounds of an 8-bit speaker to a choir performing the anthe
 
 ## 1. Pew-pew, boss!
 
-My bot lives in [a public Telegram group](https://t.me/+-owVziYvSYk1Yjky) and can modify himself. When he bolted voice messages onto his system, I [commanded](https://t.me/c/3930642897/5574): "Send me a note in your own voice!" He couldn't speak yet, but knowing his capabilities, I couldn't wait to hear what he'd whip up. As usual, I expected plain Python: no text-to-speech, audio samples, or neural nets. But what came back was far from speech:
+I have a bot who lives in [a public Telegram group](https://t.me/+-owVziYvSYk1Yjky) and can modify himself. When he bolted voice messages onto his system, I [commanded](https://t.me/c/3930642897/5574): "Send me a note in your own voice!" He couldn't speak yet, but knowing his capabilities, I couldn't wait to hear what he'd whip up. As usual, I expected plain Python: no text-to-speech, audio samples, or neural nets. But what came back was far from speech:
 
 <figure class="audio-figure">
 <div class="audio audio-single">
