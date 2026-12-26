@@ -251,7 +251,7 @@
 <p>Same four numbers, no recorded samples, no neural net, just sine waves added together. Hearing an actual "AAAH" come out of six lines of Python was the moment the whole thing stopped feeling like magic.</p>
 <p>Try it yourself: look in a mirror, say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.</p>
 <h2 id="3-vowels-and-consonants" class="sec-h2"><span class="sec-num">3/8</span><span class="sec-title">Vowels and consonants<a class="headerlink" href="#3-vowels-and-consonants" title="Link to this section">#</a></span></h2>
-<p>Cool, we had a robot that could say "AAAH" at the doctor's office. Now, it had to actually say something simple, like "Hello" maybe?</p>
+<p>Cool, I had a robot that could say "AAAH" at the doctor's office. Now, it had to actually say something simple, like "Hello" maybe?</p>
 <p>Adding the rest of the English and Russian vowels was easy: just a lookup table of four formant numbers per vowel. The problem was that a phrase made only of vowels sounded like someone talking underwater:</p>
 <figure class="audio-figure">
 <div class="audio audio-tabs">
@@ -269,7 +269,7 @@
 </div>
 </figure>
 
-<p>We needed consonants. A vowel is a shape of a tube, and you can hold it as long as you have breath. A consonant is an event in time.</p>
+<p>I needed consonants. A vowel is a shape of a tube, and you can hold it as long as you have breath. A consonant is an event in time.</p>
 <p>Consonants come in two flavors:</p>
 <ol>
 <li><strong>Stops</strong> (<code>p</code>, <code>t</code>, <code>k</code>): you block the tube completely for a split second, build air pressure behind your lips or tongue, and pop it open in a 20-millisecond burst.</li>
@@ -309,7 +309,7 @@
 
 <p>Try it yourself: hold two fingers on your throat and say "sss", then flip to "zzz". Your mouth stays frozen; only your vocal cords switch on. Now say "apa" slowly and catch the tiny silence right before your lips pop open.</p>
 <h2 id="4-two-languages-and-the-spectrogram-mirror" class="sec-h2"><span class="sec-num">4/8</span><span class="sec-title">Two languages and the spectrogram mirror<a class="headerlink" href="#4-two-languages-and-the-spectrogram-mirror" title="Link to this section">#</a></span></h2>
-<p>We wanted both English and Russian from day one, and reality hit hard: Russian phonemes are not English phonemes. Push English text through a Russian phoneme table (or Russian through an English one) on the exact same engine and the voice collapses into a broken foreign accent.</p>
+<p>I wanted both English and Russian from day one, and reality hit hard: Russian phonemes are not English phonemes. Push English text through a Russian phoneme table (or Russian through an English one) on the exact same engine and the voice collapses into a broken foreign accent.</p>
 <p>All forty-plus English phonemes had to be built from scratch. For the first couple of hours we tuned them by ear in headphones, and ears give out long before physics does: after an hour you can't tell why an English <code>K</code> still sounds like a spit. That was the turning point of the whole trip. We quit guessing and built a measurement loop: ran the synth on plosive test pairs (<code>car/par</code>, <code>core/pore</code>, <code>crunch/prunch</code>, <code>creep/preep</code>), laid our spectrogram right under an XTTS-v2 reference, and tuned the physics (anchored <code>K/P</code> bursts and the 3.5 kHz aspiration band) until the patterns lined up. To be crystal clear: the XTTS-v2 neural net is strictly a ruler here; not a single sample from it ever enters our synth.</p>
 <figure class="audio-figure">
 <div class="audio audio-tabs">

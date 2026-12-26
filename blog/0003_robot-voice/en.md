@@ -113,7 +113,7 @@ Try it yourself: look in a mirror, say "AAAH", then slide into "OOO". Feel your 
 
 ## 3. Vowels and consonants
 
-Cool, we had a robot that could say "AAAH" at the doctor's office. Now, it had to actually say something simple, like "Hello" maybe?
+Cool, I had a robot that could say "AAAH" at the doctor's office. Now, it had to actually say something simple, like "Hello" maybe?
 
 Adding the rest of the English and Russian vowels was easy: just a lookup table of four formant numbers per vowel. The problem was that a phrase made only of vowels sounded like someone talking underwater:
 
@@ -133,7 +133,7 @@ Adding the rest of the English and Russian vowels was easy: just a lookup table 
 </div>
 </figure>
 
-We needed consonants. A vowel is a shape of a tube, and you can hold it as long as you have breath. A consonant is an event in time.
+I needed consonants. A vowel is a shape of a tube, and you can hold it as long as you have breath. A consonant is an event in time.
 
 Consonants come in two flavors:
 
@@ -181,7 +181,7 @@ Try it yourself: hold two fingers on your throat and say "sss", then flip to "zz
 
 ## 4. Two languages and the spectrogram mirror
 
-We wanted both English and Russian from day one, and reality hit hard: Russian phonemes are not English phonemes. Push English text through a Russian phoneme table (or Russian through an English one) on the exact same engine and the voice collapses into a broken foreign accent.
+I wanted both English and Russian from day one, and reality hit hard: Russian phonemes are not English phonemes. Push English text through a Russian phoneme table (or Russian through an English one) on the exact same engine and the voice collapses into a broken foreign accent.
 
 All forty-plus English phonemes had to be built from scratch. For the first couple of hours we tuned them by ear in headphones, and ears give out long before physics does: after an hour you can't tell why an English `K` still sounds like a spit. That was the turning point of the whole trip. We quit guessing and built a measurement loop: ran the synth on plosive test pairs (`car/par`, `core/pore`, `crunch/prunch`, `creep/preep`), laid our spectrogram right under an XTTS-v2 reference, and tuned the physics (anchored `K/P` bursts and the 3.5 kHz aspiration band) until the patterns lined up. To be crystal clear: the XTTS-v2 neural net is strictly a ruler here; not a single sample from it ever enters our synth.
 
