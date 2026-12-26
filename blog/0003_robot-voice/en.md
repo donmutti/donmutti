@@ -61,7 +61,7 @@ Next, that buzz travels through one continuous tube from your vocal cords to you
 3. **F3** – lip rounding and tongue tip.
 4. **F4** – larynx and head size (gives a voice its timbre).
 
-In code, the textbook version is four lines: take that raw Rosenberg buzz and push it through four biquad filters tuned to "A".
+In code, the textbook version is just a few lines: take that raw Rosenberg buzz and push it through four biquad filters tuned to "A".
 
 ```python
 def biquad_bandpass(x, f, bw, sr=24000):
