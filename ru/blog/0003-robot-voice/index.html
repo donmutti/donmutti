@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Как я научил робота говорить — Dmitrii Petukhov</title>
-  <meta name="description" content="Три дня от аркадного «пиу-пиу» из восьмидесятых до четырёхголосого хора на чистом Python, без облачных TTS и нейросетей.">
+  <title>Как я дал боту голос — Dmitrii Petukhov</title>
+  <meta name="description" content="От звуков 8-битного спикера до хора, поющего гимн, за три дня работы. Только Python и ffmpeg, без движков синтеза речи и нейросетей.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://donmutti.com/ru/blog/0003-robot-voice/">
   <link rel="alternate" hreflang="en" href="https://donmutti.com/blog/0003-robot-voice/">
@@ -16,15 +16,15 @@
 
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://donmutti.com/ru/blog/0003-robot-voice/">
-  <meta property="og:title" content="Как я научил робота говорить">
-  <meta property="og:description" content="Три дня от аркадного «пиу-пиу» из восьмидесятых до четырёхголосого хора на чистом Python, без облачных TTS и нейросетей.">
+  <meta property="og:title" content="Как я дал боту голос">
+  <meta property="og:description" content="От звуков 8-битного спикера до хора, поющего гимн, за три дня работы. Только Python и ffmpeg, без движков синтеза речи и нейросетей.">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:image" content="https://donmutti.com/card.png">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Как я научил робота говорить">
-  <meta name="twitter:description" content="Три дня от аркадного «пиу-пиу» из восьмидесятых до четырёхголосого хора на чистом Python, без облачных TTS и нейросетей.">
+  <meta name="twitter:title" content="Как я дал боту голос">
+  <meta name="twitter:description" content="От звуков 8-битного спикера до хора, поющего гимн, за три дня работы. Только Python и ffmpeg, без движков синтеза речи и нейросетей.">
   <meta name="twitter:image" content="https://donmutti.com/card.png">
 
   <link rel="preload" href="/assets/fonts/Raleway-800.woff2" as="font" type="font/woff2" crossorigin>
@@ -128,8 +128,8 @@
     "@type": "WebPage",
     "@id": "https://donmutti.com/ru/blog/0003-robot-voice/"
   },
-  "headline": "Как я научил робота говорить",
-  "description": "Три дня от аркадного «пиу-пиу» из восьмидесятых до четырёхголосого хора на чистом Python, без облачных TTS и нейросетей.",
+  "headline": "Как я дал боту голос",
+  "description": "От звуков 8-битного спикера до хора, поющего гимн, за три дня работы. Только Python и ffmpeg, без движков синтеза речи и нейросетей.",
   "inLanguage": "ru",
   "url": "https://donmutti.com/ru/blog/0003-robot-voice/",
   "image": "https://donmutti.com/card.png",
@@ -163,32 +163,23 @@
 
     <article class="post">
       <header class="post-head">
-        <h1>Как я научил робота говорить</h1>
+        <h1>Как я дал боту голос</h1>
         <div class="post-meta"><span class="draft-badge">Черновик</span><span>Цель 2026-12-xx</span></div>
       </header>
 
       <div class="post-body">
-<p>Один из моих ИИ-ботов попытался изобразить Дональда Дака и выдал аркадный лазер из восьмидесятых. Через три дня он пел четырёхголосым хором на русском и английском. Я строю персональных компаньонов, которые не просто переписываются, а видят, запускают инструменты и отвечают вслух, и компаньон перестаёт ощущаться игрушкой в тот момент, когда его голос принадлежит тебе до последнего герца, а не арендован по API у облачного TTS. Вот дорога от первой осечки до хора.</p>
-<h2 id="1-на-слабо">1. На слабо<a class="headerlink" href="#1-на-слабо" title="Ссылка на этот раздел">#</a></h2>
-<p>Всё началось с шутки в нашем Telegram-чате «Грок со Двора»: я подначил бота ответить голосом Дональда Дака. Правила дороги поставил жёсткие: чистый Python, никаких облачных TTS, никаких сэмплов и никаких нейросетей в синтезе. В ответ прилетела никакая не утка, а аркадный лазер, делающий «пиу-пиу».</p>
+<p>Мой бот дорабатывает сам себя вживую прямо в публичной Telegram-группе на глазах у 30+ человек. Когда он сам прикрутил себе поддержку голосовых сообщений, нам захотелось дать ему собственный голос. Рассчитывая на его креативность, я <a href="https://t.me/c/3930642897/5574" target="_blank" rel="noopener">бросил ему вызов</a>: «Поговори со мной голосом Дональда Дака!»</p>
+<p>Мне не нужны были облачный TTS, аудиосэмплы или нейросети. Только Python и детерминированные инструменты вроде ffmpeg.</p>
+<p>В ответ пришла не утка. Пришёл 8-битный аркадный лазер, делающий «пиу-пиу».</p>
+<div class="code" data-lang="bash"><div class="code-bar"><span class="code-lang">Bash</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl">ffmpeg<span class="w"> </span>-f<span class="w"> </span>lavfi<span class="w"> </span>-i<span class="w"> </span><span class="s2">"aevalsrc=sin(2*PI*(1200-800*t)*t):d=0.4"</span><span class="w"> </span>01_pew_pew.ogg</code></pre></div>
 <figure class="audio-figure">
-<div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-0-tab-ru" data-lang="ru" aria-controls="audio-0-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-0-tab-en" data-lang="en" aria-controls="audio-0-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
-<div class="audio-panel is-active" role="tabpanel" id="audio-0-panel-ru" data-lang="ru" aria-labelledby="audio-0-tab-ru">
-<div class="audio-panel-label">RU</div>
-<audio controls preload="metadata" src="01_pew_pew.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">Первая попытка сделать Дональда Дака: аркадный лазер из восьмидесятых, «пиу-пиу».</p>
+<div class="audio audio-single">
+<audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
 </div>
-<div class="audio-panel" role="tabpanel" id="audio-0-panel-en" data-lang="en" aria-labelledby="audio-0-tab-en">
-<div class="audio-panel-label">EN</div>
-<audio controls preload="metadata" src="01_pew_pew.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">First attempt at Donald Duck: an 80s arcade laser going "pew-pew".</p>
-</div>
-</div>
-<figcaption>Точка ноль: вместо утки вышли чистые синусоидальные писки без намёка на речь.</figcaption>
+<figcaption>Нулевая миля: ни утки, ни речи, просто синусоида, ползущая вниз по частоте.</figcaption>
 </figure>
 
-<p>Ладно, лёгкой прогулки не будет. Вопрос только один: что там вообще забыла синусоида и из чего на самом деле собирается человеческий голос?</p>
+<p>Ладно, значит, человеческий голос даже близко не похож на чистую синусоиду. Из чего он вообще состоит?</p>
 <h2 id="2-он-заговорил">2. Он заговорил<a class="headerlink" href="#2-он-заговорил" title="Ссылка на этот раздел">#</a></h2>
 <p>Я не стал лезть в учебники, а просто сказал боту: «нет, заставь его говорить по-настоящему». Так я узнал про модель «источник + фильтр», на которой держится вся человеческая речь. Голосовые связки не поют чистую синусоиду: они хлопают импульсами Розенберга, давая резкий, богатый гармониками гул. А рот и глотка работают как труба с четырьмя резонансными полостями, формантами (F1-F4), которые вырезают из этого гула нужную гласную.</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="c1"># Источник: импульсы Розенберга на основной частоте F0 (голый гул связок)</span>
