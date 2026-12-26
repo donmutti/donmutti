@@ -25,6 +25,8 @@ A real voice needed more than that. What is speech actually made of?
 
 ## 2. We are tubes!
 
+Remember [that creepy video from 2009](https://www.youtube.com/watch?v=TbWDuLH5f20) with a Japanese talking robo-throat?
+
 A human voice is a source-filter model. Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:
 
 ```python
