@@ -169,18 +169,18 @@
 
       <div class="post-body">
 <h2 id="1-pew-pew-boss" class="sec-h2"><a class="sec-num" href="#1-pew-pew-boss" title="Link to this section">1</a><span class="sec-title">Pew-pew, boss!</span></h2>
-<p>My bot lives in <a href="https://t.me/+-owVziYvSYk1Yjky" target="_blank" rel="noopener">a public Telegram group</a> and can modify himself. Once he learned to send voice messages, I <a href="https://t.me/c/3930642897/5574" target="_blank" rel="noopener">commanded</a>: "Speak to me in your own voice!" Knowing his capabilities, I couldn't wait to hear what he'd whip up, as usual, in plain Python: no text-to-speech, audio samples, or neural nets. But what came back was far from speech:</p>
+<p>My bot lives in <a href="https://t.me/+-owVziYvSYk1Yjky" target="_blank" rel="noopener">a public Telegram group</a> and can modify himself. When he bolted voice messages onto his system, I <a href="https://t.me/c/3930642897/5574" target="_blank" rel="noopener">commanded</a>: "Send me a note in your own voice!" He couldn't speak yet, but knowing his capabilities, I couldn't wait to hear what he'd whip up. As usual, I expected plain Python: no text-to-speech, audio samples, or neural nets. But what came back was far from speech:</p>
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">His first words were a 1980s PC speaker beep. Ontogeny recapitulates phylogeny.</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">The bot's first words were the beeps of a 1980s PC speaker. Ontogeny recapitulates phylogeny.</p>
 </div>
 </figure>
 
-<p>All he could come up with was three sine waves stacked on top of each other:</p>
+<p>When I checked his code, I found three sine waves stacked on top of each other:</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="n">sig</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">440</span><span class="p">,</span> <span class="mi">880</span><span class="p">,</span> <span class="mi">1320</span><span class="p">])</span>
 <span class="n">save_ogg</span><span class="p">(</span><span class="s2">"01_pew_pew.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
-<p>Apparently, a human voice needs some architecture. But what is it actually made of?</p>
+<p>A real voice needed some architecture. But what is speech actually made of?</p>
 <h2 id="2-we-are-tubes" class="sec-h2"><a class="sec-num" href="#2-we-are-tubes" title="Link to this section">2</a><span class="sec-title">We are tubes!</span></h2>
 <p>I skipped the textbook and told the bot to stop beeping and explain how speech actually works. Turns out a human voice is a source-filter model.</p>
 <figure class="video-figure">

@@ -5,23 +5,23 @@ description: From the sounds of an 8-bit speaker to a choir performing the anthe
 
 ## 1. Pew-pew, boss!
 
-My bot lives in [a public Telegram group](https://t.me/+-owVziYvSYk1Yjky) and can modify himself. Once he learned to send voice messages, I [commanded](https://t.me/c/3930642897/5574): "Speak to me in your own voice!" Knowing his capabilities, I couldn't wait to hear what he'd whip up, as usual, in plain Python: no text-to-speech, audio samples, or neural nets. But what came back was far from speech:
+My bot lives in [a public Telegram group](https://t.me/+-owVziYvSYk1Yjky) and can modify himself. When he bolted voice messages onto his system, I [commanded](https://t.me/c/3930642897/5574): "Send me a note in your own voice!" He couldn't speak yet, but knowing his capabilities, I couldn't wait to hear what he'd whip up. As usual, I expected plain Python: no text-to-speech, audio samples, or neural nets. But what came back was far from speech:
 
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">His first words were a 1980s PC speaker beep. Ontogeny recapitulates phylogeny.</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">The bot's first words were the beeps of a 1980s PC speaker. Ontogeny recapitulates phylogeny.</p>
 </div>
 </figure>
 
-All he could come up with was three sine waves stacked on top of each other:
+When I checked his code, I found three sine waves stacked on top of each other:
 
 ```python
 sig = sum(np.sin(2 * np.pi * f * t) for f in [440, 880, 1320])
 save_ogg("01_pew_pew.ogg", sig)
 ```
 
-Apparently, a human voice needs some architecture. But what is it actually made of?
+A real voice needed some architecture. But what is speech actually made of?
 
 ## 2. We are tubes!
 

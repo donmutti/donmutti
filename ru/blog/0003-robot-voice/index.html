@@ -169,18 +169,18 @@
 
       <div class="post-body">
 <h2 id="1-пиу-пиу-босс" class="sec-h2"><a class="sec-num" href="#1-пиу-пиу-босс" title="Ссылка на этот раздел">1</a><span class="sec-title">Пиу-пиу, босс!</span></h2>
-<p>Мой бот живёт в <a href="https://t.me/+-owVziYvSYk1Yjky" target="_blank" rel="noopener">публичной Telegram-группе</a> и умеет сам себя дорабатывать. Как только он научился отправлять голосовые сообщения, я <a href="https://t.me/c/3930642897/5574" target="_blank" rel="noopener">скомандовал</a>: «Поговори со мной своим голосом!» Зная, на что он способен, я с нетерпением ждал, что он соберёт на лету, как обычно на чистом Python: без движков синтеза речи, аудиосэмплов и нейросетей. Но в ответ прилетело совсем не то, что можно назвать речью:</p>
+<p>Мой бот живёт в <a href="https://t.me/+-owVziYvSYk1Yjky" target="_blank" rel="noopener">публичной Telegram-группе</a> и умеет сам себя дорабатывать. Когда он прикрутил к себе голосовые сообщения, я <a href="https://t.me/c/3930642897/5574" target="_blank" rel="noopener">скомандовал</a>: «Пришли мне голосовое своим голосом!» Говорить он ещё не умел, но, зная, на что он способен, я с нетерпением ждал, что он соберёт на лету. Как обычно, я ждал чистый Python: без движков синтеза речи, аудиосэмплов и нейросетей. Но в ответ прилетело совсем не то, что можно назвать речью:</p>
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">Его первыми словами стал писк PC-спикера из 1980-х. Онтогенез повторяет филогенез.</p>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">Первыми словами бота стал писк PC-спикера из 1980-х. Онтогенез повторяет филогенез.</p>
 </div>
 </figure>
 
-<p>Всё, что он придумал, это три синусоиды, сложенные друг на друга:</p>
+<p>Когда я заглянул в его код, там оказались просто три синусоиды, сложенные друг на друга:</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="n">sig</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">440</span><span class="p">,</span> <span class="mi">880</span><span class="p">,</span> <span class="mi">1320</span><span class="p">])</span>
 <span class="n">save_ogg</span><span class="p">(</span><span class="s2">"01_pew_pew.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
-<p>Видимо, человеческому голосу нужна какая-то архитектура. Из чего же он на самом деле состоит?</p>
+<p>Настоящему голосу нужна была архитектура. Но из чего на самом деле состоит речь?</p>
 <h2 id="2-ты-труба" class="sec-h2"><a class="sec-num" href="#2-ты-труба" title="Ссылка на этот раздел">2</a><span class="sec-title">Ты — труба!</span></h2>
 <p>Я пропустил учебник и велел боту перестать пищать и объяснить, как вообще устроена речь. Оказалось, человеческий голос работает по модели «источник-фильтр».</p>
 <figure class="video-figure">
