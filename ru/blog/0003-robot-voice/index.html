@@ -169,18 +169,20 @@
 
       <div class="post-body">
 <h2 id="1-безголосый-бот">1. Безголосый бот<a class="headerlink" href="#1-безголосый-бот" title="Ссылка на этот раздел">#</a></h2>
-<p>Мой бот живёт в <a href="https://t.me/+-owVziYvSYk1Yjky" target="_blank" rel="noopener">публичной Telegram-группе</a> примерно на 30 человек, где мы тестируем его и вживую наблюдаем, как он осваивает новые навыки. Однажды, когда бот только освоил голосовые сообщения, мы заметили, что собственного голоса у него нет, и я <a href="https://t.me/c/3930642897/5574" target="_blank" rel="noopener">скомандовал</a>: «А ну-ка поговори со мной голосом Дональда Дака!» Зная бота с пелёнок, я был уверен, что он сумеет ответить настоящим голосом без движков синтеза речи, аудиосэмплов и нейросетей.</p>
-<p>Судя по всему, мой изобретательный бот не придумал ничего лучше, чем выдать пару синусоид:</p>
+<p>Мой бот живёт в <a href="https://t.me/+-owVziYvSYk1Yjky" target="_blank" rel="noopener">публичной Telegram-группе</a> примерно на 30 человек, где мы тестируем его и вживую наблюдаем, как он осваивает новые навыки. Однажды, когда бот только освоил голосовые сообщения, мы заметили, что собственного голоса у него нет, и я <a href="https://t.me/c/3930642897/5574" target="_blank" rel="noopener">скомандовал</a>: «Поговори со мной голосом Дональда Дака!»</p>
+<p>Мне не терпелось услышать его первый голос. Зная его изобретательный нрав с пелёнок, я был уверен, что он на лету соберёт что-нибудь на чистом Python, без движков синтеза речи, аудиосэмплов и нейросетей.</p>
+<p>То, что прилетело в ответ, вообще не было речью:</p>
 <figure class="audio-figure">
 <div class="audio audio-single">
-<audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
+<audio controls preload="metadata" src="01_pew_pew.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
 </div>
 <figcaption>Пришёл 8-битный аркадный лазер, делающий «пиу-пиу».</figcaption>
 </figure>
 
-<p>Судя по всему, мой креативный бот не придумал ничего лучше этого:</p>
-<div class="code" data-lang="bash"><div class="code-bar"><span class="code-lang">Bash</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl">ffmpeg<span class="w"> </span>-f<span class="w"> </span>lavfi<span class="w"> </span>-i<span class="w"> </span><span class="s2">"aevalsrc=sin(2*PI*(1200-800*t)*t):d=0.4"</span><span class="w"> </span>01_pew_pew.ogg</code></pre></div>
-<p>Ладно, если человеческий голос не чистая синусоида, то из чего он вообще состоит?</p>
+<p>Судя по всему, мой изобретательный бот не придумал ничего лучше, чем выдать пару синусоид:</p>
+<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="n">sig</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">440</span><span class="p">,</span> <span class="mi">880</span><span class="p">,</span> <span class="mi">1320</span><span class="p">])</span>
+<span class="n">save_ogg</span><span class="p">(</span><span class="s2">"01_pew_pew.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
+<p>Ладно, человеческий голос оказался не чистой синусоидой. Из чего же он на самом деле состоит?</p>
 <h2 id="2-ааа">2. «ААА»<a class="headerlink" href="#2-ааа" title="Ссылка на этот раздел">#</a></h2>
 <p>Вместо того чтобы открывать учебник (а сегодня это самый медленный способ чему-то научиться), я велел боту перестать пищать и объяснить, как вообще устроена речь. Так я узнал, что человеческий голос работает по модели «источник-фильтр».</p>
 <figure>

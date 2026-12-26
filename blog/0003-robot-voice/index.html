@@ -169,8 +169,9 @@
 
       <div class="post-body">
 <h2 id="1-a-voiceless-bot">1. A voiceless bot<a class="headerlink" href="#1-a-voiceless-bot" title="Link to this section">#</a></h2>
-<p>My bot lives in a <a href="https://t.me/+-owVziYvSYk1Yjky" target="_blank" rel="noopener">public Telegram group</a> of about 30 people, where we test it and watch it pick up new skills live. One day, when the bot had just mastered voice messages, we noticed it had no voice of its own, so I <a href="https://t.me/c/3930642897/5574" target="_blank" rel="noopener">commanded</a>: "Speak to me in Donald Duck's voice now!" Knowing the bot since the cradle, I was sure he'd manage to reply in a real voice without using any text-to-speech, audio samples, or neural nets.</p>
-<p>Apparently, my creative bot had nothing better to offer than a few sine waves:</p>
+<p>My bot lives in a <a href="https://t.me/+-owVziYvSYk1Yjky" target="_blank" rel="noopener">public Telegram group</a> of about 30 people, where we test it and watch it pick up new skills live. One day, when the bot had just mastered voice messages, we noticed it had no voice of its own, so I <a href="https://t.me/c/3930642897/5574" target="_blank" rel="noopener">commanded</a>: "Speak to me in Donald Duck's voice!"</p>
+<p>I couldn't wait to hear his first voice. Knowing the bot's creative spirit since the cradle, I was sure he'd build something on the fly in plain Python, with no text-to-speech, audio samples, or neural nets.</p>
+<p>What came back wasn't speech at all:</p>
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
@@ -178,9 +179,10 @@
 <figcaption>It was an 8-bit arcade laser going "pew-pew".</figcaption>
 </figure>
 
-<p>Apparently, my creative bot found nothing better than this:</p>
-<div class="code" data-lang="bash"><div class="code-bar"><span class="code-lang">Bash</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl">ffmpeg<span class="w"> </span>-f<span class="w"> </span>lavfi<span class="w"> </span>-i<span class="w"> </span><span class="s2">"aevalsrc=sin(2*PI*(1200-800*t)*t):d=0.4"</span><span class="w"> </span>01_pew_pew.ogg</code></pre></div>
-<p>Okay, if a human voice isn't a pure sine wave, what is it actually made of?</p>
+<p>Apparently, my creative bot had nothing better to offer than a few sine waves:</p>
+<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="n">sig</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">440</span><span class="p">,</span> <span class="mi">880</span><span class="p">,</span> <span class="mi">1320</span><span class="p">])</span>
+<span class="n">save_ogg</span><span class="p">(</span><span class="s2">"01_pew_pew.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
+<p>Okay, a human voice wasn't a pure sine wave. What is it actually made of?</p>
 <h2 id="2-the-aaah">2. The "AAAH"<a class="headerlink" href="#2-the-aaah" title="Link to this section">#</a></h2>
 <p>Instead of opening a textbook (which is the slowest way of learning these days), I told the bot to stop beeping and explain to me how speech actually works. That's how I learned a human voice runs on a source-filter model.</p>
 <figure>
