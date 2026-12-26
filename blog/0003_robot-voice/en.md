@@ -3,6 +3,8 @@ title: How I gave a bot a voice
 description: From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.
 ---
 
+## 1. The dare
+
 My bot lives in a public Telegram group. About 30 people watch and test it, asking for new features live. One day, when the bot mastered voice messages, we noticed it had no voice of its own.
 
 Betting on its creativity, I [dared](https://t.me/c/3930642897/5574) the bot: "Speak to me in Donald Duck's voice!" Of course, I wanted no text-to-speech engines, audio samples, or neural nets. The hope was the bot would somehow implement a voice for itself using pure Python and deterministic libraries.
