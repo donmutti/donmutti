@@ -145,7 +145,7 @@ a.tag:hover { color: #fff; border-color: #3a4960; text-decoration: none; }
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(1, 134, 255, 0.45) 50%,
+    rgba(111, 134, 155, 0.45) 50%,
     rgba(255, 255, 255, 0) 100%
   );
 }
