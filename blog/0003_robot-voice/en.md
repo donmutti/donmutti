@@ -3,24 +3,26 @@ title: How I gave a bot a voice
 description: From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.
 ---
 
-My bot upgrades itself live inside a public Telegram group, with 30+ people watching. Once it implemented support for voice messaging on its own, we wanted a voice of its own. Betting on its creativity, I [dared](https://t.me/c/3930642897/5574) it: "Speak to me in Donald Duck's voice!"
+My bot lives in a public Telegram group. About 30 people watch and test it, asking for new features live, without restarting. One day, when the bot mastered voice messages, we noticed it had no voice of its own. Betting on its creativity, I [dared](https://t.me/c/3930642897/5574) the bot: "Speak to me in Donald Duck's voice!"
 
-I wanted no cloud TTS, no audio samples, no neural nets. Just Python and deterministic tools like ffmpeg.
+Of course, I wanted no text-to-speech engines, audio samples, or neural nets. The hope was the bot would somehow implement a voice for itself using pure Python and deterministic libraries.
 
 What came back wasn't a duck. It was an 8-bit arcade laser going "pew-pew".
-
-```bash
-ffmpeg -f lavfi -i "aevalsrc=sin(2*PI*(1200-800*t)*t):d=0.4" 01_pew_pew.ogg
-```
 
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
 </div>
-<figcaption>Mile zero: no duck, no speech, just a sine wave sliding down in pitch.</figcaption>
+<figcaption>"Pew-pew": first sounds were a mere sine wave sliding down in pitch.</figcaption>
 </figure>
 
-Okay, so a human voice is nowhere close to a pure sine wave. What is a human voice actually made of?
+Apparently, my creative bot found nothing better than this:
+
+```bash
+ffmpeg -f lavfi -i "aevalsrc=sin(2*PI*(1200-800*t)*t):d=0.4" 01_pew_pew.ogg
+```
+
+Okay, if a human voice isn't a pure sine wave, what is it actually made of?
 
 ## 2. It talked
 
