@@ -30,7 +30,10 @@ Okay, if a human voice isn't a pure sine wave, what is it actually made of?
 
 Instead of opening a textbook (which is the slowest way of learning these days), I told the bot to stop beeping and explain to me how speech actually works. That's how I learned a human voice runs on a source-filter model.
 
-![WT-7RII talking robot, Waseda University / Takanishi Lab (2009)](robotic_mouth.png)
+<figure>
+<img src="robotic_mouth.png" alt="WT-7RII talking robot, Waseda University / Takanishi Lab (2009)">
+<figcaption>WT-7RII talking robot, Waseda University / Takanishi Lab (2009)</figcaption>
+</figure>
 
 Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:
 
