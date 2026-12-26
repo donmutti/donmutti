@@ -119,7 +119,7 @@ save_ogg("02b_harmonics_to_a.ogg", sig)
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-3a-tab-ru" data-lang="ru" aria-controls="audio-3a-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-3a-tab-en" data-lang="en" aria-controls="audio-3a-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-3a-tab-en" data-lang="en" aria-controls="audio-3a-panel-en" aria-selected="false" tabindex="-1">EN</button><button type="button" role="tab" class="audio-tab" id="audio-3a-tab-ru" data-lang="ru" aria-controls="audio-3a-panel-ru" aria-selected="true" tabindex="0">RU</button></div></div>
 <div class="audio-panel is-active" role="tabpanel" id="audio-3a-panel-ru" data-lang="ru" aria-labelledby="audio-3a-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="03a_vowels_only_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
@@ -163,7 +163,7 @@ hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-3b-tab-ru" data-lang="ru" aria-controls="audio-3b-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-3b-tab-en" data-lang="en" aria-controls="audio-3b-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-3b-tab-en" data-lang="en" aria-controls="audio-3b-panel-en" aria-selected="false" tabindex="-1">EN</button><button type="button" role="tab" class="audio-tab" id="audio-3b-tab-ru" data-lang="ru" aria-controls="audio-3b-panel-ru" aria-selected="true" tabindex="0">RU</button></div></div>
 <div class="audio-panel is-active" role="tabpanel" id="audio-3b-panel-ru" data-lang="ru" aria-labelledby="audio-3b-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="03b_hello_world_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
@@ -187,7 +187,7 @@ hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-3-tab-ru" data-lang="ru" aria-controls="audio-3-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-3-tab-en" data-lang="en" aria-controls="audio-3-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-3-tab-en" data-lang="en" aria-controls="audio-3-panel-en" aria-selected="false" tabindex="-1">EN</button><button type="button" role="tab" class="audio-tab" id="audio-3-tab-ru" data-lang="ru" aria-controls="audio-3-panel-ru" aria-selected="true" tabindex="0">RU</button></div></div>
 <div class="audio-panel is-active" role="tabpanel" id="audio-3-panel-ru" data-lang="ru" aria-labelledby="audio-3-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="05_phonemes_before_after_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
@@ -212,7 +212,7 @@ hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-4-tab-ru" data-lang="ru" aria-controls="audio-4-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-4-tab-en" data-lang="en" aria-controls="audio-4-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-4-tab-en" data-lang="en" aria-controls="audio-4-panel-en" aria-selected="false" tabindex="-1">EN</button><button type="button" role="tab" class="audio-tab" id="audio-4-tab-ru" data-lang="ru" aria-controls="audio-4-panel-ru" aria-selected="true" tabindex="0">RU</button></div></div>
 <div class="audio-panel is-active" role="tabpanel" id="audio-4-panel-ru" data-lang="ru" aria-labelledby="audio-4-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="04_prosody_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
@@ -237,7 +237,7 @@ hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-5-tab-ru" data-lang="ru" aria-controls="audio-5-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-5-tab-en" data-lang="en" aria-controls="audio-5-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-5-tab-en" data-lang="en" aria-controls="audio-5-panel-en" aria-selected="false" tabindex="-1">EN</button><button type="button" role="tab" class="audio-tab" id="audio-5-tab-ru" data-lang="ru" aria-controls="audio-5-panel-ru" aria-selected="true" tabindex="0">RU</button></div></div>
 <div class="audio-panel is-active" role="tabpanel" id="audio-5-panel-ru" data-lang="ru" aria-labelledby="audio-5-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="06_solo_sing_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
@@ -260,7 +260,7 @@ hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-6-tab-ru" data-lang="ru" aria-controls="audio-6-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-6-tab-en" data-lang="en" aria-controls="audio-6-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-6-tab-en" data-lang="en" aria-controls="audio-6-panel-en" aria-selected="false" tabindex="-1">EN</button><button type="button" role="tab" class="audio-tab" id="audio-6-tab-ru" data-lang="ru" aria-controls="audio-6-panel-ru" aria-selected="true" tabindex="0">RU</button></div></div>
 <div class="audio-panel is-active" role="tabpanel" id="audio-6-panel-ru" data-lang="ru" aria-labelledby="audio-6-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="07_dry_bass_stem_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
@@ -285,7 +285,7 @@ hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-7-tab-ru" data-lang="ru" aria-controls="audio-7-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-7-tab-en" data-lang="en" aria-controls="audio-7-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-7-tab-en" data-lang="en" aria-controls="audio-7-panel-en" aria-selected="false" tabindex="-1">EN</button><button type="button" role="tab" class="audio-tab" id="audio-7-tab-ru" data-lang="ru" aria-controls="audio-7-panel-ru" aria-selected="true" tabindex="0">RU</button></div></div>
 <div class="audio-panel is-active" role="tabpanel" id="audio-7-panel-ru" data-lang="ru" aria-labelledby="audio-7-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="09_shiroka_strana_choir.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
