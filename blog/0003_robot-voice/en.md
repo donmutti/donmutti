@@ -7,7 +7,7 @@ description: From the sounds of an 8-bit speaker to a choir performing the anthe
 
 My bot lives in a [public Telegram group](https://t.me/+-owVziYvSYk1Yjky) of about 30 people, where we test it and watch it pick up new skills live. One day, when the bot had just mastered voice messages, we noticed it had no voice of its own, so I [commanded](https://t.me/c/3930642897/5574): "Speak to me in Donald Duck's voice now!" Knowing the bot since the cradle, I was sure he'd manage to reply in a real voice without using any text-to-speech, audio samples, or neural nets.
 
-What came back wasn't a duck:
+What came back wasn't speech at all:
 
 <figure class="audio-figure">
 <div class="audio audio-single">
