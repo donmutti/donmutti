@@ -38,10 +38,13 @@ Instead of opening a textbook (which is the slowest way of learning these days),
 Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:
 
 ```python
-phase = (t * 130.0) % 1.0
-p = np.where(phase < 0.40, 0.5 * (1 - np.cos(np.pi * phase / 0.40)),
-    np.where(phase < 0.56, np.cos(np.pi * (phase - 0.40) / 0.32), 0.0))
-save_ogg("02_rosenberg_buzz.ogg", np.diff(p, prepend=p[0]))
+def rosenberg_pulse(f0=130, duration=0.8, sr=24000):
+    phase = (np.arange(int(duration * sr)) / sr * f0) % 1.0
+    p = np.where(phase < 0.40, 0.5 * (1 - np.cos(np.pi * phase / 0.40)),
+        np.where(phase < 0.56, np.cos(np.pi * (phase - 0.40) / 0.32), 0.0))
+    return np.diff(p, prepend=p[0])
+
+save_ogg("02_rosenberg_buzz.ogg", rosenberg_pulse())
 ```
 
 <figure class="audio-figure">
@@ -61,6 +64,12 @@ Next, that buzz travels through one continuous tube from your vocal cords to you
 In code, the textbook version is four lines: take that raw Rosenberg buzz and push it through four biquad filters tuned to "A".
 
 ```python
+def biquad_bandpass(x, f, bw, sr=24000):
+    r = np.exp(-np.pi * bw / sr)
+    b = [(1 - r) * np.sqrt(1 - 2 * r * np.cos(4 * np.pi * f / sr) + r * r)]
+    a = [1, -2 * r * np.cos(2 * np.pi * f / sr), r * r]
+    return lfilter(b, a, x)
+
 sig = rosenberg_pulse(f0=130, duration=0.8)
 for f, bw in [(730, 80), (1090, 90), (2440, 120), (3400, 150)]:
     sig = biquad_bandpass(sig, f, bw)
