@@ -3,15 +3,15 @@ title: How I gave a bot a voice
 description: From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.
 ---
 
-## 1. A bot who couldn't speak
+## 1. Pew-pew, boss!
 
-My bot lives in [this public Telegram group](https://t.me/+-owVziYvSYk1Yjky) and can modify himself. On the day he mastered voice messages, I [commanded](https://t.me/c/3930642897/5574): "Now, speak to me in your own voice!" Knowing his capabilities, I couldn't wait to hear what he'd whip up, as usual, in plain Python, no text-to-speech, audio samples, or neural nets. But what came back wasn't speech at all:
+My bot lives in [a public Telegram group](https://t.me/+-owVziYvSYk1Yjky) and can modify himself. Once he learned to send voice messages, I [commanded](https://t.me/c/3930642897/5574): "Speak to me in your own voice!" Knowing his capabilities, I couldn't wait to hear what he'd whip up, as usual, in plain Python: no text-to-speech, audio samples, or neural nets. But what came back was far from speech:
 
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">His first words were a 1980s PC speaker beep. Ontogeny recapitulates phylogeny.</p>
 </div>
-<figcaption>A 1980s PC speaker beep.</figcaption>
 </figure>
 
 All he could come up with was three sine waves stacked on top of each other:
