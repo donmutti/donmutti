@@ -213,7 +213,6 @@ a.tag:hover { color: #fff; border-color: #3a4960; text-decoration: none; }
 
 /* figure */
 
-.post-body figure,
 .post-body figure img,
 .post-body img {
   -webkit-user-select: none;
