@@ -1,32 +1,26 @@
 ---
-title: "Как я научил робота говорить"
-description: "Три дня от аркадного «пиу-пиу» из восьмидесятых до четырёхголосого хора на чистом Python, без облачных TTS и нейросетей."
+title: Как я дал боту голос
+description: От звуков 8-битного спикера до хора, поющего гимн, за три дня работы. Только Python и ffmpeg, без движков синтеза речи и нейросетей.
 ---
 
-Один из моих ИИ-ботов попытался изобразить Дональда Дака и выдал аркадный лазер из восьмидесятых. Через три дня он пел четырёхголосым хором на русском и английском. Я строю персональных компаньонов, которые не просто переписываются, а видят, запускают инструменты и отвечают вслух, и компаньон перестаёт ощущаться игрушкой в тот момент, когда его голос принадлежит тебе до последнего герца, а не арендован по API у облачного TTS. Вот дорога от первой осечки до хора.
+Мой бот дорабатывает сам себя вживую прямо в публичной Telegram-группе на глазах у 30+ человек. Когда он сам прикрутил себе поддержку голосовых сообщений, нам захотелось дать ему собственный голос. Рассчитывая на его креативность, я бросил ему вызов: «Поговори со мной голосом Дональда Дака!»
 
-## 1. На слабо
+Мне не нужны были облачный TTS, аудиосэмплы или нейросети. Только Python и детерминированные инструменты вроде ffmpeg.
 
-Всё началось с шутки в нашем Telegram-чате «Грок со Двора»: я подначил бота ответить голосом Дональда Дака. Правила дороги поставил жёсткие: чистый Python, никаких облачных TTS, никаких сэмплов и никаких нейросетей в синтезе. В ответ прилетела никакая не утка, а аркадный лазер, делающий «пиу-пиу».
+В ответ пришла не утка. Пришёл 8-битный аркадный лазер, делающий «пиу-пиу».
+
+```bash
+ffmpeg -f lavfi -i "aevalsrc=sin(2*PI*(1200-800*t)*t):d=0.4" 01_pew_pew.ogg
+```
 
 <figure class="audio-figure">
-<div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-0-tab-ru" data-lang="ru" aria-controls="audio-0-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-0-tab-en" data-lang="en" aria-controls="audio-0-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
-<div class="audio-panel is-active" role="tabpanel" id="audio-0-panel-ru" data-lang="ru" aria-labelledby="audio-0-tab-ru">
-<div class="audio-panel-label">RU</div>
-<audio controls preload="metadata" src="01_pew_pew.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">Первая попытка сделать Дональда Дака: аркадный лазер из восьмидесятых, «пиу-пиу».</p>
+<div class="audio audio-single">
+<audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
 </div>
-<div class="audio-panel" role="tabpanel" id="audio-0-panel-en" data-lang="en" aria-labelledby="audio-0-tab-en">
-<div class="audio-panel-label">EN</div>
-<audio controls preload="metadata" src="01_pew_pew.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">First attempt at Donald Duck: an 80s arcade laser going "pew-pew".</p>
-</div>
-</div>
-<figcaption>Точка ноль: вместо утки вышли чистые синусоидальные писки без намёка на речь.</figcaption>
+<figcaption>Нулевая миля: ни утки, ни речи, просто синусоида, ползущая вниз по частоте.</figcaption>
 </figure>
 
-Ладно, лёгкой прогулки не будет. Вопрос только один: что там вообще забыла синусоида и из чего на самом деле собирается человеческий голос?
+Ладно, значит, человеческий голос даже близко не похож на чистую синусоиду. Из чего он вообще состоит?
 
 ## 2. Он заговорил
 

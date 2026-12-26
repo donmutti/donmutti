@@ -1,32 +1,26 @@
 ---
-title: How I taught a robot to speak
-description: Three days from an 80s arcade "pew-pew" to a four-part choir in pure Python, with no cloud TTS and no neural nets.
+title: How I gave a bot a voice
+description: From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.
 ---
 
-One of my AI bots tried to do a Donald Duck impression and gave me an 80s arcade laser. Three days later it was singing four-part choir harmony in English and Russian. I build personal companions that go beyond chat: they see, run tools, and talk back, and a companion stops feeling like a toy the moment you own its voice down to the last hertz instead of renting a cloud TTS API. Here is the road from that first misfire to a choir.
+My bot upgrades itself live inside a public Telegram group, with 30+ people watching. Once it implemented support for voice messaging on its own, we wanted a voice of its own. Betting on its creativity, I dared it: "Speak to me in Donald Duck's voice!"
 
-## 1. The dare
+I wanted no cloud TTS, no audio samples, no neural nets. Just Python and deterministic tools like ffmpeg.
 
-It started as a throwaway dare in Grok's Hood, our Telegram group: I told the bot to answer in Donald Duck's voice. I set hard rules for the road: pure Python, no cloud TTS, no audio samples, and no neural nets in the synthesis. What came back wasn't a duck at all: it was an 80s arcade laser going "pew-pew".
+What came back wasn't a duck. It was an 8-bit arcade laser going "pew-pew".
+
+```bash
+ffmpeg -f lavfi -i "aevalsrc=sin(2*PI*(1200-800*t)*t):d=0.4" 01_pew_pew.ogg
+```
 
 <figure class="audio-figure">
-<div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-0-tab-en" data-lang="en" aria-controls="audio-0-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-0-tab-ru" data-lang="ru" aria-controls="audio-0-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
-<div class="audio-panel is-active" role="tabpanel" id="audio-0-panel-en" data-lang="en" aria-labelledby="audio-0-tab-en">
-<div class="audio-panel-label">EN</div>
+<div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">First attempt at Donald Duck: an 80s arcade laser going "pew-pew".</p>
 </div>
-<div class="audio-panel" role="tabpanel" id="audio-0-panel-ru" data-lang="ru" aria-labelledby="audio-0-tab-ru">
-<div class="audio-panel-label">RU</div>
-<audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">Первая попытка сделать Дональда Дака: аркадный лазер из восьмидесятых, «пиу-пиу».</p>
-</div>
-</div>
-<figcaption>Mile zero: instead of a duck, pure sine-glide beeps with zero speech.</figcaption>
+<figcaption>Mile zero: no duck, no speech, just a sine wave sliding down in pitch.</figcaption>
 </figure>
 
-Okay, this wasn't going to be a walk in the park. One question remained: what was a sine wave even doing there, and what is a human voice actually built from?
+Okay, so a human voice is nowhere close to a pure sine wave. What is a human voice actually made of?
 
 ## 2. It talked
 
