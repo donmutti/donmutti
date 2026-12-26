@@ -3,7 +3,7 @@ title: Как я дал боту голос
 description: От звуков 8-битного спикера до хора, поющего гимн, за три дня работы. Только Python и ffmpeg, без движков синтеза речи и нейросетей.
 ---
 
-## 1. Безголосый бот
+## 1. Бот, который не умел говорить
 
 Мой бот живёт в [публичной Telegram-группе](https://t.me/+-owVziYvSYk1Yjky) примерно на 30 человек, где мы тестируем его и вживую наблюдаем, как он осваивает новые навыки. Однажды, когда бот только освоил голосовые сообщения, мы заметили, что собственного голоса у него нет, и я [скомандовал](https://t.me/c/3930642897/5574): «Поговори со мной голосом Дональда Дака!»
 
@@ -109,30 +109,73 @@ save_ogg("02b_harmonics_to_a.ogg", sig)
 
 Попробуйте сами: посмотрите в зеркало, скажите «ААА», а потом плавно перейдите в «УУУ». Почувствуйте, как язык уходит назад, а губы вытягиваются трубочкой. Вы только что вручную подкрутили F2 и F3.
 
-## 3. Каша вместо согласных
+## 3. Гласные и согласные
 
-Стоило скормить боту скороговорку с кучей глухих и шипящих, как вместо слов полилась сплошная гласная каша. Тут открылся первый жёсткий закон акустики: гласная это форма трубы, а согласная это событие во времени. Взрывным вроде `п/т/к` нужна миллисекундная пауза смычки и резкий шумовой всплеск. Фрикативным вроде `ш/с` нужен полосовой шип. И всё это обязано плавно въезжать в следующую гласную (коартикуляция), иначе мозг мгновенно чувствует фальшь.
+Отлично, у нас появился робот, который умеет говорить «ААА» на приёме у врача. Теперь ему нужно было сказать хоть что-нибудь простое, например «Привет».
 
-Послушай одну и ту же фразу на том же ровном тоне: сначала с выключенными взрывами, шипящими и коартикуляцией, потом с полным движком согласных.
+Добавить остальные английские и русские гласные оказалось просто: обычная таблица из четырёх формант на каждую гласную. Проблема была в том, что фраза из одних гласных звучала так, будто кто-то говорит под водой:
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-2-tab-ru" data-lang="ru" aria-controls="audio-2-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-2-tab-en" data-lang="en" aria-controls="audio-2-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
-<div class="audio-panel is-active" role="tabpanel" id="audio-2-panel-ru" data-lang="ru" aria-labelledby="audio-2-tab-ru">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-3a-tab-ru" data-lang="ru" aria-controls="audio-3a-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-3a-tab-en" data-lang="en" aria-controls="audio-3a-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-3a-panel-ru" data-lang="ru" aria-labelledby="audio-3a-tab-ru">
 <div class="audio-panel-label">RU</div>
-<audio controls preload="metadata" src="03_consonants_before_after_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Кошка тихо спит на крыше, ветер шумит и стучит в окно.» (сначала без взрывов и шипящих, потом с полным движком согласных)</p>
+<audio controls preload="metadata" src="03a_vowels_only_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Привет, мир!» (только гласные)</p>
 </div>
-<div class="audio-panel" role="tabpanel" id="audio-2-panel-en" data-lang="en" aria-labelledby="audio-2-tab-en">
+<div class="audio-panel" role="tabpanel" id="audio-3a-panel-en" data-lang="en" aria-labelledby="audio-3a-tab-en">
 <div class="audio-panel-label">EN</div>
-<audio controls preload="metadata" src="03_consonants_before_after_en.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Keep the sparks ticking past six sharp steps." (first stripped of bursts and fricatives, then full consonant engine)</p>
+<audio controls preload="metadata" src="03a_vowels_only_en.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Hello, world!" (vowels only)</p>
 </div>
 </div>
-<figcaption>До и после на одном и том же ровном тоне: гласная каша против чётких смычек, взрывов, шипящих и коартикуляции.</figcaption>
 </figure>
 
-Слова наконец прорезались, и я решил, что второй язык прикрутится за полчаса. Ошибся.
+Нужны были согласные. Гласная – это форма трубы, и её можно тянуть, пока хватает воздуха. Согласная – это событие во времени.
+
+Согласные бывают двух видов:
+
+1. **Взрывные** (`p`, `t`, `k`): вы на долю секунды полностью перекрываете трубу, копите давление воздуха за губами или языком, а потом резко отпускаете его коротким хлопком длиной около 20 миллисекунд.
+2. **Щелевые** (`s`, `sh`, `f`, `h`): вы сужаете трубу до узкой щели, и воздух шипит сквозь неё как отфильтрованный белый шум.
+
+Послушайте одну ровную гласную, а за ней пять голых слогов (`apa, ata, aka, asa, asha`). На спектрограмме прямо под плеером буквально видны все три формы: горизонтальные полосы у гласной, пустой провал с вертикальным пиком у `p / t / k` и высокочастотное облако у `s / sh`:
+
+```python
+burst = biquad_bandpass(white_noise(0.02), f=1800, bw=600)
+hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
+```
+
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="03_vowels_and_consonants.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+</div>
+<figcaption>aaaa, apa, ata, aka, asa, asha</figcaption>
+</figure>
+
+<figure>
+<img src="03_vowels_consonants_spec.png" alt="Спектрограмма aaaa, apa, ata, aka, asa, asha">
+<figcaption>Спектрограмма aaaa, apa, ata, aka, asa, asha</figcaption>
+</figure>
+
+Верните эти хлопки и шипение обратно между гласными, и подводное мычание мгновенно собирается в настоящие слова:
+
+<figure class="audio-figure">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-3b-tab-ru" data-lang="ru" aria-controls="audio-3b-panel-ru" aria-selected="true" tabindex="0">RU</button><button type="button" role="tab" class="audio-tab" id="audio-3b-tab-en" data-lang="en" aria-controls="audio-3b-panel-en" aria-selected="false" tabindex="-1">EN</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-3b-panel-ru" data-lang="ru" aria-labelledby="audio-3b-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="03b_hello_world_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Привет, мир!»</p>
+</div>
+<div class="audio-panel" role="tabpanel" id="audio-3b-panel-en" data-lang="en" aria-labelledby="audio-3b-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="03b_hello_world_en.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Hello, world!"</p>
+</div>
+</div>
+</figure>
+
+Попробуйте сами: приложите два пальца к горлу, скажите «ссс», а потом переключитесь на «ззз». Рот остаётся неподвижным, включаются только голосовые связки. Теперь медленно скажите «апа» и поймайте крошечную паузу тишины прямо перед тем, как губы разомкнутся.
 
 ## 4. Два языка и зеркало спектрограммы
 

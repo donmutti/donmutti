@@ -3,7 +3,7 @@ title: How I gave a bot a voice
 description: From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.
 ---
 
-## 1. A voiceless bot
+## 1. A bot who couldn't speak
 
 My bot lives in a [public Telegram group](https://t.me/+-owVziYvSYk1Yjky) of about 30 people, where we test it and watch it pick up new skills live. One day, when the bot had just mastered voice messages, we noticed it had no voice of its own, so I [commanded](https://t.me/c/3930642897/5574): "Speak to me in Donald Duck's voice!"
 
@@ -109,30 +109,73 @@ Same four numbers, no recorded samples, no neural net, just sine waves added tog
 
 Try it yourself: look in a mirror, say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.
 
-## 3. Vowel mush
+## 3. Vowels and consonants
 
-Hand the synth a tongue-twister full of stops and sibilants and all you get back is mushy vowel soup. That's where the first hard law of acoustics hit: a vowel is a shape of a tube; a consonant is an event in time. Plosives like `p/t/k` need a millisecond closure and a sharp noise burst. Fricatives like `s/sh` need band-passed hiss. And every single one has to glide smoothly into the next vowel (coarticulation), or your brain calls fake instantly.
+Cool, we had a robot that could say "AAAH" at the doctor's office. Now, it had to actually say something simple, like "Hello" maybe?
 
-Hear the exact same flat monotone line twice: first stripped of bursts, fricatives, and coarticulation, then with the full consonant engine turned on.
+Adding the rest of the English and Russian vowels was easy: just a lookup table of four formant numbers per vowel. The problem was that a phrase made only of vowels sounded like someone talking underwater:
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-2-tab-en" data-lang="en" aria-controls="audio-2-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-2-tab-ru" data-lang="ru" aria-controls="audio-2-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
-<div class="audio-panel is-active" role="tabpanel" id="audio-2-panel-en" data-lang="en" aria-labelledby="audio-2-tab-en">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-3a-tab-en" data-lang="en" aria-controls="audio-3a-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-3a-tab-ru" data-lang="ru" aria-controls="audio-3a-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-3a-panel-en" data-lang="en" aria-labelledby="audio-3a-tab-en">
 <div class="audio-panel-label">EN</div>
-<audio controls preload="metadata" src="03_consonants_before_after_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Keep the sparks ticking past six sharp steps." (first stripped of bursts and fricatives, then full consonant engine)</p>
+<audio controls preload="metadata" src="03a_vowels_only_en.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Hello, world!" (vowels only)</p>
 </div>
-<div class="audio-panel" role="tabpanel" id="audio-2-panel-ru" data-lang="ru" aria-labelledby="audio-2-tab-ru">
+<div class="audio-panel" role="tabpanel" id="audio-3a-panel-ru" data-lang="ru" aria-labelledby="audio-3a-tab-ru">
 <div class="audio-panel-label">RU</div>
-<audio controls preload="metadata" src="03_consonants_before_after_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Кошка тихо спит на крыше, ветер шумит и стучит в окно.» (сначала без взрывов и шипящих, потом с полным движком согласных)</p>
+<audio controls preload="metadata" src="03a_vowels_only_ru.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Привет, мир!» (только гласные)</p>
 </div>
 </div>
-<figcaption>Before and after at the same flat pitch: vowel mush vs crisp closures, bursts, fricatives, and coarticulation.</figcaption>
 </figure>
 
-Words were finally cutting through, so I figured adding a second language would take half an hour. I was wrong.
+We needed consonants. A vowel is a shape of a tube, and you can hold it as long as you have breath. A consonant is an event in time.
+
+Consonants come in two flavors:
+
+1. **Stops** (`p`, `t`, `k`): you block the tube completely for a split second, build air pressure behind your lips or tongue, and pop it open in a 20-millisecond burst.
+2. **Fricatives** (`s`, `sh`, `f`, `h`): you pinch the tube into a narrow gap so air hisses through it like filtered white noise.
+
+Listen to one steady vowel followed by five bare syllables (`apa, ata, aka, asa, asha`). On the spectrogram right below it, you can literally see the three shapes: horizontal bars for the vowel, a blank gap with a vertical spike for `p / t / k`, and a high-frequency cloud for `s / sh`:
+
+```python
+burst = biquad_bandpass(white_noise(0.02), f=1800, bw=600)
+hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
+```
+
+<figure class="audio-figure">
+<div class="audio audio-single">
+<audio controls preload="metadata" src="03_vowels_and_consonants.ogg">Your browser does not support audio playback.</audio>
+</div>
+<figcaption>aaaa, apa, ata, aka, asa, asha</figcaption>
+</figure>
+
+<figure>
+<img src="03_vowels_consonants_spec.png" alt="Spectrogram of aaaa, apa, ata, aka, asa, asha">
+<figcaption>Spectrogram of aaaa, apa, ata, aka, asa, asha</figcaption>
+</figure>
+
+Drop those stops and hisses back between the vowels, and the underwater mumble snaps into actual words:
+
+<figure class="audio-figure">
+<div class="audio audio-tabs">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-3b-tab-en" data-lang="en" aria-controls="audio-3b-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-3b-tab-ru" data-lang="ru" aria-controls="audio-3b-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-3b-panel-en" data-lang="en" aria-labelledby="audio-3b-tab-en">
+<div class="audio-panel-label">EN</div>
+<audio controls preload="metadata" src="03b_hello_world_en.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Hello, world!"</p>
+</div>
+<div class="audio-panel" role="tabpanel" id="audio-3b-panel-ru" data-lang="ru" aria-labelledby="audio-3b-tab-ru">
+<div class="audio-panel-label">RU</div>
+<audio controls preload="metadata" src="03b_hello_world_ru.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Привет, мир!»</p>
+</div>
+</div>
+</figure>
+
+Try it yourself: hold two fingers on your throat and say "sss", then flip to "zzz". Your mouth stays frozen; only your vocal cords switch on. Now say "apa" slowly and catch the tiny silence right before your lips pop open.
 
 ## 4. Two languages and the spectrogram mirror
 
