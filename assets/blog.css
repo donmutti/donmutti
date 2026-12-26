@@ -162,12 +162,18 @@ a.tag:hover { color: #fff; border-color: #3a4960; text-decoration: none; }
   display: none;
 }
 .post-body h2.sec-h2 .sec-num {
+  position: relative;
   flex: 0 0 auto;
   font-size: 15px;
   font-weight: 500;
   color: #6b7585;
   text-decoration: none;
   transition: color 0.12s ease;
+}
+.post-body h2.sec-h2 .sec-num::before {
+  content: '';
+  position: absolute;
+  inset: -10px -14px;
 }
 .post-body h2.sec-h2:hover .sec-num,
 .post-body h2.sec-h2 .sec-num:hover,
