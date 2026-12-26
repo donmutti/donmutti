@@ -5,11 +5,7 @@ description: From the sounds of an 8-bit speaker to a choir performing the anthe
 
 ## 1. A bot who couldn't speak
 
-My bot lives in a [public Telegram group](https://t.me/+-owVziYvSYk1Yjky) of about 30 people, where we test it and watch it pick up new skills live. One day, when the bot had just mastered voice messages, we noticed it had no voice of its own, so I [commanded](https://t.me/c/3930642897/5574): "Speak to me in Donald Duck's voice!"
-
-I couldn't wait to hear his first voice. Knowing the bot's creative spirit since the cradle, I was sure he'd build something on the fly in plain Python, with no text-to-speech, audio samples, or neural nets.
-
-What came back wasn't speech at all:
+My bot lives in [this public Telegram group](https://t.me/+-owVziYvSYk1Yjky) and can modify himself. On the day he mastered voice messages, I [commanded](https://t.me/c/3930642897/5574): "Now, speak to me in your own voice!" Knowing his capabilities, I couldn't wait to hear what he'd whip up, as usual, in plain Python, no text-to-speech, audio samples, or neural nets. But what came back wasn't speech at all:
 
 <figure class="audio-figure">
 <div class="audio audio-single">
