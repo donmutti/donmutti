@@ -14,14 +14,14 @@ My bot lives in [a public Telegram group](https://t.me/+-owVziYvSYk1Yjky) and ca
 </div>
 </figure>
 
-When I checked his code, I found three sine waves stacked on top of each other:
+When I checked his "speech" code, I found just three stacked sine waves:
 
 ```python
 sig = sum(np.sin(2 * np.pi * f * t) for f in [440, 880, 1320])
 save_ogg("01_pew_pew.ogg", sig)
 ```
 
-A real voice needed some architecture. But what is speech actually made of?
+A real voice needed more than that. What is speech actually made of?
 
 ## 2. We are tubes!
 
