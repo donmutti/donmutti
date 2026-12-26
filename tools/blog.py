@@ -503,6 +503,7 @@ class Renderer:
             },
         )
         out = md.convert(body)
+        out = self._section_headings(out)
         out = self._figures(out)
         out = self._images(out)
         out = self._links(out)
@@ -511,6 +512,18 @@ class Renderer:
         return out
 
     # figures and images
+
+    def _section_headings(self, html_text: str) -> str:
+        def repl(m: re.Match) -> str:
+            attrs, num, rest = m.group(1), int(m.group(2)), m.group(3)
+            return (
+                f'<h2{attrs} class="sec-h2">'
+                f'<span class="sec-title">{rest}</span>'
+                f'<span class="sec-rule" aria-hidden="true"></span>'
+                f'<span class="sec-num">{num:02d}</span>'
+                f'</h2>'
+            )
+        return re.sub(r'<h2([^>]*)>\s*(\d+)\.\s+(.*?)</h2>', repl, html_text, flags=re.DOTALL)
 
     def _figures(self, out: str) -> str:
         def fig(m):

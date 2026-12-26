@@ -132,29 +132,34 @@ a.tag:hover { color: #fff; border-color: #3a4960; text-decoration: none; }
 
 .post-body h2 {
   font-size: 27px;
-  margin: 3.1em 0 0.8em;
-  padding-top: 1.6em;
+  margin: 2.4em 0 0.85em;
 }
-.post-body h2::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+.post-body h2.sec-h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.post-body h2.sec-h2 .sec-title {
+  flex: 0 1 auto;
+}
+.post-body h2.sec-h2 .sec-rule {
+  flex: 1 1 24px;
   height: 1px;
+  align-self: flex-end;
+  margin-bottom: 0.24em;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(111, 134, 155, 0.45) 50%,
-    rgba(255, 255, 255, 0) 100%
+    rgba(111, 134, 155, 0.45) 0%,
+    rgba(111, 134, 155, 0.18) 100%
   );
 }
-.post-body > h2:first-child {
-  margin-top: 0;
-  padding-top: 0;
-}
-.post-body > h2:first-child::before {
-  display: none;
+.post-body h2.sec-h2 .sec-num {
+  flex: 0 0 auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7585;
+  letter-spacing: 0.06em;
 }
 .post-body h3 { font-size: 21px; margin: 1.7em 0 0.5em; }
 .post-body h4 { font-size: 17px; margin: 1.5em 0 0.4em; letter-spacing: 0.01em; }
