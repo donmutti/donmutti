@@ -179,34 +179,39 @@ Drop those stops and hisses back between the vowels, and the underwater mumble s
 
 Try it yourself: hold two fingers on your throat and say "sss", then flip to "zzz". Your mouth stays frozen; only your vocal cords switch on. Now say "apa" slowly and catch the tiny silence right before your lips pop open.
 
-## 4. Two languages and the spectrogram mirror
+## 4. Two languages: robot ≠ робот
 
-I wanted both English and Russian from day one, and reality hit hard: Russian phonemes are not English phonemes. Push English text through a Russian phoneme table (or Russian through an English one) on the exact same engine and the voice collapses into a broken foreign accent.
+I wanted both English and Russian from day one, and that's how I learned each language needs its own phoneme table from scratch: `robot` and `робот` look like the same word, yet share almost no sounds. The engine underneath stays the same, only the phoneme table changes: run English through Russian phonemes and you get a heavy foreign accent, not English.
 
-All forty-plus English phonemes had to be built from scratch. For the first couple of hours we tuned them by ear in headphones, and ears give out long before physics does: after an hour you can't tell why an English `K` still sounds like a spit. That was the turning point of the whole trip. We quit guessing and built a measurement loop: ran the synth on plosive test pairs (`car/par`, `core/pore`, `crunch/prunch`, `creep/preep`), laid our spectrogram right under an XTTS-v2 reference, and tuned the physics (anchored `K/P` bursts and the 3.5 kHz aspiration band) until the patterns lined up. To be crystal clear: the XTTS-v2 neural net is strictly a ruler here; not a single sample from it ever enters our synth.
+Russian has six stressed vowels and hard-soft consonant pairs; English has seventeen vowels and diphthongs, puffed `p/t/k` stops, and a curled-back `r`. Here are both phoneme tables side by side on the exact same engine:
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
-<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-3-tab-en" data-lang="en" aria-controls="audio-3-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-3-tab-ru" data-lang="ru" aria-controls="audio-3-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
-<div class="audio-panel is-active" role="tabpanel" id="audio-3-panel-en" data-lang="en" aria-labelledby="audio-3-tab-en">
+<div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-4a-tab-en" data-lang="en" aria-controls="audio-4a-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-4a-tab-ru" data-lang="ru" aria-controls="audio-4a-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>
+<div class="audio-panel is-active" role="tabpanel" id="audio-4a-panel-en" data-lang="en" aria-labelledby="audio-4a-tab-en">
 <div class="audio-panel-label">EN</div>
-<audio controls preload="metadata" src="05_phonemes_before_after_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Keep a calm cup of coffee, pack the crisp cape." (same engine: first through Russian phonemes, then calibrated English phonemes)</p>
+<audio controls preload="metadata" src="04a_phonemes_en.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "ka, ta, pa, ra, la, sha, ha, oo, ee. robot."</p>
 </div>
-<div class="audio-panel" role="tabpanel" id="audio-3-panel-ru" data-lang="ru" aria-labelledby="audio-3-tab-ru">
+<div class="audio-panel" role="tabpanel" id="audio-4a-panel-ru" data-lang="ru" aria-labelledby="audio-4a-tab-ru">
 <div class="audio-panel-label">RU</div>
-<audio controls preload="metadata" src="05_phonemes_before_after_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Привет, как дела? Это мой новый голос!» (один и тот же движок: сначала через английскую таблицу фонем, потом через откалиброванный русский)</p>
+<audio controls preload="metadata" src="04a_phonemes_ru.ogg">Your browser does not support audio playback.</audio>
+<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «ка, та, па, ра, ла, ша, ха, у, и. робот.»</p>
 </div>
 </div>
-<figcaption>Clean A/B on the exact same engine and prosody: only the phoneme table changes (foreign vs calibrated native).</figcaption>
 </figure>
+
+Building both tables was the easy part. Tuning forty-plus English phonemes so they stopped sounding like a broken accent was where ears stopped being enough.
+
+## 5. The spectrogram mirror
+
+All forty-plus English phonemes had to be built from scratch. For the first couple of hours we tuned them by ear in headphones, and ears give out long before physics does: after an hour you can't tell why an English `K` still sounds like a spit. That was the turning point of the whole trip. We quit guessing and built a measurement loop: ran the synth on plosive test pairs (`car/par`, `core/pore`, `crunch/prunch`, `creep/preep`), laid our spectrogram right under an XTTS-v2 reference, and tuned the physics (anchored `K/P` bursts and the 3.5 kHz aspiration band) until the patterns lined up. To be crystal clear: the XTTS-v2 neural net is strictly a ruler here; not a single sample from it ever enters our synth.
 
 ![XTTS-v2 reference vs our v3 formant synth on K/P test pairs](kp8_ref_vs_v3.png "Stop guessing by ear: XTTS-v2 reference (top) vs our pure-Python formant synth (bottom) on English K/P test pairs: car/par, core/pore, crunch/prunch, creep/preep.")
 
 Your ears lie; a spectrogram doesn't. Both languages now pronounced every consonant cleanly, which exposed the next wall: the voice still sounded like an elevator announcing the third floor.
 
-## 5. An elevator announcing the third floor
+## 6. An elevator announcing the third floor
 
 That's when I discovered prosody. Natural speech isn't just phonemes; it rides on a separate pitch track (`F0`), phrase-final declination, word stresses, and micro-pauses. We bolted on a tiny intonation markup, and the robot stopped reciting text: it got attitude. Hear the exact same sentence first deadpan flat, then with a live `F0` curve.
 
@@ -229,7 +234,7 @@ That's when I discovered prosody. Natural speech isn't just phonemes; it rides o
 
 And right there, a ridiculously obvious thought hit me.
 
-## 6. Notes instead of intonation
+## 7. Notes instead of intonation
 
 If speech intonation `F0` is just a separate pitch curve over time, what happens when you feed it musical notes instead of speech melody? We locked syllables to note durations, added subtle portamento between pitches and singing vibrato, and the robot stopped talking: it sang dead in tune, with zero samples and zero Auto-Tune.
 
@@ -254,7 +259,7 @@ To hear that leap directly, listen to the same line on the same baritone engine:
 
 One singing robot is fun. If one can hold a tune, why not put three more next to it?
 
-## 7. A singer is not a mixing console
+## 8. A singer is not a mixing console
 
 My first instinct was a monolithic `choir.py` that both sings all four parts and mixes them in one script. Halfway through I killed it. Sum four dry synthesized voices straight down the middle with no panning, no EQ, and no room, and you don't get a choir: you get four robots locked in a closet. Hear it for yourself: first a dry mono bass stem straight out of `sing.py`, then after the pause all four dry SATB stems piled into dead-center mono with zero mixing.
 
@@ -277,7 +282,7 @@ My first instinct was a monolithic `choir.py` that both sings all four parts and
 
 The architectural call was obvious: a singer should only sing, not pretend to be a mixing console. I moved `soprano`, `alto`, `tenor`, and `bass` into `sing.py` to output clean dry WAV stems, and handed the mixing to a separate project I'm building right now: my own audio studio (definitely a post of its own).
 
-## 8. Four-part choir in two languages
+## 9. Four-part choir in two languages
 
 Everything finally clicked together. I arranged the second half of verse one of *The Star-Spangled Banner* for four choir voices, rendered four dry stems, and mixed them in the studio like a real concert hall: soprano and alto panned slightly left and right, tenor and bass closer to center, chest warmth on the bass, harsh top end tamed on the soprano, glue compression on the choir bus, and a 2.2-second hall reverb.
 
