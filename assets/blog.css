@@ -635,7 +635,7 @@ sup[id^="fnref"] a { padding: 0 1px; }
 .post-body a .ext-icon-x { width: 0.88em; height: 0.88em; color: #e7e9ea; }
 .post-body a .ext-icon-wiki { width: 1.05em; color: #e2e8f0; }
 
-.audio-caption {
+.post-body p.audio-caption {
   margin: 0;
   padding: 0 14px 12px;
   color: #aab3c2;
