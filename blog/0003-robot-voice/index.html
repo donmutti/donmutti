@@ -240,7 +240,6 @@
 
 <p>Why four, and why those frequencies? They match the size of a human throat and mouth, all sitting below 4 kHz. Above that, higher resonances only add air, not vowel identity. Two formants separate "ee" from "oo". Four make it sound human. A fifth buys you nothing.</p>
 <p>Try it yourself: say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.</p>
-<p>No samples, no neural net, just sine waves added together. Hearing an actual "AAAH" come out of six lines of Python made the whole thing stop feeling like magic.</p>
 <h2 id="3-vowels" class="sec-h2"><a class="sec-num" href="#3-vowels" title="Link to this section">3</a><span class="sec-title">Vowels</span></h2>
 <p>Great, I had a robot that could say "AAAH" at the doctor's office. Now, what would it take to say "Hello, world"?</p>
 <p>Turns out linguists measured every vowel's formant frequencies decades ago. My bot pulled the standard tables (Peterson &amp; Barney and Hillenbrand for English, Fant and Bondarko for Russian) and turned them into a plain Python dictionary:</p>

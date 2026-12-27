@@ -98,8 +98,6 @@ Why four, and why those frequencies? They match the size of a human throat and m
 
 Try it yourself: say "AAAH", then slide into "OOO". Feel your tongue pull back and watch your lips round. You just tuned F2 and F3 by hand.
 
-No samples, no neural net, just sine waves added together. Hearing an actual "AAAH" come out of six lines of Python made the whole thing stop feeling like magic.
-
 ## 3. Vowels
 
 Great, I had a robot that could say "AAAH" at the doctor's office. Now, what would it take to say "Hello, world"?
