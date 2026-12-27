@@ -187,7 +187,7 @@ Insert those stops and hisses between the vowels, and the underwater mumble snap
 
 Try it yourself: hold two fingers on your throat and say "sss", then flip to "zzz". Your mouth stays frozen; only your vocal cords switch on. Now say "apa" slowly and catch the tiny silence right before your lips pop open.
 
-## 5. Two languages: robot ≠ робот
+## 5. Two languages
 
 I wanted both English and Russian from day one, and that's how I learned each language needs its own phoneme table from scratch: `robot` and `робот` look like the same word, yet share almost no sounds. The engine underneath stays the same, only the phoneme table changes: run English through Russian phonemes and you get a heavy foreign accent, not English.
 
