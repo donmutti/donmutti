@@ -100,7 +100,7 @@ Try it yourself: say "AAAH", then slide into "OOO". Feel your tongue pull back a
 
 ## 3. Vowels
 
-Great, I had a robot that could say "AAAH" at the doctor's office. Now, what would it take to say "Hello, world"?
+Ok, I had a robot that could say "AAAH" at the doctor's office. Great! Now, what would it take to say "Hello, world"?
 
 Turns out linguists measured every vowel's formant frequencies decades ago. My bot pulled the standard tables (Peterson & Barney and Hillenbrand for English, Fant and Bondarko for Russian) and turned them into a plain Python dictionary:
 
