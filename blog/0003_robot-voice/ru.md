@@ -10,7 +10,7 @@ description: От звуков 8-битного спикера до хора, п
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">Первыми словами бота стал писк PC-спикера из 1980-х. Онтогенез повторяет филогенез.</p>
+<p class="audio-caption">Первыми словами бота стал писк PC-спикера из 1980-х. Онтогенез повторяет филогенез.</p>
 </div>
 </figure>
 
@@ -40,8 +40,8 @@ save_ogg("02_rosenberg_buzz.ogg", rosenberg_pulse())
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="02_rosenberg_buzz.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p class="audio-caption">Сырой импульс Розенберга.</p>
 </div>
-<figcaption>Сырой импульс Розенберга.</figcaption>
 </figure>
 
 Дальше этот гул проходит через одну непрерывную трубу от голосовых связок до губ. Помнишь то [жуткое робогорло из 2009-го](https://www.youtube.com/watch?v=TbWDuLH5f20)?
@@ -71,8 +71,8 @@ save_ogg("02a_rosenberg_to_a.ogg", sig)
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="02a_rosenberg_to_a.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p class="audio-caption">Импульс Розенберга, превращённый в «А» четырьмя биквадратными фильтрами.</p>
 </div>
-<figcaption>Импульс Розенберга, превращённый в «А» четырьмя биквадратными фильтрами.</figcaption>
 </figure>
 
 Настоящие синтезаторы переворачивают математику: вместо фильтрации гула они сразу суммируют гармоники и взвешивают каждую по четырём формантным кривым.
@@ -90,8 +90,8 @@ save_ogg("02b_harmonics_to_a.ogg", sig)
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="02b_harmonics_to_a.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p class="audio-caption">То же «А», собранное суммированием взвешенных гармоник.</p>
 </div>
-<figcaption>То же «А», собранное суммированием взвешенных гармоник.</figcaption>
 </figure>
 
 Почему четыре и почему именно на этих частотах? Они задаются размером человеческого горла и рта и все лежат ниже 4 кГц. Выше резонансы добавляют только воздух, а не различие гласных. Две форманты уже отделяют «и» от «у». Четыре делают голос человеческим. Пятая ничего не даёт.
@@ -159,8 +159,8 @@ hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="03_vowels_and_consonants.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p class="audio-caption">aaaa, apa, ata, aka, asa, asha</p>
 </div>
-<figcaption>aaaa, apa, ata, aka, asa, asha</figcaption>
 </figure>
 
 <figure>
@@ -237,8 +237,8 @@ hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 <audio controls preload="metadata" src="04_prosody_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
 <p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Ну вот, теперь он не просто читает текст, а говорит как живой!» (сначала ровный монотонный лифт, потом живая просодия)</p>
 </div>
+<p class="audio-caption">До и после на тех же фонемах: мёртво-ровный тон против кривой F0, ударений, фразировки и микропауз.</p>
 </div>
-<figcaption>До и после на тех же фонемах: мёртво-ровный тон против кривой F0, ударений, фразировки и микропауз.</figcaption>
 </figure>
 
 И вот в этот момент меня ударила до смешного очевидная мысль.
@@ -262,8 +262,8 @@ hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 <audio controls preload="metadata" src="06_solo_sing_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
 <p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек.» (сначала сказано вслух, потом спето тем же движком)</p>
 </div>
+<p class="audio-caption">Одна строка и один движок: речь против пения по нотной партитуре (сухой сольный баритон).</p>
 </div>
-<figcaption>Одна строка и один движок: речь против пения по нотной партитуре (сухой сольный баритон).</figcaption>
 </figure>
 
 Один поющий робот это весело. Но раз один держит ноту, почему не посадить рядом ещё троих?
@@ -285,8 +285,8 @@ hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 <audio controls preload="metadata" src="07_dry_bass_stem_ru.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
 <p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> 0:00 сухой моно-стем баса («Много в ней лесов, полей и рек...») -> 0:06 все 4 сухих голоса SATB в моно-центре без сведения</p>
 </div>
+<p class="audio-caption">До сведения: сухой сольный бас из sing.py против сырой суммы всех четырёх сухих стемов в одном моно-центре.</p>
 </div>
-<figcaption>До сведения: сухой сольный бас из sing.py против сырой суммы всех четырёх сухих стемов в одном моно-центре.</figcaption>
 </figure>
 
 Архитектурный вывод оказался простым: певец должен только петь, а не притворяться микшерным пультом. Я перенёс партии `soprano`, `alto`, `tenor` и `bass` в `sing.py`, чтобы на выходе были честные сухие WAV-стемы, а сведение отдал отдельному проекту, который строю прямо сейчас: собственной аудиостудии (она точно заслуживает отдельного поста).
@@ -310,8 +310,8 @@ hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 <audio controls preload="metadata" src="09_shiroka_strana_choir.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
 <p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек! Я другой такой страны не знаю, где так вольно дышит человек.»</p>
 </div>
+<p class="audio-caption">Четырёхголосый хор SATB, один пайплайн и один студийный микс: RU «Широка страна моя родная», EN The Star-Spangled Banner (вторая половина первого куплета).</p>
 </div>
-<figcaption>Четырёхголосый хор SATB, один пайплайн и один студийный микс: RU «Широка страна моя родная», EN The Star-Spangled Banner (вторая половина первого куплета).</figcaption>
 </figure>
 
 Утку Дональда Дака я так и не получил. За три дня вместо неё вырос синтезатор, который говорит и поёт хором на двух языках. Оказалось, лучший способ разобраться в чёрном ящике это отказаться его арендовать и собрать каждый герц самому.
@@ -323,6 +323,6 @@ P.S. Помнишь тот самый микшерный пульт и ауди�
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="10_funk_112_teaser.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+<p class="audio-caption">Тизер следующей статьи: фанк на 112 BPM прямо из аудиостудии.</p>
 </div>
-<figcaption>Тизер следующей статьи: фанк на 112 BPM прямо из аудиостудии.</figcaption>
 </figure>

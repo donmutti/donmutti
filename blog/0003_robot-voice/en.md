@@ -10,7 +10,7 @@ I have a bot who lives in [a public Telegram group](https://t.me/+-owVziYvSYk1Yj
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;">The bot's first words were the beeps of a 1980s PC speaker. Ontogeny recapitulates phylogeny.</p>
+<p class="audio-caption">The bot's first words were the beeps of a 1980s PC speaker. Ontogeny recapitulates phylogeny.</p>
 </div>
 </figure>
 
@@ -40,8 +40,8 @@ save_ogg("02_rosenberg_buzz.ogg", rosenberg_pulse())
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="02_rosenberg_buzz.ogg">Your browser does not support audio playback.</audio>
+<p class="audio-caption">Raw Rosenberg pulse.</p>
 </div>
-<figcaption>Raw Rosenberg pulse.</figcaption>
 </figure>
 
 Next, that buzz travels through one continuous tube from your vocal cords to your lips. Remember that [creepy robo-throat from 2009](https://www.youtube.com/watch?v=TbWDuLH5f20)?
@@ -71,8 +71,8 @@ save_ogg("02a_rosenberg_to_a.ogg", sig)
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="02a_rosenberg_to_a.ogg">Your browser does not support audio playback.</audio>
+<p class="audio-caption">Rosenberg buzz shaped into "A" by 4 biquad filters.</p>
 </div>
-<figcaption>Rosenberg buzz shaped into "A" by 4 biquad filters.</figcaption>
 </figure>
 
 Real synthesizers flip the math: instead of filtering a buzz, they sum the harmonics directly and weight each one by the four formant curves.
@@ -90,8 +90,8 @@ save_ogg("02b_harmonics_to_a.ogg", sig)
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="02b_harmonics_to_a.ogg">Your browser does not support audio playback.</audio>
+<p class="audio-caption">Same "A", built by summing weighted harmonics.</p>
 </div>
-<figcaption>Same "A", built by summing weighted harmonics.</figcaption>
 </figure>
 
 Why four, and why those frequencies? They match the size of a human throat and mouth, all sitting below 4 kHz. Above that, higher resonances only add air, not vowel identity. Two formants separate "ee" from "oo". Four make it sound human. A fifth buys you nothing.
@@ -159,8 +159,8 @@ hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="03_vowels_and_consonants.ogg">Your browser does not support audio playback.</audio>
+<p class="audio-caption">aaaa, apa, ata, aka, asa, asha</p>
 </div>
-<figcaption>aaaa, apa, ata, aka, asa, asha</figcaption>
 </figure>
 
 <figure>
@@ -237,8 +237,8 @@ That's when I discovered prosody. Natural speech isn't just phonemes; it rides o
 <audio controls preload="metadata" src="04_prosody_ru.ogg">Your browser does not support audio playback.</audio>
 <p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Ну вот, теперь он не просто читает текст, а говорит как живой!» (сначала ровный монотонный лифт, потом живая просодия)</p>
 </div>
+<p class="audio-caption">Before and after on the same phonemes: deadpan elevator monotone vs F0 contour, stresses, phrasing, and micro-pauses.</p>
 </div>
-<figcaption>Before and after on the same phonemes: deadpan elevator monotone vs F0 contour, stresses, phrasing, and micro-pauses.</figcaption>
 </figure>
 
 And right there, a ridiculously obvious thought hit me.
@@ -262,8 +262,8 @@ To hear that leap directly, listen to the same line on the same baritone engine:
 <audio controls preload="metadata" src="06_solo_sing_ru.ogg">Your browser does not support audio playback.</audio>
 <p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек.» (сначала сказано вслух, потом спето тем же движком)</p>
 </div>
+<p class="audio-caption">Same line, same engine: spoken aloud first, then sung straight off a musical score (dry solo baritone).</p>
 </div>
-<figcaption>Same line, same engine: spoken aloud first, then sung straight off a musical score (dry solo baritone).</figcaption>
 </figure>
 
 One singing robot is fun. If one can hold a tune, why not put three more next to it?
@@ -285,8 +285,8 @@ My first instinct was a monolithic `choir.py` that both sings all four parts and
 <audio controls preload="metadata" src="07_dry_bass_stem_ru.ogg">Your browser does not support audio playback.</audio>
 <p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> 0:00 сухой моно-стем баса («Много в ней лесов, полей и рек...») -> 0:06 все 4 сухих голоса SATB в моно-центре без сведения</p>
 </div>
+<p class="audio-caption">Before mixing: a dry solo bass stem from sing.py vs all four dry SATB stems summed raw in mono center.</p>
 </div>
-<figcaption>Before mixing: a dry solo bass stem from sing.py vs all four dry SATB stems summed raw in mono center.</figcaption>
 </figure>
 
 The architectural call was obvious: a singer should only sing, not pretend to be a mixing console. I moved `soprano`, `alto`, `tenor`, and `bass` into `sing.py` to output clean dry WAV stems, and handed the mixing to a separate project I'm building right now: my own audio studio (definitely a post of its own).
@@ -310,8 +310,8 @@ Then I ran the exact same pipeline and the exact same studio mix on the Russian 
 <audio controls preload="metadata" src="09_shiroka_strana_choir.ogg">Your browser does not support audio playback.</audio>
 <p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек! Я другой такой страны не знаю, где так вольно дышит человек.»</p>
 </div>
+<p class="audio-caption">Four-part SATB choir, same pipeline and studio mix: EN The Star-Spangled Banner (second half of verse one), RU Широка страна моя родная.</p>
 </div>
-<figcaption>Four-part SATB choir, same pipeline and studio mix: EN The Star-Spangled Banner (second half of verse one), RU Широка страна моя родная.</figcaption>
 </figure>
 
 I never did get my Donald Duck. In three days, a synthesizer that speaks and sings four-part choir in two languages grew in its place. Turned out the best way to understand a black box is to refuse to rent one and build every hertz yourself.
@@ -323,6 +323,6 @@ P.S. Remember that mixing console and audio studio from step seven? Next post is
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="10_funk_112_teaser.ogg">Your browser does not support audio playback.</audio>
+<p class="audio-caption">Teaser for the next post: funk at 112 BPM straight out of the audio studio.</p>
 </div>
-<figcaption>Teaser for the next post: funk at 112 BPM straight out of the audio studio.</figcaption>
 </figure>
