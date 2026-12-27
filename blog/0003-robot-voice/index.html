@@ -198,22 +198,15 @@
 </div>
 </figure>
 
-<p>Next, that buzz travels through one continuous tube from your vocal cords to your lips. Remember that <a href="https://www.youtube.com/watch?v=TbWDuLH5f20" target="_blank" rel="noopener"><svg class="ext-icon ext-icon-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>creepy robo-throat from 2009</a>?</p>
+<p>Next, that buzz travels through one continuous tube from your vocal cords to your lips.</p>
 <p>Four sections of that vocal tract shape four resonant peaks, called formants:</p>
-<div class="media-split">
-<div class="media-split-text">
 <ol>
 <li><strong>F1:</strong> throat and jaw opening (wider for "aaah", narrower for "eee").</li>
 <li><strong>F2:</strong> mouth cavity and tongue body (forward for "eee", back for "ooo").</li>
 <li><strong>F3:</strong> lip rounding and tongue tip.</li>
 <li><strong>F4:</strong> larynx and head size (gives a voice its timbre).</li>
 </ol>
-</div>
-<figure class="media-split-art">
-<img draggable="false" src="/blog/0003-robot-voice/vocal_tract.svg" alt="Vocal tract cross-section showing formants F1 through F4" loading="lazy">
-</figure>
-</div>
-
+<p>Remember that <a href="https://www.youtube.com/watch?v=TbWDuLH5f20" target="_blank" rel="noopener"><svg class="ext-icon ext-icon-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>creepy robo-throat from 2009</a>?</p>
 <p>Formants filter that raw buzz from your vocal cords. As its harmonics pass through the vocal tract, some get boosted and others get damped. A human voice is just a source-filter model.</p>
 <p>In code, that's just a few lines: push the Rosenberg pulse through four biquad filters tuned to "AH".</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="k">def</span><span class="w"> </span><span class="nf">biquad_bandpass</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">bw</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">24000</span><span class="p">):</span>
@@ -283,17 +276,17 @@
 </div>
 </figure>
 
-<p>I needed consonants.</p>
+<p>We needed consonants.</p>
 <h2 id="4-consonants" class="sec-h2"><a class="sec-num" href="#4-consonants" title="Link to this section">4</a><span class="sec-title">Consonants</span></h2>
-<p>A vowel is a shape of a tube, and you can hold it as long as you have breath. A consonant is an event in time.</p>
-<p>Consonants come in two flavors:</p>
+<p>Unlike a vowel, which shapes the tube and holds as long as you have breath, a consonant interrupts that tube.</p>
+<p>For our synth, consonants boil down to two types:</p>
 <ol>
-<li><strong>Stops</strong> (<code>p</code>, <code>t</code>, <code>k</code>): you block the tube completely for a split second, build air pressure behind your lips or tongue, and pop it open in a 20-millisecond burst.</li>
-<li><strong>Fricatives</strong> (<code>s</code>, <code>sh</code>, <code>f</code>, <code>h</code>): you pinch the tube into a narrow gap so air hisses through it like filtered white noise.</li>
+<li><strong>Stops ("p", "t", "k"):</strong> block the tube completely for a split second, build air pressure behind your lips or tongue, and pop it open in a 20-millisecond burst.</li>
+<li><strong>Fricatives ("s", "sh", "f", "h"):</strong> pinch the tube into a narrow gap so air hisses through it like filtered white noise.</li>
 </ol>
-<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="n">burst</span> <span class="o">=</span> <span class="n">biquad_bandpass</span><span class="p">(</span><span class="n">white_noise</span><span class="p">(</span><span class="mf">0.02</span><span class="p">),</span> <span class="n">f</span><span class="o">=</span><span class="mi">1800</span><span class="p">,</span> <span class="n">bw</span><span class="o">=</span><span class="mi">600</span><span class="p">)</span>
-<span class="n">hiss</span> <span class="o">=</span> <span class="n">biquad_bandpass</span><span class="p">(</span><span class="n">white_noise</span><span class="p">(</span><span class="mf">0.12</span><span class="p">),</span> <span class="n">f</span><span class="o">=</span><span class="mi">6500</span><span class="p">,</span> <span class="n">bw</span><span class="o">=</span><span class="mi">1500</span><span class="p">)</span></code></pre></div>
-<p>Listen to one steady vowel followed by five bare syllables (<code>apa, ata, aka, asa, asha</code>). On the spectrogram right below it, you can literally see the three shapes: horizontal bars for the vowel, a blank gap with a vertical spike for <code>p / t / k</code>, and a high-frequency cloud for <code>s / sh</code>:</p>
+<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="n">stop_burst</span> <span class="o">=</span> <span class="n">biquad_bandpass</span><span class="p">(</span><span class="n">white_noise</span><span class="p">(</span><span class="mf">0.02</span><span class="p">),</span> <span class="n">f</span><span class="o">=</span><span class="mi">1800</span><span class="p">,</span> <span class="n">bw</span><span class="o">=</span><span class="mi">600</span><span class="p">)</span>
+<span class="n">fricative_hiss</span> <span class="o">=</span> <span class="n">biquad_bandpass</span><span class="p">(</span><span class="n">white_noise</span><span class="p">(</span><span class="mf">0.12</span><span class="p">),</span> <span class="n">f</span><span class="o">=</span><span class="mi">6500</span><span class="p">,</span> <span class="n">bw</span><span class="o">=</span><span class="mi">1500</span><span class="p">)</span></code></pre></div>
+<p>Here is one vowel ("aaaa") followed by five syllables ("apa", "ata", "aka", "asa", "asha"). On the spectrogram, vowels show up as horizontal bars, stops as gaps with a spike, and fricatives as high-frequency clouds:</p>
 <figure>
 <img draggable="false" loading="lazy" decoding="async" width="1200" height="420" src="/blog/0003-robot-voice/03_vowels_consonants_spec.png" alt="Spectrogram of aaaa, apa, ata, aka, asa, asha">
 </figure>
@@ -301,11 +294,11 @@
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="03_vowels_and_consonants.ogg">Your browser does not support audio playback.</audio>
-<p class="audio-caption">aaaa, apa, ata, aka, asa, asha</p>
+<p class="audio-caption">"aaaa", "apa", "ata", "aka", "asa", "asha"</p>
 </div>
 </figure>
 
-<p>Insert those stops and hisses between the vowels, and the underwater mumble snaps into actual words:</p>
+<p>Insert those bursts and hisses between the vowels, and the underwater mumble turns into actual words:</p>
 <figure class="audio-figure">
 <div class="audio audio-tabs">
 <div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Audio"><button type="button" role="tab" class="audio-tab" id="audio-3b-tab-en" data-lang="en" aria-controls="audio-3b-panel-en" aria-selected="true" tabindex="0">EN</button><button type="button" role="tab" class="audio-tab" id="audio-3b-tab-ru" data-lang="ru" aria-controls="audio-3b-panel-ru" aria-selected="false" tabindex="-1">RU</button></div></div>

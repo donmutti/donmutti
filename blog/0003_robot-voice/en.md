@@ -46,23 +46,16 @@ save_ogg("02_rosenberg_buzz.ogg", rosenberg_pulse())
 </div>
 </figure>
 
-Next, that buzz travels through one continuous tube from your vocal cords to your lips. Remember that [creepy robo-throat from 2009](https://www.youtube.com/watch?v=TbWDuLH5f20)?
+Next, that buzz travels through one continuous tube from your vocal cords to your lips.
 
 Four sections of that vocal tract shape four resonant peaks, called formants:
 
-<div class="media-split">
-<div class="media-split-text">
-<ol>
-<li><strong>F1:</strong> throat and jaw opening (wider for "aaah", narrower for "eee").</li>
-<li><strong>F2:</strong> mouth cavity and tongue body (forward for "eee", back for "ooo").</li>
-<li><strong>F3:</strong> lip rounding and tongue tip.</li>
-<li><strong>F4:</strong> larynx and head size (gives a voice its timbre).</li>
-</ol>
-</div>
-<figure class="media-split-art">
-<img src="vocal_tract.svg" alt="Vocal tract cross-section showing formants F1 through F4" loading="lazy">
-</figure>
-</div>
+1. **F1:** throat and jaw opening (wider for "aaah", narrower for "eee").
+2. **F2:** mouth cavity and tongue body (forward for "eee", back for "ooo").
+3. **F3:** lip rounding and tongue tip.
+4. **F4:** larynx and head size (gives a voice its timbre).
+
+Remember that [creepy robo-throat from 2009](https://www.youtube.com/watch?v=TbWDuLH5f20)?
 
 Formants filter that raw buzz from your vocal cords. As its harmonics pass through the vocal tract, some get boosted and others get damped. A human voice is just a source-filter model.
 
@@ -151,23 +144,23 @@ Three formant frequencies and a duration per vowel, plus an end target for Engli
 </div>
 </figure>
 
-I needed consonants.
+We needed consonants.
 
 ## 4. Consonants
 
-A vowel is a shape of a tube, and you can hold it as long as you have breath. A consonant is an event in time.
+Unlike a vowel, which shapes the tube and holds as long as you have breath, a consonant interrupts that tube.
 
-Consonants come in two flavors:
+For our synth, consonants boil down to two types:
 
-1. **Stops** (`p`, `t`, `k`): you block the tube completely for a split second, build air pressure behind your lips or tongue, and pop it open in a 20-millisecond burst.
-2. **Fricatives** (`s`, `sh`, `f`, `h`): you pinch the tube into a narrow gap so air hisses through it like filtered white noise.
+1. **Stops ("p", "t", "k"):** block the tube completely for a split second, build air pressure behind your lips or tongue, and pop it open in a 20-millisecond burst.
+2. **Fricatives ("s", "sh", "f", "h"):** pinch the tube into a narrow gap so air hisses through it like filtered white noise.
 
 ```python
-burst = biquad_bandpass(white_noise(0.02), f=1800, bw=600)
-hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
+stop_burst = biquad_bandpass(white_noise(0.02), f=1800, bw=600)
+fricative_hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 ```
 
-Listen to one steady vowel followed by five bare syllables (`apa, ata, aka, asa, asha`). On the spectrogram right below it, you can literally see the three shapes: horizontal bars for the vowel, a blank gap with a vertical spike for `p / t / k`, and a high-frequency cloud for `s / sh`:
+Here is one vowel ("aaaa") followed by five syllables ("apa", "ata", "aka", "asa", "asha"). On the spectrogram, vowels show up as horizontal bars, stops as gaps with a spike, and fricatives as high-frequency clouds:
 
 <figure>
 <img src="03_vowels_consonants_spec.png" alt="Spectrogram of aaaa, apa, ata, aka, asa, asha">
@@ -176,11 +169,11 @@ Listen to one steady vowel followed by five bare syllables (`apa, ata, aka, asa,
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="03_vowels_and_consonants.ogg">Your browser does not support audio playback.</audio>
-<p class="audio-caption">aaaa, apa, ata, aka, asa, asha</p>
+<p class="audio-caption">"aaaa", "apa", "ata", "aka", "asa", "asha"</p>
 </div>
 </figure>
 
-Insert those stops and hisses between the vowels, and the underwater mumble snaps into actual words:
+Insert those bursts and hisses between the vowels, and the underwater mumble turns into actual words:
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">

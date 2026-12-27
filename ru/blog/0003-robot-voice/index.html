@@ -198,22 +198,15 @@
 </div>
 </figure>
 
-<p>Дальше этот гул проходит через одну непрерывную трубу от голосовых связок до губ. Помнишь то <a href="https://www.youtube.com/watch?v=TbWDuLH5f20" target="_blank" rel="noopener"><svg class="ext-icon ext-icon-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>жуткое робогорло из 2009-го</a>?</p>
+<p>Дальше этот гул проходит через одну непрерывную трубу от голосовых связок до губ.</p>
 <p>Четыре участка этого речевого тракта формируют четыре резонансных пика, которые называются формантами:</p>
-<div class="media-split">
-<div class="media-split-text">
 <ol>
 <li><strong>F1:</strong> глотка и раскрытие челюсти (шире для «ааа», уже для «иии»).</li>
 <li><strong>F2:</strong> полость рта и тело языка (вперёд для «иии», назад для «ууу»).</li>
 <li><strong>F3:</strong> округление губ и кончик языка.</li>
 <li><strong>F4:</strong> гортань и размер головы (задаёт тембр голоса).</li>
 </ol>
-</div>
-<figure class="media-split-art">
-<img draggable="false" src="/ru/blog/0003-robot-voice/vocal_tract.svg" alt="Схема речевого тракта с формантами F1–F4" loading="lazy">
-</figure>
-</div>
-
+<p>Помнишь то <a href="https://www.youtube.com/watch?v=TbWDuLH5f20" target="_blank" rel="noopener"><svg class="ext-icon ext-icon-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>жуткое робогорло из 2009-го</a>?</p>
 <p>Форманты фильтруют этот сырой гул от голосовых связок. Пока его гармоники проходят через речевой тракт, одни усиливаются, а другие гасятся. Человеческий голос — это и есть модель «источник-фильтр».</p>
 <p>В коде это всего несколько строк: прогоняем импульс Розенберга через четыре биквад-фильтра, настроенных на «А».</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="k">def</span><span class="w"> </span><span class="nf">biquad_bandpass</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">bw</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">24000</span><span class="p">):</span>
@@ -283,17 +276,17 @@
 </div>
 </figure>
 
-<p>Нужны были согласные.</p>
+<p>Нам нужны были согласные.</p>
 <h2 id="4-согласные" class="sec-h2"><a class="sec-num" href="#4-согласные" title="Ссылка на этот раздел">4</a><span class="sec-title">Согласные</span></h2>
-<p>Гласная – это форма трубы, и её можно тянуть, пока хватает воздуха. Согласная – это событие во времени.</p>
-<p>Согласные бывают двух видов:</p>
+<p>В отличие от гласной, которая задаёт форму трубы и тянется, пока хватает воздуха, согласная эту трубу прерывает.</p>
+<p>Для нашего синта согласные сводятся к двум типам:</p>
 <ol>
-<li><strong>Взрывные</strong> (<code>p</code>, <code>t</code>, <code>k</code>): вы на долю секунды полностью перекрываете трубу, копите давление воздуха за губами или языком, а потом резко отпускаете его коротким хлопком длиной около 20 миллисекунд.</li>
-<li><strong>Щелевые</strong> (<code>s</code>, <code>sh</code>, <code>f</code>, <code>h</code>): вы сужаете трубу до узкой щели, и воздух шипит сквозь неё как отфильтрованный белый шум.</li>
+<li><strong>Взрывные («p», «t», «k»):</strong> на долю секунды полностью перекрывают трубу, копят давление воздуха за губами или языком и резко выпускают его коротким хлопком на 20 миллисекунд.</li>
+<li><strong>Щелевые («s», «sh», «f», «h»):</strong> сужают трубу до узкой щели, и воздух шипит сквозь неё как отфильтрованный белый шум.</li>
 </ol>
-<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="n">burst</span> <span class="o">=</span> <span class="n">biquad_bandpass</span><span class="p">(</span><span class="n">white_noise</span><span class="p">(</span><span class="mf">0.02</span><span class="p">),</span> <span class="n">f</span><span class="o">=</span><span class="mi">1800</span><span class="p">,</span> <span class="n">bw</span><span class="o">=</span><span class="mi">600</span><span class="p">)</span>
-<span class="n">hiss</span> <span class="o">=</span> <span class="n">biquad_bandpass</span><span class="p">(</span><span class="n">white_noise</span><span class="p">(</span><span class="mf">0.12</span><span class="p">),</span> <span class="n">f</span><span class="o">=</span><span class="mi">6500</span><span class="p">,</span> <span class="n">bw</span><span class="o">=</span><span class="mi">1500</span><span class="p">)</span></code></pre></div>
-<p>Послушайте одну ровную гласную, а за ней пять голых слогов (<code>apa, ata, aka, asa, asha</code>). На спектрограмме прямо под плеером буквально видны все три формы: горизонтальные полосы у гласной, пустой провал с вертикальным пиком у <code>p / t / k</code> и высокочастотное облако у <code>s / sh</code>:</p>
+<div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="n">stop_burst</span> <span class="o">=</span> <span class="n">biquad_bandpass</span><span class="p">(</span><span class="n">white_noise</span><span class="p">(</span><span class="mf">0.02</span><span class="p">),</span> <span class="n">f</span><span class="o">=</span><span class="mi">1800</span><span class="p">,</span> <span class="n">bw</span><span class="o">=</span><span class="mi">600</span><span class="p">)</span>
+<span class="n">fricative_hiss</span> <span class="o">=</span> <span class="n">biquad_bandpass</span><span class="p">(</span><span class="n">white_noise</span><span class="p">(</span><span class="mf">0.12</span><span class="p">),</span> <span class="n">f</span><span class="o">=</span><span class="mi">6500</span><span class="p">,</span> <span class="n">bw</span><span class="o">=</span><span class="mi">1500</span><span class="p">)</span></code></pre></div>
+<p>Вот одна гласная («aaaa»), а за ней пять слогов («apa», «ata», «aka», «asa», «asha»). На спектрограмме гласные выглядят как горизонтальные полосы, взрывные — как провалы со всплеском, а щелевые — как высокочастотные облака:</p>
 <figure>
 <img draggable="false" loading="lazy" decoding="async" width="1200" height="420" src="/ru/blog/0003-robot-voice/03_vowels_consonants_spec.png" alt="Спектрограмма aaaa, apa, ata, aka, asa, asha">
 </figure>
@@ -301,11 +294,11 @@
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="03_vowels_and_consonants.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p class="audio-caption">aaaa, apa, ata, aka, asa, asha</p>
+<p class="audio-caption">"aaaa", "apa", "ata", "aka", "asa", "asha"</p>
 </div>
 </figure>
 
-<p>Вставь эти хлопки и шипение между гласными, и подводное мычание мгновенно собирается в настоящие слова:</p>
+<p>Вставь эти хлопки и шипение между гласными, и подводное мычание превращается в настоящие слова:</p>
 <figure class="audio-figure">
 <div class="audio audio-tabs">
 <div class="audio-bar"><div class="audio-tablist" role="tablist" aria-label="Аудио"><button type="button" role="tab" class="audio-tab" id="audio-3b-tab-en" data-lang="en" aria-controls="audio-3b-panel-en" aria-selected="false" tabindex="-1">EN</button><button type="button" role="tab" class="audio-tab" id="audio-3b-tab-ru" data-lang="ru" aria-controls="audio-3b-panel-ru" aria-selected="true" tabindex="0">RU</button></div></div>
