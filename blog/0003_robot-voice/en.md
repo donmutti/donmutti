@@ -167,7 +167,7 @@ Listen to one steady vowel followed by five bare syllables (`apa, ata, aka, asa,
 </div>
 </figure>
 
-Drop those stops and hisses back between the vowels, and the underwater mumble snaps into actual words:
+Insert those stops and hisses between the vowels, and the underwater mumble snaps into actual words:
 
 <figure class="audio-figure">
 <div class="audio audio-tabs">
