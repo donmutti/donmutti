@@ -156,16 +156,15 @@ hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 
 Listen to one steady vowel followed by five bare syllables (`apa, ata, aka, asa, asha`). On the spectrogram right below it, you can literally see the three shapes: horizontal bars for the vowel, a blank gap with a vertical spike for `p / t / k`, and a high-frequency cloud for `s / sh`:
 
+<figure>
+<img src="03_vowels_consonants_spec.png" alt="Spectrogram of aaaa, apa, ata, aka, asa, asha">
+</figure>
+
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="03_vowels_and_consonants.ogg">Your browser does not support audio playback.</audio>
 <p class="audio-caption">aaaa, apa, ata, aka, asa, asha</p>
 </div>
-</figure>
-
-<figure>
-<img src="03_vowels_consonants_spec.png" alt="Spectrogram of aaaa, apa, ata, aka, asa, asha">
-<figcaption>Spectrogram of aaaa, apa, ata, aka, asa, asha</figcaption>
 </figure>
 
 Drop those stops and hisses back between the vowels, and the underwater mumble snaps into actual words:

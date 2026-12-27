@@ -156,16 +156,15 @@ hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 
 Послушайте одну ровную гласную, а за ней пять голых слогов (`apa, ata, aka, asa, asha`). На спектрограмме прямо под плеером буквально видны все три формы: горизонтальные полосы у гласной, пустой провал с вертикальным пиком у `p / t / k` и высокочастотное облако у `s / sh`:
 
+<figure>
+<img src="03_vowels_consonants_spec.png" alt="Спектрограмма aaaa, apa, ata, aka, asa, asha">
+</figure>
+
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="03_vowels_and_consonants.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
 <p class="audio-caption">aaaa, apa, ata, aka, asa, asha</p>
 </div>
-</figure>
-
-<figure>
-<img src="03_vowels_consonants_spec.png" alt="Спектрограмма aaaa, apa, ata, aka, asa, asha">
-<figcaption>Спектрограмма aaaa, apa, ata, aka, asa, asha</figcaption>
 </figure>
 
 Верните эти хлопки и шипение обратно между гласными, и подводное мычание мгновенно собирается в настоящие слова:

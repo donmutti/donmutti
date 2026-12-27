@@ -284,16 +284,15 @@
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="n">burst</span> <span class="o">=</span> <span class="n">biquad_bandpass</span><span class="p">(</span><span class="n">white_noise</span><span class="p">(</span><span class="mf">0.02</span><span class="p">),</span> <span class="n">f</span><span class="o">=</span><span class="mi">1800</span><span class="p">,</span> <span class="n">bw</span><span class="o">=</span><span class="mi">600</span><span class="p">)</span>
 <span class="n">hiss</span> <span class="o">=</span> <span class="n">biquad_bandpass</span><span class="p">(</span><span class="n">white_noise</span><span class="p">(</span><span class="mf">0.12</span><span class="p">),</span> <span class="n">f</span><span class="o">=</span><span class="mi">6500</span><span class="p">,</span> <span class="n">bw</span><span class="o">=</span><span class="mi">1500</span><span class="p">)</span></code></pre></div>
 <p>Послушайте одну ровную гласную, а за ней пять голых слогов (<code>apa, ata, aka, asa, asha</code>). На спектрограмме прямо под плеером буквально видны все три формы: горизонтальные полосы у гласной, пустой провал с вертикальным пиком у <code>p / t / k</code> и высокочастотное облако у <code>s / sh</code>:</p>
+<figure>
+<img draggable="false" loading="lazy" decoding="async" width="1200" height="420" src="/ru/blog/0003-robot-voice/03_vowels_consonants_spec.png" alt="Спектрограмма aaaa, apa, ata, aka, asa, asha">
+</figure>
+
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="03_vowels_and_consonants.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
 <p class="audio-caption">aaaa, apa, ata, aka, asa, asha</p>
 </div>
-</figure>
-
-<figure>
-<img draggable="false" loading="lazy" decoding="async" width="1200" height="420" src="/ru/blog/0003-robot-voice/03_vowels_consonants_spec.png" alt="Спектрограмма aaaa, apa, ata, aka, asa, asha">
-<figcaption>Спектрограмма aaaa, apa, ata, aka, asa, asha</figcaption>
 </figure>
 
 <p>Верните эти хлопки и шипение обратно между гласными, и подводное мычание мгновенно собирается в настоящие слова:</p>
