@@ -130,12 +130,12 @@ Three formant frequencies and a duration per vowel, plus an end target for Engli
 <div class="audio-panel is-active" role="tabpanel" id="audio-3a-panel-en" data-lang="en" aria-labelledby="audio-3a-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="03a_vowels_only_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Hello, world!" (vowels only)</p>
+<p class="audio-caption">"Hello, world!" (vowels only)</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-3a-panel-ru" data-lang="ru" aria-labelledby="audio-3a-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="03a_vowels_only_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Привет, мир!» (только гласные)</p>
+<p class="audio-caption">«Привет, мир!» (только гласные)</p>
 </div>
 </div>
 </figure>
@@ -176,12 +176,12 @@ Drop those stops and hisses back between the vowels, and the underwater mumble s
 <div class="audio-panel is-active" role="tabpanel" id="audio-3b-panel-en" data-lang="en" aria-labelledby="audio-3b-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="03b_hello_world_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Hello, world!"</p>
+<p class="audio-caption">"Hello, world!"</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-3b-panel-ru" data-lang="ru" aria-labelledby="audio-3b-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="03b_hello_world_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Привет, мир!»</p>
+<p class="audio-caption">«Привет, мир!»</p>
 </div>
 </div>
 </figure>
@@ -200,12 +200,12 @@ Russian has six stressed vowels and hard-soft consonant pairs; English has seven
 <div class="audio-panel is-active" role="tabpanel" id="audio-4a-panel-en" data-lang="en" aria-labelledby="audio-4a-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="04a_phonemes_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "ka, ta, pa, ra, la, sha, ha, oo, ee. robot."</p>
+<p class="audio-caption">"Ka, ta, pa, ra, la, sha, ha, oo, ee. robot."</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-4a-panel-ru" data-lang="ru" aria-labelledby="audio-4a-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="04a_phonemes_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «ка, та, па, ра, ла, ша, ха, у, и. робот.»</p>
+<p class="audio-caption">«Ка, та, па, ра, ла, ша, ха, у, и. робот.»</p>
 </div>
 </div>
 </figure>
@@ -230,12 +230,12 @@ That's when I discovered prosody. Natural speech isn't just phonemes; it rides o
 <div class="audio-panel is-active" role="tabpanel" id="audio-4-panel-en" data-lang="en" aria-labelledby="audio-4-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="04_prosody_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "Well now, it is not just reading text anymore, it actually has attitude!" (first deadpan monotone, then expressive prosody)</p>
+<p class="audio-caption">"Well now, it is not just reading text anymore, it actually has attitude!" (first deadpan monotone, then expressive prosody)</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-4-panel-ru" data-lang="ru" aria-labelledby="audio-4-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="04_prosody_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Ну вот, теперь он не просто читает текст, а говорит как живой!» (сначала ровный монотонный лифт, потом живая просодия)</p>
+<p class="audio-caption">«Ну вот, теперь он не просто читает текст, а говорит как живой!» (сначала ровный монотонный лифт, потом живая просодия)</p>
 </div>
 <p class="audio-caption">Before and after on the same phonemes: deadpan elevator monotone vs F0 contour, stresses, phrasing, and micro-pauses.</p>
 </div>
@@ -255,12 +255,12 @@ To hear that leap directly, listen to the same line on the same baritone engine:
 <div class="audio-panel is-active" role="tabpanel" id="audio-5-panel-en" data-lang="en" aria-labelledby="audio-5-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="06_solo_sing_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "And the rockets' red glare, the bombs bursting in air." (spoken first, then sung by the same engine)</p>
+<p class="audio-caption">"And the rockets' red glare, the bombs bursting in air." (spoken first, then sung by the same engine)</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-5-panel-ru" data-lang="ru" aria-labelledby="audio-5-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="06_solo_sing_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек.» (сначала сказано вслух, потом спето тем же движком)</p>
+<p class="audio-caption">«Широка страна моя родная, много в ней лесов, полей и рек.» (сначала сказано вслух, потом спето тем же движком)</p>
 </div>
 <p class="audio-caption">Same line, same engine: spoken aloud first, then sung straight off a musical score (dry solo baritone).</p>
 </div>
@@ -278,12 +278,12 @@ My first instinct was a monolithic `choir.py` that both sings all four parts and
 <div class="audio-panel is-active" role="tabpanel" id="audio-6-panel-en" data-lang="en" aria-labelledby="audio-6-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="07_dry_bass_stem_en.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> 0:00 dry mono bass stem ("And the rockets' red glare...") -> 0:06 all 4 dry SATB stems summed raw in mono center</p>
+<p class="audio-caption">0:00 dry mono bass stem ("And the rockets' red glare...") -> 0:06 all 4 dry SATB stems summed raw in mono center</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-6-panel-ru" data-lang="ru" aria-labelledby="audio-6-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="07_dry_bass_stem_ru.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> 0:00 сухой моно-стем баса («Много в ней лесов, полей и рек...») -> 0:06 все 4 сухих голоса SATB в моно-центре без сведения</p>
+<p class="audio-caption">0:00 сухой моно-стем баса («Много в ней лесов, полей и рек...») -> 0:06 все 4 сухих голоса SATB в моно-центре без сведения</p>
 </div>
 <p class="audio-caption">Before mixing: a dry solo bass stem from sing.py vs all four dry SATB stems summed raw in mono center.</p>
 </div>
@@ -303,12 +303,12 @@ Then I ran the exact same pipeline and the exact same studio mix on the Russian 
 <div class="audio-panel is-active" role="tabpanel" id="audio-7-panel-en" data-lang="en" aria-labelledby="audio-7-tab-en">
 <div class="audio-panel-label">EN</div>
 <audio controls preload="metadata" src="08_star_spangled_choir.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>EN:</strong> "And the rockets' red glare, the bombs bursting in air, gave proof through the night that our flag was still there. O say does that star-spangled banner yet wave o'er the land of the free and the home of the brave."</p>
+<p class="audio-caption">"And the rockets' red glare, the bombs bursting in air, gave proof through the night that our flag was still there. O say does that star-spangled banner yet wave o'er the land of the free and the home of the brave."</p>
 </div>
 <div class="audio-panel" role="tabpanel" id="audio-7-panel-ru" data-lang="ru" aria-labelledby="audio-7-tab-ru">
 <div class="audio-panel-label">RU</div>
 <audio controls preload="metadata" src="09_shiroka_strana_choir.ogg">Your browser does not support audio playback.</audio>
-<p style="margin:0;padding:0 14px 12px;color:#aab3c2;font-size:14px;"><strong>RU:</strong> «Широка страна моя родная, много в ней лесов, полей и рек! Я другой такой страны не знаю, где так вольно дышит человек.»</p>
+<p class="audio-caption">«Широка страна моя родная, много в ней лесов, полей и рек! Я другой такой страны не знаю, где так вольно дышит человек.»</p>
 </div>
 <p class="audio-caption">Four-part SATB choir, same pipeline and studio mix: EN The Star-Spangled Banner (second half of verse one), RU Широка страна моя родная.</p>
 </div>
