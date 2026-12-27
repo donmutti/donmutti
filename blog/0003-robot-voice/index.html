@@ -169,7 +169,8 @@
 
       <div class="post-body">
 <h2 id="1-pew-pew-boss" class="sec-h2"><a class="sec-num" href="#1-pew-pew-boss" title="Link to this section">1</a><span class="sec-title">Pew-pew, boss!</span></h2>
-<p>I have a bot who lives in <a href="https://t.me/+-owVziYvSYk1Yjky" target="_blank" rel="noopener"><svg class="ext-icon ext-icon-tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6a1.1 1.1 0 0 0-1.2-.2L2.6 10.6a1 1 0 0 0 .1 1.9l4.5 1.4 1.7 5.3a.9.9 0 0 0 1.5.4l2.5-2.5 4.8 3.5a1.1 1.1 0 0 0 1.7-.7l3-15a1.1 1.1 0 0 0-.5-1.3zm-3.8 3.3-8.2 7.3-.7 2.8-1-3.3 9.9-6.8z"/></svg>a public Telegram group</a> and can modify himself. When he bolted voice messages onto his backend, I commanded: "Send me a note in your own voice!" He couldn't speak yet, but knowing his capabilities, I couldn't wait to hear what he'd whip up. As usual, I expected plain Python: no text-to-speech, audio samples, or neural nets. But what came back was far from speech:</p>
+<p>I have a bot in <a href="https://t.me/+-owVziYvSYk1Yjky" target="_blank" rel="noopener"><svg class="ext-icon ext-icon-tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6a1.1 1.1 0 0 0-1.2-.2L2.6 10.6a1 1 0 0 0 .1 1.9l4.5 1.4 1.7 5.3a.9.9 0 0 0 1.5.4l2.5-2.5 4.8 3.5a1.1 1.1 0 0 0 1.7-.7l3-15a1.1 1.1 0 0 0-.5-1.3zm-3.8 3.3-8.2 7.3-.7 2.8-1-3.3 9.9-6.8z"/></svg>a public Telegram group</a> who can modify himself on the fly. One day, after we added voice messages, I commanded him: "Send me a note in your own voice!" He couldn't speak yet, but I was sure he'd whip something up and couldn't wait to hear it. As usual, I expected plain Python: no text-to-speech, audio samples, or neural nets.</p>
+<p>What came back was far from speech:</p>
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
@@ -177,10 +178,10 @@
 </div>
 </figure>
 
-<p>When I checked his "speech" code, I found just three stacked sine waves:</p>
+<p>His "speech" code was just three stacked sine waves:</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="n">sig</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">440</span><span class="p">,</span> <span class="mi">880</span><span class="p">,</span> <span class="mi">1320</span><span class="p">])</span>
 <span class="n">save_ogg</span><span class="p">(</span><span class="s2">"01_pew_pew.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
-<p>A real voice needed more than that. What is speech actually made of?</p>
+<p>Three sine waves are not a voice. What is speech actually made of?</p>
 <h2 id="2-we-are-tubes" class="sec-h2"><a class="sec-num" href="#2-we-are-tubes" title="Link to this section">2</a><span class="sec-title">We are tubes!</span></h2>
 <p>A human voice is a source-filter model. Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="k">def</span><span class="w"> </span><span class="nf">rosenberg_pulse</span><span class="p">(</span><span class="n">f0</span><span class="o">=</span><span class="mi">130</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">24000</span><span class="p">):</span>

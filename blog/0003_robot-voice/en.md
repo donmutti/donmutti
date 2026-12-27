@@ -5,7 +5,9 @@ description: From the sounds of an 8-bit speaker to a choir performing the anthe
 
 ## 1. Pew-pew, boss!
 
-I have a bot who lives in [a public Telegram group](https://t.me/+-owVziYvSYk1Yjky) and can modify himself. When he bolted voice messages onto his backend, I commanded: "Send me a note in your own voice!" He couldn't speak yet, but knowing his capabilities, I couldn't wait to hear what he'd whip up. As usual, I expected plain Python: no text-to-speech, audio samples, or neural nets. But what came back was far from speech:
+I have a bot in [a public Telegram group](https://t.me/+-owVziYvSYk1Yjky) who can modify himself on the fly. One day, after we added voice messages, I commanded him: "Send me a note in your own voice!" He couldn't speak yet, but I was sure he'd whip something up and couldn't wait to hear it. As usual, I expected plain Python: no text-to-speech, audio samples, or neural nets.
+
+What came back was far from speech:
 
 <figure class="audio-figure">
 <div class="audio audio-single">
@@ -14,14 +16,14 @@ I have a bot who lives in [a public Telegram group](https://t.me/+-owVziYvSYk1Yj
 </div>
 </figure>
 
-When I checked his "speech" code, I found just three stacked sine waves:
+His "speech" code was just three stacked sine waves:
 
 ```python
 sig = sum(np.sin(2 * np.pi * f * t) for f in [440, 880, 1320])
 save_ogg("01_pew_pew.ogg", sig)
 ```
 
-A real voice needed more than that. What is speech actually made of?
+Three sine waves are not a voice. What is speech actually made of?
 
 ## 2. We are tubes!
 
