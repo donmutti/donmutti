@@ -138,9 +138,11 @@ Three formant frequencies and a duration per vowel, plus an end target for Engli
 </div>
 </figure>
 
+I needed consonants.
+
 ## 4. Consonants
 
-I needed consonants. A vowel is a shape of a tube, and you can hold it as long as you have breath. A consonant is an event in time.
+A vowel is a shape of a tube, and you can hold it as long as you have breath. A consonant is an event in time.
 
 Consonants come in two flavors:
 
