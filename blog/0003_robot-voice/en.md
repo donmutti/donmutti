@@ -149,12 +149,12 @@ Consonants come in two flavors:
 1. **Stops** (`p`, `t`, `k`): you block the tube completely for a split second, build air pressure behind your lips or tongue, and pop it open in a 20-millisecond burst.
 2. **Fricatives** (`s`, `sh`, `f`, `h`): you pinch the tube into a narrow gap so air hisses through it like filtered white noise.
 
-Listen to one steady vowel followed by five bare syllables (`apa, ata, aka, asa, asha`). On the spectrogram right below it, you can literally see the three shapes: horizontal bars for the vowel, a blank gap with a vertical spike for `p / t / k`, and a high-frequency cloud for `s / sh`:
-
 ```python
 burst = biquad_bandpass(white_noise(0.02), f=1800, bw=600)
 hiss = biquad_bandpass(white_noise(0.12), f=6500, bw=1500)
 ```
+
+Listen to one steady vowel followed by five bare syllables (`apa, ata, aka, asa, asha`). On the spectrogram right below it, you can literally see the three shapes: horizontal bars for the vowel, a blank gap with a vertical spike for `p / t / k`, and a high-frequency cloud for `s / sh`:
 
 <figure class="audio-figure">
 <div class="audio audio-single">
