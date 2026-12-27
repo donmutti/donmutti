@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Как я дал боту голос — Dmitrii Petukhov</title>
+  <title>Как мой бот обрёл голос — Dmitrii Petukhov</title>
   <meta name="description" content="От звуков 8-битного спикера до хора, поющего гимн, за три дня работы. Только Python и ffmpeg, без движков синтеза речи и нейросетей.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://donmutti.com/ru/blog/0003-robot-voice/">
@@ -16,14 +16,14 @@
 
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://donmutti.com/ru/blog/0003-robot-voice/">
-  <meta property="og:title" content="Как я дал боту голос">
+  <meta property="og:title" content="Как мой бот обрёл голос">
   <meta property="og:description" content="От звуков 8-битного спикера до хора, поющего гимн, за три дня работы. Только Python и ffmpeg, без движков синтеза речи и нейросетей.">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:image" content="https://donmutti.com/card.png">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Как я дал боту голос">
+  <meta name="twitter:title" content="Как мой бот обрёл голос">
   <meta name="twitter:description" content="От звуков 8-битного спикера до хора, поющего гимн, за три дня работы. Только Python и ffmpeg, без движков синтеза речи и нейросетей.">
   <meta name="twitter:image" content="https://donmutti.com/card.png">
 
@@ -128,7 +128,7 @@
     "@type": "WebPage",
     "@id": "https://donmutti.com/ru/blog/0003-robot-voice/"
   },
-  "headline": "Как я дал боту голос",
+  "headline": "Как мой бот обрёл голос",
   "description": "От звуков 8-битного спикера до хора, поющего гимн, за три дня работы. Только Python и ffmpeg, без движков синтеза речи и нейросетей.",
   "inLanguage": "ru",
   "url": "https://donmutti.com/ru/blog/0003-robot-voice/",
@@ -163,7 +163,7 @@
 
     <article class="post">
       <header class="post-head">
-        <h1>Как я дал боту голос</h1>
+        <h1>Как мой бот обрёл голос</h1>
         <div class="post-meta"><span class="draft-badge">Черновик</span><span>Цель 2026-12-xx</span></div>
       </header>
 
@@ -174,7 +174,7 @@
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p class="audio-caption">Первыми словами бота стал писк PC-спикера из 1980-х. Онтогенез повторяет филогенез.</p>
+<p class="audio-caption">Первыми словами бота стали писки PC-спикера из 1980-х. Онтогенез повторяет филогенез.</p>
 </div>
 </figure>
 
@@ -183,7 +183,7 @@
 <span class="n">save_ogg</span><span class="p">(</span><span class="s2">"01_pew_pew.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
 <p>Три синусоиды — ещё не голос. Из чего вообще состоит речь?</p>
 <h2 id="2-ты-труба" class="sec-h2"><a class="sec-num" href="#2-ты-труба" title="Ссылка на этот раздел">2</a><span class="sec-title">Ты — труба!</span></h2>
-<p>Человеческий голос работает по модели «источник-фильтр». Наши голосовые связки не выдают чистую синусоиду. Они смыкаются сотни раз в секунду, создавая резкий, богатый гармониками гул, который называется импульсом Розенберга:</p>
+<p>Наши голосовые связки не выдают чистую синусоиду. Они смыкаются сотни раз в секунду, создавая резкий, богатый гармониками гул — голосовой импульс. В коде его моделируют импульсом Розенберга:</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="k">def</span><span class="w"> </span><span class="nf">rosenberg_pulse</span><span class="p">(</span><span class="n">f0</span><span class="o">=</span><span class="mi">130</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">24000</span><span class="p">):</span>
     <span class="n">phase</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">duration</span> <span class="o">*</span> <span class="n">sr</span><span class="p">))</span> <span class="o">/</span> <span class="n">sr</span> <span class="o">*</span> <span class="n">f0</span><span class="p">)</span> <span class="o">%</span> <span class="mf">1.0</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">phase</span> <span class="o">&lt;</span> <span class="mf">0.40</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">phase</span> <span class="o">/</span> <span class="mf">0.40</span><span class="p">)),</span>
@@ -194,19 +194,28 @@
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="02_rosenberg_buzz.ogg">Ваш браузер не поддерживает воспроизведение аудио.</audio>
-<p class="audio-caption">Сырой импульс Розенберга.</p>
+<p class="audio-caption">Сырой голосовой импульс (модель Розенберга).</p>
 </div>
 </figure>
 
 <p>Дальше этот гул проходит через одну непрерывную трубу от голосовых связок до губ. Помнишь то <a href="https://www.youtube.com/watch?v=TbWDuLH5f20" target="_blank" rel="noopener"><svg class="ext-icon ext-icon-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>жуткое робогорло из 2009-го</a>?</p>
-<p>Четыре полости вдоль этой трубы формируют четыре резонансных пика, которые называются формантами:</p>
+<p>Четыре участка этого речевого тракта формируют четыре резонансных пика, которые называются формантами:</p>
+<div class="media-split">
+<div class="media-split-text">
 <ol>
-<li><strong>F1</strong> – глотка и раскрытие челюсти (шире для «ааа», уже для «иии»).</li>
-<li><strong>F2</strong> – полость рта и тело языка (язык идёт вперёд для «иии», назад для «ууу»).</li>
-<li><strong>F3</strong> – округление губ и кончик языка.</li>
-<li><strong>F4</strong> – гортань и размер головы (задаёт тембр голоса).</li>
+<li><strong>F1:</strong> глотка и раскрытие челюсти (шире для «ааа», уже для «иии»).</li>
+<li><strong>F2:</strong> полость рта и тело языка (вперёд для «иии», назад для «ууу»).</li>
+<li><strong>F3:</strong> округление губ и кончик языка.</li>
+<li><strong>F4:</strong> гортань и размер головы (задаёт тембр голоса).</li>
 </ol>
-<p>В коде это пара строк: прогоняем гул Розенберга через четыре биквад-фильтра, настроенных на «А».</p>
+</div>
+<figure class="media-split-art">
+<img draggable="false" src="/ru/blog/0003-robot-voice/vocal_tract.svg" alt="Схема речевого тракта с формантами F1–F4" loading="lazy">
+</figure>
+</div>
+
+<p>Форманты фильтруют этот сырой гул от голосовых связок. Пока его гармоники проходят через речевой тракт, одни усиливаются, а другие гасятся. Человеческий голос — это и есть модель «источник-фильтр».</p>
+<p>В коде это всего несколько строк: прогоняем импульс Розенберга через четыре биквад-фильтра, настроенных на «А».</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="k">def</span><span class="w"> </span><span class="nf">biquad_bandpass</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">bw</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">24000</span><span class="p">):</span>
     <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">bw</span> <span class="o">/</span> <span class="n">sr</span><span class="p">)</span>
     <span class="n">b</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">r</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f</span> <span class="o">/</span> <span class="n">sr</span><span class="p">)</span> <span class="o">+</span> <span class="n">r</span> <span class="o">*</span> <span class="n">r</span><span class="p">)]</span>
@@ -224,7 +233,7 @@
 </div>
 </figure>
 
-<p>Настоящие синтезаторы переворачивают математику: вместо фильтрации гула они сразу суммируют гармоники и взвешивают каждую по четырём формантным кривым.</p>
+<p>На практике я перевернул математику: вместо борьбы со щелчками фильтров на переходах формант проще сразу сложить гармоники и взвесить каждую по четырём формантным кривым.</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Копировать" data-copied="Скопировано">Копировать</button></div><pre><code class="hl"><span class="n">formants</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">730</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="p">(</span><span class="mi">1090</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">2440</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">150</span><span class="p">)]</span>
 <span class="n">gain</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">([</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">((</span><span class="n">f</span> <span class="o">-</span> <span class="n">fc</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">bw</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">fc</span><span class="p">,</span> <span class="n">bw</span> <span class="ow">in</span> <span class="n">formants</span><span class="p">])</span>
 <span class="n">sig</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>

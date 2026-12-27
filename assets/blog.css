@@ -641,3 +641,35 @@ sup[id^="fnref"] a { padding: 0 1px; }
   color: #aab3c2;
   font-size: 14px;
 }
+
+.post-body .media-split {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 1rem 0 1.25rem;
+}
+.post-body .media-split .media-split-text {
+  flex: 1 1 auto;
+  width: 100%;
+}
+.post-body .media-split .media-split-text ol {
+  margin: 0;
+}
+.post-body .media-split .media-split-art {
+  flex: 0 0 auto;
+  width: 220px;
+  max-width: 100%;
+  margin: 0;
+}
+.post-body .media-split .media-split-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 640px) {
+  .post-body .media-split {
+    flex-direction: row;
+    align-items: center;
+  }
+}

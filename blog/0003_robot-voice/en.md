@@ -1,5 +1,5 @@
 ---
-title: How I gave a bot a voice
+title: How my bot found his voice
 description: From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.
 ---
 
@@ -12,7 +12,7 @@ What came back was far from speech:
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
-<p class="audio-caption">The bot's first words were the beeps of a 1980s PC speaker. Ontogeny recapitulates phylogeny.</p>
+<p class="audio-caption">The bot's first words were 1980s PC speaker beeps. Ontogeny recapitulates phylogeny.</p>
 </div>
 </figure>
 
@@ -27,7 +27,7 @@ Three sine waves are not a voice. What is speech actually made of?
 
 ## 2. We are tubes!
 
-A human voice is a source-filter model. Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:
+Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called a glottal pulse. In code, it's modeled as a Rosenberg pulse:
 
 ```python
 def rosenberg_pulse(f0=130, duration=0.8, sr=24000):
@@ -42,20 +42,31 @@ save_ogg("02_rosenberg_buzz.ogg", rosenberg_pulse())
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="02_rosenberg_buzz.ogg">Your browser does not support audio playback.</audio>
-<p class="audio-caption">Raw Rosenberg pulse.</p>
+<p class="audio-caption">Raw glottal pulse (Rosenberg model).</p>
 </div>
 </figure>
 
 Next, that buzz travels through one continuous tube from your vocal cords to your lips. Remember that [creepy robo-throat from 2009](https://www.youtube.com/watch?v=TbWDuLH5f20)?
 
-Four cavities along that tube shape four resonant peaks, called formants:
+Four sections of that vocal tract shape four resonant peaks, called formants:
 
-1. **F1** – throat and jaw opening (opens wider for "aaah", closes for "eee").
-2. **F2** – mouth cavity and tongue body (moves forward for "eee", back for "ooo").
-3. **F3** – lip rounding and tongue tip.
-4. **F4** – larynx and head size (gives a voice its timbre).
+<div class="media-split">
+<div class="media-split-text">
+<ol>
+<li><strong>F1:</strong> throat and jaw opening (wider for "aaah", narrower for "eee").</li>
+<li><strong>F2:</strong> mouth cavity and tongue body (forward for "eee", back for "ooo").</li>
+<li><strong>F3:</strong> lip rounding and tongue tip.</li>
+<li><strong>F4:</strong> larynx and head size (gives a voice its timbre).</li>
+</ol>
+</div>
+<figure class="media-split-art">
+<img src="vocal_tract.svg" alt="Vocal tract cross-section showing formants F1 through F4" loading="lazy">
+</figure>
+</div>
 
-In code, that's a few lines: push the Rosenberg buzz through four biquad filters tuned to "A".
+Formants filter that raw buzz from your vocal cords. As its harmonics pass through the vocal tract, some get boosted and others get damped. A human voice is just a source-filter model.
+
+In code, that's just a few lines: push the Rosenberg pulse through four biquad filters tuned to "AH".
 
 ```python
 def biquad_bandpass(x, f, bw, sr=24000):
@@ -73,11 +84,11 @@ save_ogg("02a_rosenberg_to_a.ogg", sig)
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="02a_rosenberg_to_a.ogg">Your browser does not support audio playback.</audio>
-<p class="audio-caption">Rosenberg buzz shaped into "A" by 4 biquad filters.</p>
+<p class="audio-caption">Rosenberg pulse shaped into "AH" by 4 biquad filters.</p>
 </div>
 </figure>
 
-Real synthesizers flip the math: instead of filtering a buzz, they sum the harmonics directly and weight each one by the four formant curves.
+In practice, I flipped the math: instead of fighting filter clicks when formants glide, sum the harmonics directly and weight each one by the four formant curves.
 
 ```python
 formants = [(730, 80), (1090, 90), (2440, 120), (3400, 150)]
@@ -92,7 +103,7 @@ save_ogg("02b_harmonics_to_a.ogg", sig)
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="02b_harmonics_to_a.ogg">Your browser does not support audio playback.</audio>
-<p class="audio-caption">Same "A", built by summing weighted harmonics.</p>
+<p class="audio-caption">Same "AH", built by summing weighted harmonics.</p>
 </div>
 </figure>
 

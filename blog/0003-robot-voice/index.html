@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>How I gave a bot a voice — Dmitrii Petukhov</title>
+  <title>How my bot found his voice — Dmitrii Petukhov</title>
   <meta name="description" content="From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://donmutti.com/blog/0003-robot-voice/">
@@ -16,14 +16,14 @@
 
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://donmutti.com/blog/0003-robot-voice/">
-  <meta property="og:title" content="How I gave a bot a voice">
+  <meta property="og:title" content="How my bot found his voice">
   <meta property="og:description" content="From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:image" content="https://donmutti.com/card.png">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="How I gave a bot a voice">
+  <meta name="twitter:title" content="How my bot found his voice">
   <meta name="twitter:description" content="From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.">
   <meta name="twitter:image" content="https://donmutti.com/card.png">
 
@@ -128,7 +128,7 @@
     "@type": "WebPage",
     "@id": "https://donmutti.com/blog/0003-robot-voice/"
   },
-  "headline": "How I gave a bot a voice",
+  "headline": "How my bot found his voice",
   "description": "From the sounds of an 8-bit speaker to a choir performing the anthem, in three days of work. Only Python and ffmpeg, no text-to-speech engines or neural networks.",
   "inLanguage": "en",
   "url": "https://donmutti.com/blog/0003-robot-voice/",
@@ -163,7 +163,7 @@
 
     <article class="post">
       <header class="post-head">
-        <h1>How I gave a bot a voice</h1>
+        <h1>How my bot found his voice</h1>
         <div class="post-meta"><span class="draft-badge">Draft</span><span>Target 2026-12-xx</span></div>
       </header>
 
@@ -174,7 +174,7 @@
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="01_pew_pew.ogg">Your browser does not support audio playback.</audio>
-<p class="audio-caption">The bot's first words were the beeps of a 1980s PC speaker. Ontogeny recapitulates phylogeny.</p>
+<p class="audio-caption">The bot's first words were 1980s PC speaker beeps. Ontogeny recapitulates phylogeny.</p>
 </div>
 </figure>
 
@@ -183,7 +183,7 @@
 <span class="n">save_ogg</span><span class="p">(</span><span class="s2">"01_pew_pew.ogg"</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span></code></pre></div>
 <p>Three sine waves are not a voice. What is speech actually made of?</p>
 <h2 id="2-we-are-tubes" class="sec-h2"><a class="sec-num" href="#2-we-are-tubes" title="Link to this section">2</a><span class="sec-title">We are tubes!</span></h2>
-<p>A human voice is a source-filter model. Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called the Rosenberg pulse:</p>
+<p>Our vocal cords don't produce a clean sine wave. They snap shut hundreds of times a second, making a harsh, harmonic-rich buzz called a glottal pulse. In code, it's modeled as a Rosenberg pulse:</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="k">def</span><span class="w"> </span><span class="nf">rosenberg_pulse</span><span class="p">(</span><span class="n">f0</span><span class="o">=</span><span class="mi">130</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">24000</span><span class="p">):</span>
     <span class="n">phase</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">duration</span> <span class="o">*</span> <span class="n">sr</span><span class="p">))</span> <span class="o">/</span> <span class="n">sr</span> <span class="o">*</span> <span class="n">f0</span><span class="p">)</span> <span class="o">%</span> <span class="mf">1.0</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">phase</span> <span class="o">&lt;</span> <span class="mf">0.40</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">phase</span> <span class="o">/</span> <span class="mf">0.40</span><span class="p">)),</span>
@@ -194,19 +194,28 @@
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="02_rosenberg_buzz.ogg">Your browser does not support audio playback.</audio>
-<p class="audio-caption">Raw Rosenberg pulse.</p>
+<p class="audio-caption">Raw glottal pulse (Rosenberg model).</p>
 </div>
 </figure>
 
 <p>Next, that buzz travels through one continuous tube from your vocal cords to your lips. Remember that <a href="https://www.youtube.com/watch?v=TbWDuLH5f20" target="_blank" rel="noopener"><svg class="ext-icon ext-icon-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>creepy robo-throat from 2009</a>?</p>
-<p>Four cavities along that tube shape four resonant peaks, called formants:</p>
+<p>Four sections of that vocal tract shape four resonant peaks, called formants:</p>
+<div class="media-split">
+<div class="media-split-text">
 <ol>
-<li><strong>F1</strong> – throat and jaw opening (opens wider for "aaah", closes for "eee").</li>
-<li><strong>F2</strong> – mouth cavity and tongue body (moves forward for "eee", back for "ooo").</li>
-<li><strong>F3</strong> – lip rounding and tongue tip.</li>
-<li><strong>F4</strong> – larynx and head size (gives a voice its timbre).</li>
+<li><strong>F1:</strong> throat and jaw opening (wider for "aaah", narrower for "eee").</li>
+<li><strong>F2:</strong> mouth cavity and tongue body (forward for "eee", back for "ooo").</li>
+<li><strong>F3:</strong> lip rounding and tongue tip.</li>
+<li><strong>F4:</strong> larynx and head size (gives a voice its timbre).</li>
 </ol>
-<p>In code, that's a few lines: push the Rosenberg buzz through four biquad filters tuned to "A".</p>
+</div>
+<figure class="media-split-art">
+<img draggable="false" src="/blog/0003-robot-voice/vocal_tract.svg" alt="Vocal tract cross-section showing formants F1 through F4" loading="lazy">
+</figure>
+</div>
+
+<p>Formants filter that raw buzz from your vocal cords. As its harmonics pass through the vocal tract, some get boosted and others get damped. A human voice is just a source-filter model.</p>
+<p>In code, that's just a few lines: push the Rosenberg pulse through four biquad filters tuned to "AH".</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="k">def</span><span class="w"> </span><span class="nf">biquad_bandpass</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">bw</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">24000</span><span class="p">):</span>
     <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">bw</span> <span class="o">/</span> <span class="n">sr</span><span class="p">)</span>
     <span class="n">b</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">r</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f</span> <span class="o">/</span> <span class="n">sr</span><span class="p">)</span> <span class="o">+</span> <span class="n">r</span> <span class="o">*</span> <span class="n">r</span><span class="p">)]</span>
@@ -220,11 +229,11 @@
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="02a_rosenberg_to_a.ogg">Your browser does not support audio playback.</audio>
-<p class="audio-caption">Rosenberg buzz shaped into "A" by 4 biquad filters.</p>
+<p class="audio-caption">Rosenberg pulse shaped into "AH" by 4 biquad filters.</p>
 </div>
 </figure>
 
-<p>Real synthesizers flip the math: instead of filtering a buzz, they sum the harmonics directly and weight each one by the four formant curves.</p>
+<p>In practice, I flipped the math: instead of fighting filter clicks when formants glide, sum the harmonics directly and weight each one by the four formant curves.</p>
 <div class="code" data-lang="python"><div class="code-bar"><span class="code-lang">Python</span><button type="button" class="code-copy" data-label="Copy" data-copied="Copied">Copy</button></div><pre><code class="hl"><span class="n">formants</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">730</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="p">(</span><span class="mi">1090</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">2440</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="p">(</span><span class="mi">3400</span><span class="p">,</span> <span class="mi">150</span><span class="p">)]</span>
 <span class="n">gain</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">([</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">((</span><span class="n">f</span> <span class="o">-</span> <span class="n">fc</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">bw</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">fc</span><span class="p">,</span> <span class="n">bw</span> <span class="ow">in</span> <span class="n">formants</span><span class="p">])</span>
 <span class="n">sig</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
@@ -235,7 +244,7 @@
 <figure class="audio-figure">
 <div class="audio audio-single">
 <audio controls preload="metadata" src="02b_harmonics_to_a.ogg">Your browser does not support audio playback.</audio>
-<p class="audio-caption">Same "A", built by summing weighted harmonics.</p>
+<p class="audio-caption">Same "AH", built by summing weighted harmonics.</p>
 </div>
 </figure>
 
